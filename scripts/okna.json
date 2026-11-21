@@ -1,0 +1,1189 @@
+{
+  "format": 1,
+  "name": "okna",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "PERMS"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "ENDER_CHEST"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "ec"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "ec"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "ENDER_CHEST"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "ec"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "enderchest"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "WORKBENCH"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "workbench"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "workbench"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "WORKBENCH"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "workbench"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "wb"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "WORKBENCH"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "workbench"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "craft"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "ANVIL"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "anvil"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "anvil"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "GRINDSTONE"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "grindstone"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "grindstone"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "LOOM"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "loom"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "loom"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "CARTOGRAPHY"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "cartography"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "cartography"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "SMITHING"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "smithing"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "smithing"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "STONECUTTER"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "stonecutter"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "stonecutter"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "ENCHANTING"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "enchanting"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "enchanting"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "open",
+      "params": [
+        "p",
+        "w",
+        "name"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "logic",
+                "f": {
+                  "OP": "AND"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "PERMS"
+                    }
+                  },
+                  "B": {
+                    "op": "not",
+                    "a": {
+                      "BOOL": {
+                        "op": "logic",
+                        "f": {
+                          "OP": "OR"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "pl_perm",
+                            "a": {
+                              "P": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "p"
+                                }
+                              },
+                              "PERM": {
+                                "op": "join",
+                                "items": [
+                                  {
+                                    "op": "lit",
+                                    "v": "craftpanel.okna."
+                                  },
+                                  {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "name"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "logic",
+                            "f": {
+                              "OP": "OR"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "pl_is_op",
+                                "a": {
+                                  "P": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "p"
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "op": "pl_perm",
+                                "a": {
+                                  "P": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "p"
+                                    }
+                                  },
+                                  "PERM": {
+                                    "op": "lit",
+                                    "v": "craftpanel.admin"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie masz uprawnień do tego okna."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "logic",
+              "f": {
+                "OP": "AND"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "PERMS"
+                  }
+                },
+                "B": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "logic",
+                      "f": {
+                        "OP": "OR"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "pl_perm",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "p"
+                              }
+                            },
+                            "PERM": {
+                              "op": "join",
+                              "items": [
+                                {
+                                  "op": "lit",
+                                  "v": "craftpanel.okna."
+                                },
+                                {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "name"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "B": {
+                          "op": "logic",
+                          "f": {
+                            "OP": "OR"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "pl_is_op",
+                              "a": {
+                                "P": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "p"
+                                  }
+                                }
+                              }
+                            },
+                            "B": {
+                              "op": "pl_perm",
+                              "a": {
+                                "P": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "p"
+                                  }
+                                },
+                                "PERM": {
+                                  "op": "lit",
+                                  "v": "craftpanel.admin"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "w"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": "ENDER_CHEST"
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_open",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  },
+                  "f": {
+                    "WHAT": "ENDER_CHEST"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "w"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": "WORKBENCH"
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_open",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  },
+                  "f": {
+                    "WHAT": "WORKBENCH"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "w"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": "ANVIL"
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_open",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  },
+                  "f": {
+                    "WHAT": "ANVIL"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "w"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": "GRINDSTONE"
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_open",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  },
+                  "f": {
+                    "WHAT": "GRINDSTONE"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "w"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": "LOOM"
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_open",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  },
+                  "f": {
+                    "WHAT": "LOOM"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "w"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": "CARTOGRAPHY"
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_open",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  },
+                  "f": {
+                    "WHAT": "CARTOGRAPHY"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "w"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": "SMITHING"
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_open",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  },
+                  "f": {
+                    "WHAT": "SMITHING"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "w"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": "STONECUTTER"
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_open",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  },
+                  "f": {
+                    "WHAT": "STONECUTTER"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "w"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": "ENCHANTING"
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_open",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  },
+                  "f": {
+                    "WHAT": "ENCHANTING"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "pl_sound",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "SOUND": {
+              "op": "lit",
+              "v": "block.chest.open"
+            },
+            "PITCH": {
+              "op": "lit",
+              "v": 1.2
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "okna",
+    "title": "Przenośne okna /ec /workbench /anvil …",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": [
+      "/ec",
+      "/enderchest",
+      "/workbench",
+      "/wb",
+      "/craft",
+      "/anvil",
+      "/grindstone",
+      "/loom",
+      "/cartography",
+      "/smithing",
+      "/stonecutter",
+      "/enchanting"
+    ]
+  }
+}

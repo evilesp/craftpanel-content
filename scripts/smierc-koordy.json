@@ -1,0 +1,708 @@
+{
+  "format": 1,
+  "name": "smierc-koordy",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "PUBLIC"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_death",
+      "s": {
+        "DO": [
+          {
+            "op": "call",
+            "name": "note",
+            "args": [
+              {
+                "op": "ctx_player"
+              }
+            ]
+          },
+          {
+            "op": "ctx_set_message",
+            "a": {
+              "TEXT": {
+                "op": "join",
+                "items": [
+                  {
+                    "op": "lit",
+                    "v": "&8☠ &7"
+                  },
+                  {
+                    "op": "ctx_message"
+                  },
+                  {
+                    "op": "ternary",
+                    "a": {
+                      "IF": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "PUBLIC"
+                        }
+                      },
+                      "THEN": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": " &8(&f"
+                          },
+                          {
+                            "op": "round",
+                            "f": {
+                              "OP": "ROUNDDOWN"
+                            },
+                            "a": {
+                              "NUM": {
+                                "op": "wo_coord",
+                                "a": {
+                                  "LOC": {
+                                    "op": "pl_loc",
+                                    "a": {
+                                      "P": {
+                                        "op": "ctx_player"
+                                      }
+                                    }
+                                  }
+                                },
+                                "f": {
+                                  "AXIS": "X"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "op": "lit",
+                            "v": " "
+                          },
+                          {
+                            "op": "round",
+                            "f": {
+                              "OP": "ROUNDDOWN"
+                            },
+                            "a": {
+                              "NUM": {
+                                "op": "wo_coord",
+                                "a": {
+                                  "LOC": {
+                                    "op": "pl_loc",
+                                    "a": {
+                                      "P": {
+                                        "op": "ctx_player"
+                                      }
+                                    }
+                                  }
+                                },
+                                "f": {
+                                  "AXIS": "Y"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "op": "lit",
+                            "v": " "
+                          },
+                          {
+                            "op": "round",
+                            "f": {
+                              "OP": "ROUNDDOWN"
+                            },
+                            "a": {
+                              "NUM": {
+                                "op": "wo_coord",
+                                "a": {
+                                  "LOC": {
+                                    "op": "pl_loc",
+                                    "a": {
+                                      "P": {
+                                        "op": "ctx_player"
+                                      }
+                                    }
+                                  }
+                                },
+                                "f": {
+                                  "AXIS": "Z"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "op": "lit",
+                            "v": "&8)"
+                          }
+                        ]
+                      },
+                      "ELSE": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "show",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "death"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "note",
+      "params": [
+        "p",
+        "m"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "m"
+          },
+          "a": {
+            "VALUE": {
+              "op": "loc_to_map",
+              "a": {
+                "LOC": {
+                  "op": "pl_loc",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "db_pset",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "last_death"
+            },
+            "VALUE": {
+              "op": "var_get",
+              "f": {
+                "VAR": "m"
+              }
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "lit",
+              "v": "&8&m                              "
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&c☠ &7Zginąłeś w: &f"
+                },
+                {
+                  "op": "map_get",
+                  "a": {
+                    "MAP": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "m"
+                      }
+                    },
+                    "KEY": {
+                      "op": "lit",
+                      "v": "world"
+                    },
+                    "DEFAULT": {
+                      "op": "lit",
+                      "v": ""
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " &8| &f"
+                },
+                {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "x"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": ", "
+                    },
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "y"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": ", "
+                    },
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "z"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "lit",
+              "v": "&7Wróć na miejsce komendą &e/back&7 (jeśli masz uprawnienia)."
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "lit",
+              "v": "&8&m                              "
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "show",
+      "params": [
+        "p",
+        "m"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "m"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_pget",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "last_death"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "m"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": null
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Jeszcze nie zginąłeś."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "m"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&b» &7"
+                },
+                {
+                  "op": "lit",
+                  "v": "Ostatnia śmierć: &f"
+                },
+                {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "x"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": ", "
+                    },
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "y"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": ", "
+                    },
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "z"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "lit",
+                  "v": " &7("
+                },
+                {
+                  "op": "map_get",
+                  "a": {
+                    "MAP": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "m"
+                      }
+                    },
+                    "KEY": {
+                      "op": "lit",
+                      "v": "world"
+                    },
+                    "DEFAULT": {
+                      "op": "lit",
+                      "v": ""
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": ")"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "smierc-koordy",
+    "title": "Komunikat śmierci z koordynatami",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": [
+      "/death"
+    ]
+  }
+}

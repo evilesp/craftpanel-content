@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "topor_drwala",
+  "name": "<gradient:#a16207:#65a30d>Topór drwala</gradient>",
+  "description": "Ścina całe drzewo za jednym zamachem. Każdy pień zużywa wytrzymałość.",
+  "category": "narzędzia",
+  "version": 1,
+  "author": "evilesp",
+  "material": "IRON_AXE",
+  "model_type": "handheld",
+  "max_stack": 1,
+  "enchants": {
+    "efficiency": 2,
+    "unbreaking": 1
+  },
+  "hide": [
+    "enchants"
+  ],
+  "lore": [
+    "<gray>Złam pień drzewa – spadną wszystkie połączone pnie.",
+    "<gray>Nie rusza domów z kłód (wymaga liści).",
+    "",
+    "<dark_gray>▸ <yellow>Ścinanie<gray>: <white>Drwal",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Drwal",
+      "desc": "Ścina całe drzewo (do 120 pni)",
+      "trigger": "block_break",
+      "conditions": {
+        "block_tag": "logs"
+      },
+      "actions": [
+        {
+          "type": "tree_fell",
+          "max_blocks": 120,
+          "durability_per_block": 1,
+          "require_leaves": true
+        }
+      ]
+    }
+  ]
+}

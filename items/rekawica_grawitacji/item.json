@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "rekawica_grawitacji",
+  "name": "<gradient:#a78bfa:#4c1d95>Rękawica grawitacji</gradient>",
+  "description": "PPM przyciąga pobliskie potwory i przedmioty (tylko moby), kucnięty PPM odpycha.",
+  "category": "magia",
+  "version": 1,
+  "author": "evilesp",
+  "material": "LEATHER",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: przyciąga potwory w promieniu 10 bloków.",
+    "<gray>Kucnięty PPM: odpycha je.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Przyciąganie",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Odpychanie",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Przyciąganie",
+      "desc": "Przyciąga potwory w promieniu 10 bloków",
+      "trigger": "right_click",
+      "cooldown": 6,
+      "conditions": {
+        "sneaking": false
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "pull_entities",
+          "radius": 10,
+          "strength": 1.0
+        },
+        {
+          "type": "sound",
+          "sound": "entity.enderman.teleport",
+          "volume": 0.6,
+          "pitch": 0.6
+        }
+      ]
+    },
+    {
+      "name": "Odpychanie",
+      "desc": "Kucnięty PPM odpycha potwory",
+      "trigger": "right_click",
+      "cooldown": 6,
+      "conditions": {
+        "sneaking": true
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "push_entities",
+          "radius": 8,
+          "strength": 1.4
+        },
+        {
+          "type": "sound",
+          "sound": "entity.breeze.wind_burst",
+          "volume": 0.7,
+          "pitch": 1.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "laska_blyskawic",
+  "name": "<gradient:#fff25e:#f59e0b>Laska błyskawic</gradient>",
+  "description": "Wskaż cel, a z nieba uderzy piorun. Rani potwory, nie podpala terenu.",
+  "category": "magia",
+  "version": 1,
+  "author": "evilesp",
+  "material": "BLAZE_ROD",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: piorun w miejsce, na które patrzysz.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Piorun",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Piorun",
+      "desc": "Błyskawica w wskazanym miejscu (do 40 bloków)",
+      "trigger": "right_click",
+      "cooldown": 8,
+      "cost": {
+        "hunger": 2
+      },
+      "cancel": true,
+      "message": "<yellow>⚡ Piorun!",
+      "actions": [
+        {
+          "type": "lightning",
+          "at": "look",
+          "range": 40,
+          "radius": 3,
+          "amount": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2044 @@
+{
+  "format": 1,
+  "name": "glosowanie-dzien-noc",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "VT"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": ""
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "VW"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": ""
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "VY"
+            },
+            "a": {
+              "VALUE": {
+                "op": "list",
+                "items": []
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "VN"
+            },
+            "a": {
+              "VALUE": {
+                "op": "list",
+                "items": []
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "VLAST"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 0
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "VOTE_SECS"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 30
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "COOLDOWN"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 300
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "start",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "dzien"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "voteday"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "start",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "noc"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "votenight"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdVote",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "glosuj"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "vote",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "tak"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "vote",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "nie"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "cmdVote",
+      "params": [
+        "p",
+        "t"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "t"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ternary",
+              "a": {
+                "IF": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "GT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "length",
+                      "a": {
+                        "VALUE": {
+                          "op": "ctx_args"
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  }
+                },
+                "THEN": {
+                  "op": "textcase",
+                  "f": {
+                    "CASE": "LOWERCASE"
+                  },
+                  "a": {
+                    "TEXT": {
+                      "op": "ctx_arg",
+                      "a": {
+                        "N": {
+                          "op": "lit",
+                          "v": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "ELSE": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "logic",
+                "f": {
+                  "OP": "OR"
+                },
+                "a": {
+                  "A": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "EQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "t"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": "dzien"
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "EQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "t"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": "day"
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "call",
+                  "name": "start",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": "dzien"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "branches": [
+                {
+                  "cond": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "OR"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "EQ"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "t"
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": "noc"
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "EQ"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "t"
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": "night"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body": [
+                    {
+                      "op": "call",
+                      "name": "start",
+                      "args": [
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "noc"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "op": "if",
+                  "branches": [
+                    {
+                      "cond": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "NEQ"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "VT"
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": ""
+                          }
+                        }
+                      },
+                      "body": [
+                        {
+                          "op": "call",
+                          "name": "menu",
+                          "args": [
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "p"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&b» &7"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Użycie: &e/glosuj dzien&7 lub &e/glosuj noc"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "start",
+      "params": [
+        "p",
+        "type"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "NEQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "VT"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": ""
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Głosowanie już trwa – oddaj głos: &e/tak &7lub &e/nie&7."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "NEQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "VT"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LT"
+                },
+                "a": {
+                  "A": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "MINUS"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "tm_now"
+                      },
+                      "B": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "VLAST"
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "MULTIPLY"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "COOLDOWN"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": 1000
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Kolejne głosowanie możliwe za &e"
+                        },
+                        {
+                          "op": "tm_duration_text",
+                          "a": {
+                            "MS": {
+                              "op": "arith",
+                              "f": {
+                                "OP": "MINUS"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "arith",
+                                  "f": {
+                                    "OP": "MULTIPLY"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "COOLDOWN"
+                                      }
+                                    },
+                                    "B": {
+                                      "op": "lit",
+                                      "v": 1000
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "arith",
+                                  "f": {
+                                    "OP": "MINUS"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "tm_now"
+                                    },
+                                    "B": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "VLAST"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "LT"
+              },
+              "a": {
+                "A": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "MINUS"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "tm_now"
+                    },
+                    "B": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "VLAST"
+                      }
+                    }
+                  }
+                },
+                "B": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "MULTIPLY"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "COOLDOWN"
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 1000
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "VT"
+          },
+          "a": {
+            "VALUE": {
+              "op": "var_get",
+              "f": {
+                "VAR": "type"
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "VW"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_get",
+              "a": {
+                "MAP": {
+                  "op": "loc_to_map",
+                  "a": {
+                    "LOC": {
+                      "op": "pl_loc",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "world"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "VY"
+          },
+          "a": {
+            "VALUE": {
+              "op": "list",
+              "items": []
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "VN"
+          },
+          "a": {
+            "VALUE": {
+              "op": "list",
+              "items": []
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "VLAST"
+          },
+          "a": {
+            "VALUE": {
+              "op": "tm_now"
+            }
+          }
+        },
+        {
+          "op": "ls_add",
+          "a": {
+            "LIST": {
+              "op": "var_get",
+              "f": {
+                "VAR": "VY"
+              }
+            },
+            "ITEM": {
+              "op": "pl_uuid",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "lit",
+              "v": "&8&m                                        "
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": " &6✦ &e"
+                },
+                {
+                  "op": "pl_name",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " &7proponuje: &f"
+                },
+                {
+                  "op": "ternary",
+                  "a": {
+                    "IF": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "EQ"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "type"
+                          }
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": "dzien"
+                        }
+                      }
+                    },
+                    "THEN": {
+                      "op": "lit",
+                      "v": "&e☀ DZIEŃ"
+                    },
+                    "ELSE": {
+                      "op": "lit",
+                      "v": "&9☾ NOC"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": " &a/tak &8– &7za   &c/nie &8– &7przeciw   &e/glosuj &8– &7menu &8("
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "VOTE_SECS"
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " s)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "lit",
+              "v": "&8&m                                        "
+            }
+          }
+        },
+        {
+          "op": "ch_bossbar_all",
+          "a": {
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&6Głosowanie: "
+                },
+                {
+                  "op": "ternary",
+                  "a": {
+                    "IF": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "EQ"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "type"
+                          }
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": "dzien"
+                        }
+                      }
+                    },
+                    "THEN": {
+                      "op": "lit",
+                      "v": "&eDZIEŃ"
+                    },
+                    "ELSE": {
+                      "op": "lit",
+                      "v": "&9NOC"
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " &8– &f/tak &7lub &f/nie"
+                }
+              ]
+            },
+            "PROGRESS": {
+              "op": "lit",
+              "v": 100
+            },
+            "SECS": {
+              "op": "var_get",
+              "f": {
+                "VAR": "VOTE_SECS"
+              }
+            }
+          },
+          "f": {
+            "COLOR": "YELLOW"
+          }
+        },
+        {
+          "op": "tm_after",
+          "a": {
+            "SECS": {
+              "op": "var_get",
+              "f": {
+                "VAR": "VOTE_SECS"
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "call",
+                "name": "tally",
+                "args": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "vote",
+      "params": [
+        "p",
+        "yes"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "VT"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": ""
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie trwa żadne głosowanie. Zaproponuj: &e/glosuj dzien&7 lub &e/glosuj noc&7."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "VT"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "ls_remove_item",
+          "a": {
+            "LIST": {
+              "op": "var_get",
+              "f": {
+                "VAR": "VY"
+              }
+            },
+            "ITEM": {
+              "op": "pl_uuid",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "ls_remove_item",
+          "a": {
+            "LIST": {
+              "op": "var_get",
+              "f": {
+                "VAR": "VN"
+              }
+            },
+            "ITEM": {
+              "op": "pl_uuid",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "var_get",
+                "f": {
+                  "VAR": "yes"
+                }
+              },
+              "body": [
+                {
+                  "op": "ls_add",
+                  "a": {
+                    "LIST": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "VY"
+                      }
+                    },
+                    "ITEM": {
+                      "op": "pl_uuid",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "ls_add",
+              "a": {
+                "LIST": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "VN"
+                  }
+                },
+                "ITEM": {
+                  "op": "pl_uuid",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&a✔ &f"
+                },
+                {
+                  "op": "lit",
+                  "v": "Twój głos: "
+                },
+                {
+                  "op": "ternary",
+                  "a": {
+                    "IF": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "yes"
+                      }
+                    },
+                    "THEN": {
+                      "op": "lit",
+                      "v": "&aTAK"
+                    },
+                    "ELSE": {
+                      "op": "lit",
+                      "v": "&cNIE"
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " &8("
+                },
+                {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "VY"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " za / "
+                },
+                {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "VN"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " przeciw)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "pl_sound",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "SOUND": {
+              "op": "lit",
+              "v": "ui.button.click"
+            },
+            "PITCH": {
+              "op": "lit",
+              "v": 1.2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "params": [
+        "p"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "VT"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": ""
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie trwa żadne głosowanie."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "VT"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "gui_open",
+          "a": {
+            "TITLE": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&8&l✦ &0Głosowanie: "
+                },
+                {
+                  "op": "ternary",
+                  "a": {
+                    "IF": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "EQ"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "VT"
+                          }
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": "dzien"
+                        }
+                      }
+                    },
+                    "THEN": {
+                      "op": "lit",
+                      "v": "DZIEŃ"
+                    },
+                    "ELSE": {
+                      "op": "lit",
+                      "v": "NOC"
+                    }
+                  }
+                }
+              ]
+            },
+            "ROWS": {
+              "op": "lit",
+              "v": 3
+            },
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 12
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "LIME_CONCRETE"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&a&lTAK"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Głosów za: &f"
+                          },
+                          {
+                            "op": "length",
+                            "a": {
+                              "VALUE": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "VY"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "TRUE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "call",
+                      "name": "vote",
+                      "args": [
+                        {
+                          "op": "ctx_player"
+                        },
+                        {
+                          "op": "lit",
+                          "v": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 14
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "RED_CONCRETE"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&c&lNIE"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Głosów przeciw: &f"
+                          },
+                          {
+                            "op": "length",
+                            "a": {
+                              "VALUE": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "VN"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "call",
+                      "name": "vote",
+                      "args": [
+                        {
+                          "op": "ctx_player"
+                        },
+                        {
+                          "op": "lit",
+                          "v": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_fill",
+                "a": {
+                  "MAT": {
+                    "op": "lit",
+                    "v": "BLACK_STAINED_GLASS_PANE"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "tally",
+      "params": [
+        "yes",
+        "no",
+        "t"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "VT"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": ""
+                  }
+                }
+              },
+              "body": []
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "VT"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "yes"
+          },
+          "a": {
+            "VALUE": {
+              "op": "length",
+              "a": {
+                "VALUE": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "VY"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "no"
+          },
+          "a": {
+            "VALUE": {
+              "op": "length",
+              "a": {
+                "VALUE": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "VN"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "t"
+          },
+          "a": {
+            "VALUE": {
+              "op": "var_get",
+              "f": {
+                "VAR": "VT"
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "VT"
+          },
+          "a": {
+            "VALUE": {
+              "op": "lit",
+              "v": ""
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "GT"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "yes"
+                    }
+                  },
+                  "B": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "no"
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "wo_time_set_world",
+                  "a": {
+                    "WORLD": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "VW"
+                      }
+                    },
+                    "VALUE": {
+                      "op": "ternary",
+                      "a": {
+                        "IF": {
+                          "op": "compare",
+                          "f": {
+                            "OP": "EQ"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "t"
+                              }
+                            },
+                            "B": {
+                              "op": "lit",
+                              "v": "dzien"
+                            }
+                          }
+                        },
+                        "THEN": {
+                          "op": "lit",
+                          "v": 1000
+                        },
+                        "ELSE": {
+                          "op": "lit",
+                          "v": 13000
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "if",
+                  "branches": [
+                    {
+                      "cond": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "EQ"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "t"
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": "dzien"
+                          }
+                        }
+                      },
+                      "body": [
+                        {
+                          "op": "wo_weather_world",
+                          "a": {
+                            "WORLD": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "VW"
+                              }
+                            }
+                          },
+                          "f": {
+                            "TYPE": "CLEAR"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "ch_broadcast",
+                  "a": {
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&a✔ &7Głosowanie zakończone: &a"
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "yes"
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": " za&7 / &c"
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "no"
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": " przeciw &8– &fczas zmieniony!"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "ch_broadcast",
+              "a": {
+                "TEXT": {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "lit",
+                      "v": "&c✖ &7Głosowanie odrzucone: &a"
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "yes"
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": " za&7 / &c"
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "no"
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": " przeciw."
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "glosowanie-dzien-noc",
+    "title": "Głosowanie: dzień / noc",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": [
+      "/voteday",
+      "/votenight",
+      "/glosuj",
+      "/tak",
+      "/nie"
+    ]
+  }
+}

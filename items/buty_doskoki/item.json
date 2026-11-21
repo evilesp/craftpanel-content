@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "buty_doskoki",
+  "name": "<gradient:#ff5a5a:#ffd23f>Buty doskoki</gradient>",
+  "description": "Skrzydlate buty: skok w biegu rzuca Cię do przodu, a upadki nic nie kosztują.",
+  "category": "mobilność",
+  "version": 1,
+  "author": "evilesp",
+  "material": "IRON_BOOTS",
+  "model_type": "generated",
+  "glint": true,
+  "unbreakable": true,
+  "hide": [
+    "attributes",
+    "unbreakable"
+  ],
+  "lore": [
+    "<gray>Biegnij i skacz, aby wykonać doskok.",
+    "<gray>Chronią przed obrażeniami od upadku.",
+    "",
+    "<dark_gray>▸ <yellow>Skok<gray>: <white>Doskok",
+    "<dark_gray>▸ <yellow>Gdy dostajesz obrażenia<gray>: <white>Miękkie lądowanie",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Doskok",
+      "desc": "Skok w biegu = szybki dash w przód",
+      "trigger": "jump",
+      "slot": "armor",
+      "cooldown": 2.5,
+      "conditions": {
+        "sprinting": true
+      },
+      "cost": {
+        "hunger": 1
+      },
+      "actions": [
+        {
+          "type": "dash",
+          "power": 1.15,
+          "up": 0.55
+        },
+        {
+          "type": "particle",
+          "particle": "cloud",
+          "count": 12,
+          "spread": 0.25,
+          "speed": 0.02,
+          "at": "feet",
+          "offset_y": 0.1
+        },
+        {
+          "type": "sound",
+          "sound": "entity.bat.takeoff",
+          "volume": 0.7,
+          "pitch": 1.4
+        }
+      ]
+    },
+    {
+      "name": "Miękkie lądowanie",
+      "desc": "Brak obrażeń od upadku",
+      "trigger": "damaged",
+      "slot": "armor",
+      "conditions": {
+        "damage_cause": [
+          "FALL"
+        ]
+      },
+      "actions": [
+        {
+          "type": "cancel_damage",
+          "percent": 100
+        },
+        {
+          "type": "particle",
+          "particle": "cloud",
+          "count": 10,
+          "spread": 0.3,
+          "speed": 0.02,
+          "at": "feet",
+          "offset_y": 0.1
+        }
+      ]
+    }
+  ]
+}

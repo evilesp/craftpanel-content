@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "koszyk_zbieracz",
+  "name": "<gradient:#d97706:#84cc16>Koszyk zbieracz</gradient>",
+  "description": "Wciąga leżące w pobliżu przedmioty prosto do ekwipunku.",
+  "category": "pomocnicze",
+  "version": 1,
+  "author": "evilesp",
+  "material": "ARMADILLO_SCUTE",
+  "model_type": "generated",
+  "max_stack": 1,
+  "lore": [
+    "<gray>Trzymany w ręku: zbiera przedmioty w promieniu 5 bloków.",
+    "",
+    "<dark_gray>▸ <yellow>Pasywnie<gray>: <white>Zbieranie",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Zbieranie",
+      "desc": "Zbiera przedmioty w promieniu 5 bloków",
+      "trigger": "passive",
+      "slot": "hands",
+      "interval": 0.5,
+      "actions": [
+        {
+          "type": "collect_items",
+          "radius": 5,
+          "max": 8
+        }
+      ]
+    }
+  ]
+}

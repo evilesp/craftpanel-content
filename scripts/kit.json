@@ -1,0 +1,2985 @@
+{
+  "format": 1,
+  "name": "kit",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "KITS"
+            },
+            "a": {
+              "VALUE": {
+                "op": "json_parse",
+                "a": {
+                  "TEXT": {
+                    "op": "lit",
+                    "v": "{\"starter\":{\"name\":\"&a&lStarter\",\"icon\":\"WOODEN_SWORD\",\"cd\":0,\"perm\":\"\",\"desc\":\"Na dobry początek – jednorazowo.\",\"items\":[\"STONE_SWORD:1\",\"STONE_PICKAXE:1\",\"STONE_AXE:1\",\"STONE_SHOVEL:1\",\"COOKED_BEEF:16\",\"TORCH:16\",\"OAK_BOAT:1\"]},\"jedzenie\":{\"name\":\"&6&lJedzenie\",\"icon\":\"COOKED_BEEF\",\"cd\":1800,\"perm\":\"\",\"desc\":\"Syty posiłek co 30 minut.\",\"items\":[\"COOKED_BEEF:24\",\"GOLDEN_CARROT:12\",\"BREAD:16\"]},\"narzedzia\":{\"name\":\"&b&lNarzędzia\",\"icon\":\"IRON_PICKAXE\",\"cd\":21600,\"perm\":\"\",\"desc\":\"Żelazne narzędzia co 6 godzin.\",\"items\":[\"IRON_PICKAXE:1:efficiency=2\",\"IRON_AXE:1:efficiency=2\",\"IRON_SHOVEL:1\",\"IRON_SWORD:1\",\"COOKED_BEEF:16\"]},\"gornik\":{\"name\":\"&e&lGórnik &8(VIP)\",\"icon\":\"DIAMOND_PICKAXE\",\"cd\":43200,\"perm\":\"craftpanel.kit.gornik\",\"desc\":\"Dla górników – co 12 godzin.\",\"items\":[\"DIAMOND_PICKAXE:1:efficiency=3,unbreaking=2\",\"TORCH:64\",\"COOKED_BEEF:32\",\"WATER_BUCKET:1\"]},\"vip\":{\"name\":\"&d&lVIP\",\"icon\":\"NETHER_STAR\",\"cd\":86400,\"perm\":\"craftpanel.kit.vip\",\"desc\":\"Zestaw VIP – raz dziennie.\",\"items\":[\"DIAMOND:8\",\"GOLDEN_APPLE:4\",\"EXPERIENCE_BOTTLE:32\",\"ENDER_PEARL:8\"]}}"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdKit",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "kit"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "menu",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "kits"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "slotAt",
+      "params": [
+        "i",
+        "n",
+        "row",
+        "cnt"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "row"
+          },
+          "a": {
+            "VALUE": {
+              "op": "round",
+              "f": {
+                "OP": "ROUNDDOWN"
+              },
+              "a": {
+                "NUM": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "DIVIDE"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "i"
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 7
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "cnt"
+          },
+          "a": {
+            "VALUE": {
+              "op": "arith",
+              "f": {
+                "OP": "MINUS"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "n"
+                  }
+                },
+                "B": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "MULTIPLY"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "row"
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 7
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "cnt"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ternary",
+              "a": {
+                "IF": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "GT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "cnt"
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 7
+                    }
+                  }
+                },
+                "THEN": {
+                  "op": "lit",
+                  "v": 7
+                },
+                "ELSE": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "cnt"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ret": {
+        "op": "arith",
+        "f": {
+          "OP": "ADD"
+        },
+        "a": {
+          "A": {
+            "op": "arith",
+            "f": {
+              "OP": "ADD"
+            },
+            "a": {
+              "A": {
+                "op": "arith",
+                "f": {
+                  "OP": "ADD"
+                },
+                "a": {
+                  "A": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "ADD"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "lit",
+                        "v": 10
+                      },
+                      "B": {
+                        "op": "arith",
+                        "f": {
+                          "OP": "MULTIPLY"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "lit",
+                            "v": 9
+                          },
+                          "B": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "row"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 1
+                  }
+                }
+              },
+              "B": {
+                "op": "round",
+                "f": {
+                  "OP": "ROUNDDOWN"
+                },
+                "a": {
+                  "NUM": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "DIVIDE"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "arith",
+                        "f": {
+                          "OP": "MINUS"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "lit",
+                            "v": 7
+                          },
+                          "B": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "cnt"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": 2
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "B": {
+            "op": "arith",
+            "f": {
+              "OP": "MOD"
+            },
+            "a": {
+              "A": {
+                "op": "var_get",
+                "f": {
+                  "VAR": "i"
+                }
+              },
+              "B": {
+                "op": "lit",
+                "v": 7
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "giveSpec",
+      "params": [
+        "p",
+        "spec",
+        "parts",
+        "it",
+        "e",
+        "kv"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "parts"
+          },
+          "a": {
+            "VALUE": {
+              "op": "tx_split",
+              "a": {
+                "TEXT": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "spec"
+                  }
+                },
+                "SEP": {
+                  "op": "lit",
+                  "v": ":"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "it"
+          },
+          "a": {
+            "VALUE": {
+              "op": "it_make",
+              "a": {
+                "MAT": {
+                  "op": "list_get",
+                  "f": {
+                    "MODE": "GET",
+                    "WHERE": "FROM_START"
+                  },
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "parts"
+                      }
+                    },
+                    "AT": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  }
+                },
+                "NAME": {
+                  "op": "lit",
+                  "v": ""
+                },
+                "LORE": {
+                  "op": "lit",
+                  "v": ""
+                },
+                "AMOUNT": {
+                  "op": "tx_number",
+                  "a": {
+                    "TEXT": {
+                      "op": "list_get",
+                      "f": {
+                        "MODE": "GET",
+                        "WHERE": "FROM_START"
+                      },
+                      "a": {
+                        "VALUE": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "parts"
+                          }
+                        },
+                        "AT": {
+                          "op": "lit",
+                          "v": 2
+                        }
+                      }
+                    }
+                  }
+                },
+                "TAG": {
+                  "op": "lit",
+                  "v": ""
+                }
+              },
+              "f": {
+                "GLOW": "FALSE"
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "GTE"
+                },
+                "a": {
+                  "A": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "parts"
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 3
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "foreach",
+                  "f": {
+                    "VAR": "e"
+                  },
+                  "a": {
+                    "LIST": {
+                      "op": "tx_split",
+                      "a": {
+                        "TEXT": {
+                          "op": "list_get",
+                          "f": {
+                            "MODE": "GET",
+                            "WHERE": "FROM_START"
+                          },
+                          "a": {
+                            "VALUE": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "parts"
+                              }
+                            },
+                            "AT": {
+                              "op": "lit",
+                              "v": 3
+                            }
+                          }
+                        },
+                        "SEP": {
+                          "op": "lit",
+                          "v": ","
+                        }
+                      }
+                    }
+                  },
+                  "s": {
+                    "DO": [
+                      {
+                        "op": "var_set",
+                        "f": {
+                          "VAR": "kv"
+                        },
+                        "a": {
+                          "VALUE": {
+                            "op": "tx_split",
+                            "a": {
+                              "TEXT": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "e"
+                                }
+                              },
+                              "SEP": {
+                                "op": "lit",
+                                "v": "="
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "op": "var_set",
+                        "f": {
+                          "VAR": "it"
+                        },
+                        "a": {
+                          "VALUE": {
+                            "op": "it_enchant",
+                            "a": {
+                              "ITEM": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "it"
+                                }
+                              },
+                              "ENCH": {
+                                "op": "list_get",
+                                "f": {
+                                  "MODE": "GET",
+                                  "WHERE": "FROM_START"
+                                },
+                                "a": {
+                                  "VALUE": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "kv"
+                                    }
+                                  },
+                                  "AT": {
+                                    "op": "lit",
+                                    "v": 1
+                                  }
+                                }
+                              },
+                              "LEVEL": {
+                                "op": "tx_number",
+                                "a": {
+                                  "TEXT": {
+                                    "op": "list_get",
+                                    "f": {
+                                      "MODE": "GET",
+                                      "WHERE": "FROM_START"
+                                    },
+                                    "a": {
+                                      "VALUE": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "kv"
+                                        }
+                                      },
+                                      "AT": {
+                                        "op": "lit",
+                                        "v": 2
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "pl_give_or_stash",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "ITEM": {
+              "op": "var_get",
+              "f": {
+                "VAR": "it"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "nice",
+      "params": [
+        "spec",
+        "parts"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "parts"
+          },
+          "a": {
+            "VALUE": {
+              "op": "tx_split",
+              "a": {
+                "TEXT": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "spec"
+                  }
+                },
+                "SEP": {
+                  "op": "lit",
+                  "v": ":"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ret": {
+        "op": "join",
+        "items": [
+          {
+            "op": "lit",
+            "v": "&8• &f"
+          },
+          {
+            "op": "list_get",
+            "f": {
+              "MODE": "GET",
+              "WHERE": "FROM_START"
+            },
+            "a": {
+              "VALUE": {
+                "op": "var_get",
+                "f": {
+                  "VAR": "parts"
+                }
+              },
+              "AT": {
+                "op": "lit",
+                "v": 2
+              }
+            }
+          },
+          {
+            "op": "lit",
+            "v": "× &7"
+          },
+          {
+            "op": "tx_replace",
+            "a": {
+              "TEXT": {
+                "op": "textcase",
+                "f": {
+                  "CASE": "LOWERCASE"
+                },
+                "a": {
+                  "TEXT": {
+                    "op": "list_get",
+                    "f": {
+                      "MODE": "GET",
+                      "WHERE": "FROM_START"
+                    },
+                    "a": {
+                      "VALUE": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "parts"
+                        }
+                      },
+                      "AT": {
+                        "op": "lit",
+                        "v": 1
+                      }
+                    }
+                  }
+                }
+              },
+              "FROM": {
+                "op": "lit",
+                "v": "_"
+              },
+              "TO": {
+                "op": "lit",
+                "v": " "
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "left",
+      "params": [
+        "p",
+        "k",
+        "c",
+        "last"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "c"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_get",
+              "a": {
+                "MAP": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "KITS"
+                  }
+                },
+                "KEY": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "k"
+                  }
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "last"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_pget",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "KEY": {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "lit",
+                      "v": "kit_"
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "k"
+                      }
+                    }
+                  ]
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "logic",
+              "f": {
+                "OP": "AND"
+              },
+              "a": {
+                "A": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "EQ"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "map_get",
+                      "a": {
+                        "MAP": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "c"
+                          }
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "cd"
+                        },
+                        "DEFAULT": {
+                          "op": "lit",
+                          "v": 0
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  }
+                },
+                "B": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "GT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "last"
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": -1
+            }
+          }
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "last"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": 0
+            }
+          }
+        }
+      ],
+      "ret": {
+        "op": "ternary",
+        "a": {
+          "IF": {
+            "op": "compare",
+            "f": {
+              "OP": "GT"
+            },
+            "a": {
+              "A": {
+                "op": "lit",
+                "v": 0
+              },
+              "B": {
+                "op": "arith",
+                "f": {
+                  "OP": "MINUS"
+                },
+                "a": {
+                  "A": {
+                    "op": "map_get",
+                    "a": {
+                      "MAP": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "c"
+                        }
+                      },
+                      "KEY": {
+                        "op": "lit",
+                        "v": "cd"
+                      },
+                      "DEFAULT": {
+                        "op": "lit",
+                        "v": 0
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "round",
+                    "f": {
+                      "OP": "ROUNDDOWN"
+                    },
+                    "a": {
+                      "NUM": {
+                        "op": "arith",
+                        "f": {
+                          "OP": "DIVIDE"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "arith",
+                            "f": {
+                              "OP": "MINUS"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "tm_now"
+                              },
+                              "B": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "last"
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": 1000
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "THEN": {
+            "op": "lit",
+            "v": 0
+          },
+          "ELSE": {
+            "op": "arith",
+            "f": {
+              "OP": "MINUS"
+            },
+            "a": {
+              "A": {
+                "op": "map_get",
+                "a": {
+                  "MAP": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "c"
+                    }
+                  },
+                  "KEY": {
+                    "op": "lit",
+                    "v": "cd"
+                  },
+                  "DEFAULT": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              },
+              "B": {
+                "op": "round",
+                "f": {
+                  "OP": "ROUNDDOWN"
+                },
+                "a": {
+                  "NUM": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "DIVIDE"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "arith",
+                        "f": {
+                          "OP": "MINUS"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "tm_now"
+                          },
+                          "B": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "last"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": 1000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "allowed",
+      "params": [
+        "p",
+        "k",
+        "c"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "c"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_get",
+              "a": {
+                "MAP": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "KITS"
+                  }
+                },
+                "KEY": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "k"
+                  }
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ret": {
+        "op": "logic",
+        "f": {
+          "OP": "OR"
+        },
+        "a": {
+          "A": {
+            "op": "compare",
+            "f": {
+              "OP": "EQ"
+            },
+            "a": {
+              "A": {
+                "op": "map_get",
+                "a": {
+                  "MAP": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "c"
+                    }
+                  },
+                  "KEY": {
+                    "op": "lit",
+                    "v": "perm"
+                  },
+                  "DEFAULT": {
+                    "op": "lit",
+                    "v": ""
+                  }
+                }
+              },
+              "B": {
+                "op": "lit",
+                "v": ""
+              }
+            }
+          },
+          "B": {
+            "op": "logic",
+            "f": {
+              "OP": "OR"
+            },
+            "a": {
+              "A": {
+                "op": "pl_perm",
+                "a": {
+                  "P": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "p"
+                    }
+                  },
+                  "PERM": {
+                    "op": "map_get",
+                    "a": {
+                      "MAP": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "c"
+                        }
+                      },
+                      "KEY": {
+                        "op": "lit",
+                        "v": "perm"
+                      },
+                      "DEFAULT": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    }
+                  }
+                }
+              },
+              "B": {
+                "op": "logic",
+                "f": {
+                  "OP": "OR"
+                },
+                "a": {
+                  "A": {
+                    "op": "pl_is_op",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "pl_perm",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      },
+                      "PERM": {
+                        "op": "lit",
+                        "v": "craftpanel.admin"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "claim",
+      "params": [
+        "p",
+        "k",
+        "c",
+        "s",
+        "l"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "not",
+                "a": {
+                  "BOOL": {
+                    "op": "map_has",
+                    "a": {
+                      "MAP": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "KITS"
+                        }
+                      },
+                      "KEY": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "k"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie ma takiego zestawu. Dostępne: &f"
+                        },
+                        {
+                          "op": "tx_join_list",
+                          "a": {
+                            "LIST": {
+                              "op": "map_keys",
+                              "a": {
+                                "MAP": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "KITS"
+                                  }
+                                }
+                              }
+                            },
+                            "SEP": {
+                              "op": "lit",
+                              "v": ", "
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "not",
+              "a": {
+                "BOOL": {
+                  "op": "map_has",
+                  "a": {
+                    "MAP": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "KITS"
+                      }
+                    },
+                    "KEY": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "k"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "not",
+                "a": {
+                  "BOOL": {
+                    "op": "call",
+                    "name": "allowed",
+                    "args": [
+                      {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      },
+                      {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "k"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie masz uprawnień do tego zestawu."
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "op": "pl_sound",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "SOUND": {
+                      "op": "lit",
+                      "v": "entity.villager.no"
+                    },
+                    "PITCH": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "not",
+              "a": {
+                "BOOL": {
+                  "op": "call",
+                  "name": "allowed",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "k"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "l"
+          },
+          "a": {
+            "VALUE": {
+              "op": "call",
+              "name": "left",
+              "args": [
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "k"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "l"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": -1
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Ten zestaw można odebrać tylko raz."
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "op": "pl_sound",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "SOUND": {
+                      "op": "lit",
+                      "v": "entity.villager.no"
+                    },
+                    "PITCH": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "l"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": -1
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "GT"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "l"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Zestaw będzie dostępny za &e"
+                        },
+                        {
+                          "op": "tm_duration_text",
+                          "a": {
+                            "MS": {
+                              "op": "arith",
+                              "f": {
+                                "OP": "MULTIPLY"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "l"
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": 1000
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7."
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "op": "pl_sound",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "SOUND": {
+                      "op": "lit",
+                      "v": "entity.villager.no"
+                    },
+                    "PITCH": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "GT"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "l"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "c"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_get",
+              "a": {
+                "MAP": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "KITS"
+                  }
+                },
+                "KEY": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "k"
+                  }
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "foreach",
+          "f": {
+            "VAR": "s"
+          },
+          "a": {
+            "LIST": {
+              "op": "map_get",
+              "a": {
+                "MAP": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "c"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "items"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "call",
+                "name": "giveSpec",
+                "args": [
+                  {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "p"
+                    }
+                  },
+                  {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "s"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "db_pset",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "KEY": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "kit_"
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "k"
+                  }
+                }
+              ]
+            },
+            "VALUE": {
+              "op": "tm_now"
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&a✔ &f"
+                },
+                {
+                  "op": "lit",
+                  "v": "Odebrano zestaw "
+                },
+                {
+                  "op": "map_get",
+                  "a": {
+                    "MAP": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "c"
+                      }
+                    },
+                    "KEY": {
+                      "op": "lit",
+                      "v": "name"
+                    },
+                    "DEFAULT": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "k"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": "&f!"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "pl_sound",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "SOUND": {
+              "op": "lit",
+              "v": "entity.player.levelup"
+            },
+            "PITCH": {
+              "op": "lit",
+              "v": 1.3
+            }
+          }
+        },
+        {
+          "op": "fx_burst",
+          "a": {
+            "PARTICLE": {
+              "op": "lit",
+              "v": "happy_villager"
+            },
+            "LOC": {
+              "op": "pl_loc",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            },
+            "RADIUS": {
+              "op": "lit",
+              "v": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "cmdKit",
+      "params": [
+        "p"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "ctx_args"
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "call",
+                  "name": "menu",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "call",
+              "name": "claim",
+              "args": [
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                {
+                  "op": "textcase",
+                  "f": {
+                    "CASE": "LOWERCASE"
+                  },
+                  "a": {
+                    "TEXT": {
+                      "op": "ctx_arg",
+                      "a": {
+                        "N": {
+                          "op": "lit",
+                          "v": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "params": [
+        "p",
+        "keys",
+        "n",
+        "rows",
+        "i",
+        "k",
+        "c",
+        "l",
+        "ok",
+        "s",
+        "status",
+        "lore"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "keys"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_keys",
+              "a": {
+                "MAP": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "KITS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "n"
+          },
+          "a": {
+            "VALUE": {
+              "op": "length",
+              "a": {
+                "VALUE": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "keys"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "rows"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ternary",
+              "a": {
+                "IF": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "LT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "lit",
+                      "v": 6
+                    },
+                    "B": {
+                      "op": "arith",
+                      "f": {
+                        "OP": "ADD"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "lit",
+                          "v": 2
+                        },
+                        "B": {
+                          "op": "ternary",
+                          "a": {
+                            "IF": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "GT"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "lit",
+                                  "v": 1
+                                },
+                                "B": {
+                                  "op": "round",
+                                  "f": {
+                                    "OP": "ROUNDDOWN"
+                                  },
+                                  "a": {
+                                    "NUM": {
+                                      "op": "arith",
+                                      "f": {
+                                        "OP": "DIVIDE"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "arith",
+                                          "f": {
+                                            "OP": "ADD"
+                                          },
+                                          "a": {
+                                            "A": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "n"
+                                              }
+                                            },
+                                            "B": {
+                                              "op": "lit",
+                                              "v": 6
+                                            }
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "lit",
+                                          "v": 7
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "THEN": {
+                              "op": "lit",
+                              "v": 1
+                            },
+                            "ELSE": {
+                              "op": "round",
+                              "f": {
+                                "OP": "ROUNDDOWN"
+                              },
+                              "a": {
+                                "NUM": {
+                                  "op": "arith",
+                                  "f": {
+                                    "OP": "DIVIDE"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "arith",
+                                      "f": {
+                                        "OP": "ADD"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "n"
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "lit",
+                                          "v": 6
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "op": "lit",
+                                      "v": 7
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "THEN": {
+                  "op": "lit",
+                  "v": 6
+                },
+                "ELSE": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "ADD"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "lit",
+                      "v": 2
+                    },
+                    "B": {
+                      "op": "ternary",
+                      "a": {
+                        "IF": {
+                          "op": "compare",
+                          "f": {
+                            "OP": "GT"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "lit",
+                              "v": 1
+                            },
+                            "B": {
+                              "op": "round",
+                              "f": {
+                                "OP": "ROUNDDOWN"
+                              },
+                              "a": {
+                                "NUM": {
+                                  "op": "arith",
+                                  "f": {
+                                    "OP": "DIVIDE"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "arith",
+                                      "f": {
+                                        "OP": "ADD"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "n"
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "lit",
+                                          "v": 6
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "op": "lit",
+                                      "v": 7
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "THEN": {
+                          "op": "lit",
+                          "v": 1
+                        },
+                        "ELSE": {
+                          "op": "round",
+                          "f": {
+                            "OP": "ROUNDDOWN"
+                          },
+                          "a": {
+                            "NUM": {
+                              "op": "arith",
+                              "f": {
+                                "OP": "DIVIDE"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "arith",
+                                  "f": {
+                                    "OP": "ADD"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "n"
+                                      }
+                                    },
+                                    "B": {
+                                      "op": "lit",
+                                      "v": 6
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": 7
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "gui_open",
+          "a": {
+            "TITLE": {
+              "op": "lit",
+              "v": "&8&l✦ &0Zestawy"
+            },
+            "ROWS": {
+              "op": "var_get",
+              "f": {
+                "VAR": "rows"
+              }
+            },
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "for",
+                "f": {
+                  "VAR": "i"
+                },
+                "a": {
+                  "FROM": {
+                    "op": "lit",
+                    "v": 0
+                  },
+                  "TO": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "MINUS"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "n"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": 1
+                      }
+                    }
+                  },
+                  "BY": {
+                    "op": "lit",
+                    "v": 1
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "var_set",
+                      "f": {
+                        "VAR": "k"
+                      },
+                      "a": {
+                        "VALUE": {
+                          "op": "list_get",
+                          "f": {
+                            "MODE": "GET",
+                            "WHERE": "FROM_START"
+                          },
+                          "a": {
+                            "VALUE": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "keys"
+                              }
+                            },
+                            "AT": {
+                              "op": "arith",
+                              "f": {
+                                "OP": "ADD"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "i"
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": 1
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "var_set",
+                      "f": {
+                        "VAR": "c"
+                      },
+                      "a": {
+                        "VALUE": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "KITS"
+                              }
+                            },
+                            "KEY": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "k"
+                              }
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": null
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "var_set",
+                      "f": {
+                        "VAR": "l"
+                      },
+                      "a": {
+                        "VALUE": {
+                          "op": "call",
+                          "name": "left",
+                          "args": [
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "p"
+                              }
+                            },
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "k"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "op": "var_set",
+                      "f": {
+                        "VAR": "ok"
+                      },
+                      "a": {
+                        "VALUE": {
+                          "op": "call",
+                          "name": "allowed",
+                          "args": [
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "p"
+                              }
+                            },
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "k"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "op": "var_set",
+                      "f": {
+                        "VAR": "status"
+                      },
+                      "a": {
+                        "VALUE": {
+                          "op": "ternary",
+                          "a": {
+                            "IF": {
+                              "op": "not",
+                              "a": {
+                                "BOOL": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "ok"
+                                  }
+                                }
+                              }
+                            },
+                            "THEN": {
+                              "op": "lit",
+                              "v": "&c✖ Brak uprawnień"
+                            },
+                            "ELSE": {
+                              "op": "ternary",
+                              "a": {
+                                "IF": {
+                                  "op": "compare",
+                                  "f": {
+                                    "OP": "EQ"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "l"
+                                      }
+                                    },
+                                    "B": {
+                                      "op": "lit",
+                                      "v": -1
+                                    }
+                                  }
+                                },
+                                "THEN": {
+                                  "op": "lit",
+                                  "v": "&c✖ Odebrany (jednorazowy)"
+                                },
+                                "ELSE": {
+                                  "op": "ternary",
+                                  "a": {
+                                    "IF": {
+                                      "op": "compare",
+                                      "f": {
+                                        "OP": "GT"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "l"
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "lit",
+                                          "v": 0
+                                        }
+                                      }
+                                    },
+                                    "THEN": {
+                                      "op": "join",
+                                      "items": [
+                                        {
+                                          "op": "lit",
+                                          "v": "&e⏳ Za "
+                                        },
+                                        {
+                                          "op": "tm_duration_text",
+                                          "a": {
+                                            "MS": {
+                                              "op": "arith",
+                                              "f": {
+                                                "OP": "MULTIPLY"
+                                              },
+                                              "a": {
+                                                "A": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "l"
+                                                  }
+                                                },
+                                                "B": {
+                                                  "op": "lit",
+                                                  "v": 1000
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "ELSE": {
+                                      "op": "lit",
+                                      "v": "&a✔ Kliknij, aby odebrać"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "var_set",
+                      "f": {
+                        "VAR": "lore"
+                      },
+                      "a": {
+                        "VALUE": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&7"
+                            },
+                            {
+                              "op": "map_get",
+                              "a": {
+                                "MAP": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "c"
+                                  }
+                                },
+                                "KEY": {
+                                  "op": "lit",
+                                  "v": "desc"
+                                },
+                                "DEFAULT": {
+                                  "op": "lit",
+                                  "v": ""
+                                }
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": "|"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "|"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "op": "foreach",
+                      "f": {
+                        "VAR": "s"
+                      },
+                      "a": {
+                        "LIST": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "c"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "items"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": null
+                            }
+                          }
+                        }
+                      },
+                      "s": {
+                        "DO": [
+                          {
+                            "op": "var_set",
+                            "f": {
+                              "VAR": "lore"
+                            },
+                            "a": {
+                              "VALUE": {
+                                "op": "join",
+                                "items": [
+                                  {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "lore"
+                                    }
+                                  },
+                                  {
+                                    "op": "call",
+                                    "name": "nice",
+                                    "args": [
+                                      {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "s"
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "lit",
+                                    "v": "|"
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "op": "var_set",
+                      "f": {
+                        "VAR": "lore"
+                      },
+                      "a": {
+                        "VALUE": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "lore"
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": "|"
+                            },
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "status"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "op": "gui_button",
+                      "a": {
+                        "SLOT": {
+                          "op": "call",
+                          "name": "slotAt",
+                          "args": [
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "i"
+                              }
+                            },
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "n"
+                              }
+                            }
+                          ]
+                        },
+                        "ITEM": {
+                          "op": "ternary",
+                          "a": {
+                            "IF": {
+                              "op": "logic",
+                              "f": {
+                                "OP": "AND"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "ok"
+                                  }
+                                },
+                                "B": {
+                                  "op": "compare",
+                                  "f": {
+                                    "OP": "EQ"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "l"
+                                      }
+                                    },
+                                    "B": {
+                                      "op": "lit",
+                                      "v": 0
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "THEN": {
+                              "op": "it_make",
+                              "a": {
+                                "MAT": {
+                                  "op": "map_get",
+                                  "a": {
+                                    "MAP": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "c"
+                                      }
+                                    },
+                                    "KEY": {
+                                      "op": "lit",
+                                      "v": "icon"
+                                    },
+                                    "DEFAULT": {
+                                      "op": "lit",
+                                      "v": "CHEST"
+                                    }
+                                  }
+                                },
+                                "NAME": {
+                                  "op": "map_get",
+                                  "a": {
+                                    "MAP": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "c"
+                                      }
+                                    },
+                                    "KEY": {
+                                      "op": "lit",
+                                      "v": "name"
+                                    },
+                                    "DEFAULT": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "k"
+                                      }
+                                    }
+                                  }
+                                },
+                                "LORE": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "lore"
+                                  }
+                                },
+                                "AMOUNT": {
+                                  "op": "lit",
+                                  "v": 1
+                                },
+                                "TAG": {
+                                  "op": "lit",
+                                  "v": ""
+                                }
+                              },
+                              "f": {
+                                "GLOW": "TRUE"
+                              }
+                            },
+                            "ELSE": {
+                              "op": "it_make",
+                              "a": {
+                                "MAT": {
+                                  "op": "map_get",
+                                  "a": {
+                                    "MAP": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "c"
+                                      }
+                                    },
+                                    "KEY": {
+                                      "op": "lit",
+                                      "v": "icon"
+                                    },
+                                    "DEFAULT": {
+                                      "op": "lit",
+                                      "v": "CHEST"
+                                    }
+                                  }
+                                },
+                                "NAME": {
+                                  "op": "map_get",
+                                  "a": {
+                                    "MAP": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "c"
+                                      }
+                                    },
+                                    "KEY": {
+                                      "op": "lit",
+                                      "v": "name"
+                                    },
+                                    "DEFAULT": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "k"
+                                      }
+                                    }
+                                  }
+                                },
+                                "LORE": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "lore"
+                                  }
+                                },
+                                "AMOUNT": {
+                                  "op": "lit",
+                                  "v": 1
+                                },
+                                "TAG": {
+                                  "op": "lit",
+                                  "v": ""
+                                }
+                              },
+                              "f": {
+                                "GLOW": "FALSE"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "s": {
+                        "DO": [
+                          {
+                            "op": "gui_close",
+                            "a": {
+                              "P": {
+                                "op": "ctx_player"
+                              }
+                            }
+                          },
+                          {
+                            "op": "call",
+                            "name": "claim",
+                            "args": [
+                              {
+                                "op": "ctx_player"
+                              },
+                              {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "k"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "MULTIPLY"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "rows"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": 9
+                      }
+                    }
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "BARRIER"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&cZamknij"
+                      },
+                      "LORE": {
+                        "op": "lit",
+                        "v": ""
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_fill",
+                "a": {
+                  "MAT": {
+                    "op": "lit",
+                    "v": "BLACK_STAINED_GLASS_PANE"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "kit",
+    "title": "Zestawy /kit",
+    "version": "1.0.0",
+    "craftbridge": "1.0.0",
+    "commands": [
+      "/kit",
+      "/kits"
+    ]
+  }
+}

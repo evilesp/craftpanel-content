@@ -1,0 +1,837 @@
+{
+  "format": 1,
+  "name": "afk",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "AFTER"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 300
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "STEP"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 5
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_timer",
+      "s": {
+        "DO": [
+          {
+            "op": "call",
+            "name": "tickAll",
+            "args": []
+          }
+        ]
+      },
+      "f": {
+        "SECS": 5
+      }
+    },
+    {
+      "op": "ev_join",
+      "s": {
+        "DO": [
+          {
+            "op": "db_pset",
+            "a": {
+              "P": {
+                "op": "ctx_player"
+              },
+              "KEY": {
+                "op": "lit",
+                "v": "afk"
+              },
+              "VALUE": {
+                "op": "lit",
+                "v": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "if",
+                    "branches": [
+                      {
+                        "cond": {
+                          "op": "compare",
+                          "f": {
+                            "OP": "EQ"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "db_pget",
+                              "a": {
+                                "P": {
+                                  "op": "ctx_player"
+                                },
+                                "KEY": {
+                                  "op": "lit",
+                                  "v": "afk"
+                                },
+                                "DEFAULT": {
+                                  "op": "lit",
+                                  "v": false
+                                }
+                              }
+                            },
+                            "B": {
+                              "op": "lit",
+                              "v": true
+                            }
+                          }
+                        },
+                        "body": [
+                          {
+                            "op": "call",
+                            "name": "back",
+                            "args": [
+                              {
+                                "op": "ctx_player"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "call",
+                        "name": "go",
+                        "args": [
+                          {
+                            "op": "ctx_player"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "afk"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "tickAll",
+      "params": [
+        "x"
+      ],
+      "body": [
+        {
+          "op": "foreach",
+          "f": {
+            "VAR": "x"
+          },
+          "a": {
+            "LIST": {
+              "op": "pl_online"
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "call",
+                "name": "tick",
+                "args": [
+                  {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "x"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "go",
+      "params": [
+        "p"
+      ],
+      "body": [
+        {
+          "op": "db_pset",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "afk"
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": true
+            }
+          }
+        },
+        {
+          "op": "db_pset",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "afk_idle"
+            },
+            "VALUE": {
+              "op": "var_get",
+              "f": {
+                "VAR": "AFTER"
+              }
+            }
+          }
+        },
+        {
+          "op": "pl_tab_name",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&7[AFK] "
+                },
+                {
+                  "op": "pl_name",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&8* &7"
+                },
+                {
+                  "op": "pl_name",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " jest teraz &eAFK"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "back",
+      "params": [
+        "p"
+      ],
+      "body": [
+        {
+          "op": "db_pset",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "afk"
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": false
+            }
+          }
+        },
+        {
+          "op": "db_pset",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "afk_idle"
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": 0
+            }
+          }
+        },
+        {
+          "op": "pl_tab_name",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "pl_name",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&8* &7"
+                },
+                {
+                  "op": "pl_name",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " wrócił(a)"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tick",
+      "params": [
+        "p",
+        "m",
+        "key",
+        "idle"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "m"
+          },
+          "a": {
+            "VALUE": {
+              "op": "loc_to_map",
+              "a": {
+                "LOC": {
+                  "op": "pl_loc",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "key"
+          },
+          "a": {
+            "VALUE": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "round",
+                  "f": {
+                    "OP": "ROUNDDOWN"
+                  },
+                  "a": {
+                    "NUM": {
+                      "op": "map_get",
+                      "a": {
+                        "MAP": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "m"
+                          }
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "x"
+                        },
+                        "DEFAULT": {
+                          "op": "lit",
+                          "v": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": ","
+                },
+                {
+                  "op": "round",
+                  "f": {
+                    "OP": "ROUNDDOWN"
+                  },
+                  "a": {
+                    "NUM": {
+                      "op": "map_get",
+                      "a": {
+                        "MAP": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "m"
+                          }
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "z"
+                        },
+                        "DEFAULT": {
+                          "op": "lit",
+                          "v": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": ","
+                },
+                {
+                  "op": "round",
+                  "f": {
+                    "OP": "ROUNDDOWN"
+                  },
+                  "a": {
+                    "NUM": {
+                      "op": "arith",
+                      "f": {
+                        "OP": "DIVIDE"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "yaw"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": 10
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "NEQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "db_pget",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      },
+                      "KEY": {
+                        "op": "lit",
+                        "v": "afk_key"
+                      },
+                      "DEFAULT": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "key"
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "db_pset",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "KEY": {
+                      "op": "lit",
+                      "v": "afk_key"
+                    },
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "key"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "db_pset",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "KEY": {
+                      "op": "lit",
+                      "v": "afk_idle"
+                    },
+                    "VALUE": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  }
+                },
+                {
+                  "op": "if",
+                  "branches": [
+                    {
+                      "cond": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "EQ"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "db_pget",
+                            "a": {
+                              "P": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "p"
+                                }
+                              },
+                              "KEY": {
+                                "op": "lit",
+                                "v": "afk"
+                              },
+                              "DEFAULT": {
+                                "op": "lit",
+                                "v": false
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": true
+                          }
+                        }
+                      },
+                      "body": [
+                        {
+                          "op": "call",
+                          "name": "back",
+                          "args": [
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "p"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "var_set",
+              "f": {
+                "VAR": "idle"
+              },
+              "a": {
+                "VALUE": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "ADD"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "db_pget",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "afk_idle"
+                        },
+                        "DEFAULT": {
+                          "op": "lit",
+                          "v": 0
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "STEP"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "op": "db_pset",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "afk_idle"
+                },
+                "VALUE": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "idle"
+                  }
+                }
+              }
+            },
+            {
+              "op": "if",
+              "branches": [
+                {
+                  "cond": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "AND"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "GTE"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "idle"
+                            }
+                          },
+                          "B": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "AFTER"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "NEQ"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "db_pget",
+                            "a": {
+                              "P": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "p"
+                                }
+                              },
+                              "KEY": {
+                                "op": "lit",
+                                "v": "afk"
+                              },
+                              "DEFAULT": {
+                                "op": "lit",
+                                "v": false
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": true
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body": [
+                    {
+                      "op": "call",
+                      "name": "go",
+                      "args": [
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "afk",
+    "title": "Tryb AFK /afk (automatyczny)",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": [
+      "/afk"
+    ]
+  }
+}

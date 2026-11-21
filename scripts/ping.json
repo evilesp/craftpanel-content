@@ -1,0 +1,333 @@
+{
+  "format": 1,
+  "name": "ping",
+  "handlers": [
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdPing",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "ping"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "cmdPing",
+      "params": [
+        "p",
+        "t",
+        "ms"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "t"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ternary",
+              "a": {
+                "IF": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "GT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "length",
+                      "a": {
+                        "VALUE": {
+                          "op": "ctx_args"
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  }
+                },
+                "THEN": {
+                  "op": "pl_by_name",
+                  "a": {
+                    "NAME": {
+                      "op": "ctx_arg",
+                      "a": {
+                        "N": {
+                          "op": "lit",
+                          "v": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "ELSE": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "t"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": null
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Gracz „&e"
+                        },
+                        {
+                          "op": "ctx_arg",
+                          "a": {
+                            "N": {
+                              "op": "lit",
+                              "v": 1
+                            }
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7” nie jest online."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "t"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "ms"
+          },
+          "a": {
+            "VALUE": {
+              "op": "pl_ping",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "t"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&b» &7"
+                },
+                {
+                  "op": "lit",
+                  "v": "Ping "
+                },
+                {
+                  "op": "pl_name",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "t"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": ": "
+                },
+                {
+                  "op": "ternary",
+                  "a": {
+                    "IF": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "LT"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "ms"
+                          }
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": 80
+                        }
+                      }
+                    },
+                    "THEN": {
+                      "op": "lit",
+                      "v": "&a"
+                    },
+                    "ELSE": {
+                      "op": "ternary",
+                      "a": {
+                        "IF": {
+                          "op": "compare",
+                          "f": {
+                            "OP": "LT"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "ms"
+                              }
+                            },
+                            "B": {
+                              "op": "lit",
+                              "v": 160
+                            }
+                          }
+                        },
+                        "THEN": {
+                          "op": "lit",
+                          "v": "&e"
+                        },
+                        "ELSE": {
+                          "op": "lit",
+                          "v": "&c"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "ms"
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " ms"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "ping",
+    "title": "Ping /ping",
+    "version": "1.0.0",
+    "craftbridge": "1.0.0",
+    "commands": [
+      "/ping"
+    ]
+  }
+}

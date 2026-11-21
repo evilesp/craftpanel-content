@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "updated": "2026-11-21",
+  "items": [
+    {
+      "id": "hydroklatka",
+      "name": "Hydroklatka",
+      "description": "Wiaderko, które samo stawia wodę pod spadającym graczem i zaraz ją zbiera.",
+      "category": "przetrwanie",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/hydroklatka/texture.png",
+      "material": "WATER_BUCKET",
+      "abilities": [
+        "Spadek: Hydroklatka"
+      ],
+      "size": 1830
+    },
+    {
+      "id": "buty_doskoki",
+      "name": "Buty doskoki",
+      "description": "Skrzydlate buty: skok w biegu rzuca Cię do przodu, a upadki nic nie kosztują.",
+      "category": "mobilność",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/buty_doskoki/texture.png",
+      "material": "IRON_BOOTS",
+      "abilities": [
+        "Skok: Doskok",
+        "Gdy dostajesz obrażenia: Miękkie lądowanie"
+      ],
+      "size": 2377
+    },
+    {
+      "id": "laska_blyskawic",
+      "name": "Laska błyskawic",
+      "description": "Wskaż cel, a z nieba uderzy piorun. Rani potwory, nie podpala terenu.",
+      "category": "magia",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/laska_blyskawic/texture.png",
+      "material": "BLAZE_ROD",
+      "abilities": [
+        "PPM: Piorun"
+      ],
+      "size": 1309
+    },
+    {
+      "id": "kilof_rudoszukacz",
+      "name": "Kilof rudoszukacz",
+      "description": "Kilof z kryształem, który podświetla pobliskie rudy – nawet przez ściany.",
+      "category": "narzędzia",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/kilof_rudoszukacz/texture.png",
+      "material": "IRON_PICKAXE",
+      "abilities": [
+        "PPM: Skan rud"
+      ],
+      "size": 1382
+    },
+    {
+      "id": "miecz_wampira",
+      "name": "Miecz wampira",
+      "description": "Każde trafienie leczy właściciela – żywi się krwią przeciwników.",
+      "category": "walka",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/miecz_wampira/texture.png",
+      "material": "IRON_SWORD",
+      "abilities": [
+        "Uderzenie: Pragnienie krwi",
+        "Zabójstwo: Uczta"
+      ],
+      "size": 1877
+    },
+    {
+      "id": "luk_echa",
+      "name": "Łuk echa",
+      "description": "Każda strzała ma dwa „echa” – lecą tuż za nią i trafiają to samo miejsce.",
+      "category": "walka",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/luk_echa/texture.png",
+      "material": "BOW",
+      "abilities": [
+        "Strzał: Echo",
+        "Trafienie pocisku: Fala echa"
+      ],
+      "size": 2033
+    },
+    {
+      "id": "pierscien_niewidki",
+      "name": "Pierścień niewidki",
+      "description": "Wystarczy go mieć w ekwipunku. Kucnij trzy razy z rzędu, a znikniesz na 25 sekund.",
+      "category": "magia",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/pierscien_niewidki/texture.png",
+      "material": "AMETHYST_SHARD",
+      "abilities": [
+        "Kucnij 3×: Zniknięcie"
+      ],
+      "size": 1740
+    },
+    {
+      "id": "rekawica_grawitacji",
+      "name": "Rękawica grawitacji",
+      "description": "PPM przyciąga pobliskie potwory i przedmioty (tylko moby), kucnięty PPM odpycha.",
+      "category": "magia",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/rekawica_grawitacji/texture.png",
+      "material": "LEATHER",
+      "abilities": [
+        "PPM: Przyciąganie",
+        "PPM: Odpychanie"
+      ],
+      "size": 2133
+    },
+    {
+      "id": "plecak_odrzutowy",
+      "name": "Plecak odrzutowy",
+      "description": "Krótki zryw w górę po naciśnięciu F. Zużywa węgiel i ma przerwę między zrywami – to nie latanie bez końca.",
+      "category": "mobilność",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/plecak_odrzutowy/texture.png",
+      "material": "IRON_CHESTPLATE",
+      "abilities": [
+        "F: Zryw",
+        "Gdy dostajesz obrażenia: Amortyzacja"
+      ],
+      "size": 2626
+    },
+    {
+      "id": "mlot_sejsmiczny",
+      "name": "Młot sejsmiczny",
+      "description": "Uderz w ziemię: fala sejsmiczna podrzuca i rani pobliskie potwory (graczy omija).",
+      "category": "walka",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/mlot_sejsmiczny/texture.png",
+      "material": "MACE",
+      "abilities": [
+        "PPM: Wstrząs"
+      ],
+      "size": 1312
+    },
+    {
+      "id": "kompas_smierci",
+      "name": "Kompas śmierci",
+      "description": "Wskazuje drogę do miejsca Twojej ostatniej śmierci – strzałka, odległość i ścieżka cząsteczek.",
+      "category": "przetrwanie",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/kompas_smierci/texture.png",
+      "material": "RECOVERY_COMPASS",
+      "abilities": [
+        "PPM: Wskazanie"
+      ],
+      "size": 1284
+    },
+    {
+      "id": "lampion_duchow",
+      "name": "Lampion duchów",
+      "description": "Duchowe światło ujawnia (podświetla) wrogie potwory w pobliżu, także za ścianami.",
+      "category": "pomocnicze",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/lampion_duchow/texture.png",
+      "material": "GHAST_TEAR",
+      "abilities": [
+        "Pasywnie: Duchowy blask"
+      ],
+      "size": 1543
+    },
+    {
+      "id": "topor_drwala",
+      "name": "Topór drwala",
+      "description": "Ścina całe drzewo za jednym zamachem. Każdy pień zużywa wytrzymałość.",
+      "category": "narzędzia",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/topor_drwala/texture.png",
+      "material": "IRON_AXE",
+      "abilities": [
+        "Ścinanie: Drwal"
+      ],
+      "size": 1387
+    },
+    {
+      "id": "puszka_nurka",
+      "name": "Puszka nurka",
+      "description": "Butla z powietrzem: pod wodą nie brakuje Ci tchu, dopóki trzymasz ją w dłoni.",
+      "category": "przetrwanie",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/puszka_nurka/texture.png",
+      "material": "HEART_OF_THE_SEA",
+      "abilities": [
+        "Pasywnie: Oddychanie"
+      ],
+      "size": 1378
+    },
+    {
+      "id": "rozdzka_lodu",
+      "name": "Różdżka lodu",
+      "description": "Wystrzeliwuje lodowy pocisk, który mrozi i spowalnia potwory w miejscu trafienia.",
+      "category": "magia",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/rozdzka_lodu/texture.png",
+      "material": "BREEZE_ROD",
+      "abilities": [
+        "PPM: Lodowy pocisk"
+      ],
+      "size": 1381
+    },
+    {
+      "id": "trojzab_burzy",
+      "name": "Trójząb burzy",
+      "description": "Uderzenie lub rzut przyzywa piorun na trafiony cel. Piorun nie podpala terenu.",
+      "category": "walka",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/trojzab_burzy/texture.png",
+      "material": "TRIDENT",
+      "abilities": [
+        "Uderzenie: Gromowładny cios",
+        "Trafienie pocisku: Gromowy rzut"
+      ],
+      "size": 1617
+    },
+    {
+      "id": "tarcza_odbijajaca",
+      "name": "Tarcza odbijająca",
+      "description": "Zasłoń się tarczą, a strzały polecą z powrotem do strzelca.",
+      "category": "walka",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/tarcza_odbijajaca/texture.png",
+      "material": "SHIELD",
+      "abilities": [
+        "Gdy dostajesz obrażenia: Odbicie"
+      ],
+      "size": 1244
+    },
+    {
+      "id": "koszyk_zbieracz",
+      "name": "Koszyk zbieracz",
+      "description": "Wciąga leżące w pobliżu przedmioty prosto do ekwipunku.",
+      "category": "pomocnicze",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/koszyk_zbieracz/texture.png",
+      "material": "ARMADILLO_SCUTE",
+      "abilities": [
+        "Pasywnie: Zbieranie"
+      ],
+      "size": 1365
+    },
+    {
+      "id": "buty_wodne",
+      "name": "Buty wodne",
+      "description": "Chodzenie po wodzie. Kucnij, aby zanurkować.",
+      "category": "mobilność",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/buty_wodne/texture.png",
+      "material": "LEATHER_BOOTS",
+      "abilities": [
+        "Pasywnie: Chód po wodzie"
+      ],
+      "size": 1234
+    },
+    {
+      "id": "dzwonek_przywolania",
+      "name": "Dzwonek przywołania",
+      "description": "Jedno uderzenie dzwonka i wszystkie Twoje oswojone zwierzęta zjawiają się obok Ciebie.",
+      "category": "pomocnicze",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/dzwonek_przywolania/texture.png",
+      "material": "GOLD_NUGGET",
+      "abilities": [
+        "PPM: Przywołanie"
+      ],
+      "size": 1407
+    }
+  ]
+}

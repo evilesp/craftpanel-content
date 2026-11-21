@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "kilof_rudoszukacz",
+  "name": "<gradient:#35e0ff:#a5f3fc>Kilof rudoszukacz</gradient>",
+  "description": "Kilof z kryształem, który podświetla pobliskie rudy – nawet przez ściany.",
+  "category": "narzędzia",
+  "version": 1,
+  "author": "evilesp",
+  "material": "IRON_PICKAXE",
+  "model_type": "handheld",
+  "max_stack": 1,
+  "enchants": {
+    "efficiency": 3,
+    "unbreaking": 2
+  },
+  "hide": [
+    "enchants"
+  ],
+  "lore": [
+    "<gray>PPM: skanuje rudy w promieniu 14 bloków",
+    "<gray>i pokazuje je świecącymi iskrami (tylko Tobie).",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Skan rud",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Skan rud",
+      "desc": "Podświetla rudy w promieniu 14 bloków na 8 s",
+      "trigger": "right_click",
+      "cooldown": 15,
+      "cost": {
+        "durability": 8
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "ore_scan",
+          "radius": 14,
+          "seconds": 8
+        }
+      ]
+    }
+  ]
+}

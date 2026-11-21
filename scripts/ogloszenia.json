@@ -1,0 +1,696 @@
+{
+  "format": 1,
+  "name": "ogloszenia",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "IDX"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_timer",
+      "s": {
+        "DO": [
+          {
+            "op": "call",
+            "name": "next",
+            "args": []
+          }
+        ]
+      },
+      "f": {
+        "SECS": 300
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdAnn",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "ogloszenie"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "annList",
+      "params": [],
+      "body": [],
+      "ret": {
+        "op": "list",
+        "items": [
+          {
+            "op": "list",
+            "items": [
+              {
+                "op": "lit",
+                "v": "&e&lPorada"
+              },
+              {
+                "op": "lit",
+                "v": "&7Wpisz &e/rules &7aby poznać zasady serwera."
+              }
+            ]
+          },
+          {
+            "op": "list",
+            "items": [
+              {
+                "op": "lit",
+                "v": "&b&lWiedziałeś?"
+              },
+              {
+                "op": "lit",
+                "v": "&7Możesz ustawić wiele domów komendą &e/sethome <nazwa>&7."
+              }
+            ]
+          },
+          {
+            "op": "list",
+            "items": [
+              {
+                "op": "lit",
+                "v": "&a&lNagroda dzienna"
+              },
+              {
+                "op": "lit",
+                "v": "&7Odbierz codzienną nagrodę komendą &e/daily&7!"
+              }
+            ]
+          },
+          {
+            "op": "list",
+            "items": [
+              {
+                "op": "lit",
+                "v": "&d&lDołącz do nas"
+              },
+              {
+                "op": "lit",
+                "v": "&7Zaproś znajomych – im nas więcej, tym weselej!"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "next",
+      "params": [
+        "l",
+        "a"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "l"
+          },
+          "a": {
+            "VALUE": {
+              "op": "call",
+              "name": "annList",
+              "args": []
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "l"
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              },
+              "body": []
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "l"
+                      }
+                    }
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "IDX"
+          },
+          "a": {
+            "VALUE": {
+              "op": "arith",
+              "f": {
+                "OP": "ADD"
+              },
+              "a": {
+                "A": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "MOD"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "IDX"
+                      }
+                    },
+                    "B": {
+                      "op": "length",
+                      "a": {
+                        "VALUE": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "l"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "a"
+          },
+          "a": {
+            "VALUE": {
+              "op": "list_get",
+              "f": {
+                "MODE": "GET",
+                "WHERE": "FROM_START"
+              },
+              "a": {
+                "VALUE": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "l"
+                  }
+                },
+                "AT": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "IDX"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "lit",
+              "v": "&8&m                                        "
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": " "
+                },
+                {
+                  "op": "list_get",
+                  "f": {
+                    "MODE": "GET",
+                    "WHERE": "FROM_START"
+                  },
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "a"
+                      }
+                    },
+                    "AT": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": " "
+                },
+                {
+                  "op": "list_get",
+                  "f": {
+                    "MODE": "GET",
+                    "WHERE": "FROM_START"
+                  },
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "a"
+                      }
+                    },
+                    "AT": {
+                      "op": "lit",
+                      "v": 2
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "lit",
+              "v": "&8&m                                        "
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "cmdAnn",
+      "params": [
+        "p"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "not",
+                "a": {
+                  "BOOL": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "OR"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "pl_is_op",
+                        "a": {
+                          "P": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "p"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "pl_perm",
+                        "a": {
+                          "P": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "p"
+                            }
+                          },
+                          "PERM": {
+                            "op": "lit",
+                            "v": "craftpanel.admin"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Tylko administracja."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "not",
+              "a": {
+                "BOOL": {
+                  "op": "logic",
+                  "f": {
+                    "OP": "OR"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "pl_is_op",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "pl_perm",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        "PERM": {
+                          "op": "lit",
+                          "v": "craftpanel.admin"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "ctx_args"
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Użycie: &e/ogloszenie <tekst>"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "ctx_args"
+                    }
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "ch_screen_all",
+          "a": {
+            "TITLE": {
+              "op": "lit",
+              "v": "&6&lOGŁOSZENIE"
+            },
+            "SUB": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&f"
+                },
+                {
+                  "op": "tx_join_list",
+                  "a": {
+                    "LIST": {
+                      "op": "ls_slice",
+                      "a": {
+                        "LIST": {
+                          "op": "ctx_args"
+                        },
+                        "FROM": {
+                          "op": "lit",
+                          "v": 1
+                        },
+                        "TO": {
+                          "op": "lit",
+                          "v": 9999
+                        }
+                      }
+                    },
+                    "SEP": {
+                      "op": "lit",
+                      "v": " "
+                    }
+                  }
+                }
+              ]
+            },
+            "FADEIN": {
+              "op": "lit",
+              "v": 0.5
+            },
+            "STAY": {
+              "op": "lit",
+              "v": 5
+            },
+            "FADEOUT": {
+              "op": "lit",
+              "v": 1
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&6&l[OGŁOSZENIE] &f"
+                },
+                {
+                  "op": "tx_join_list",
+                  "a": {
+                    "LIST": {
+                      "op": "ls_slice",
+                      "a": {
+                        "LIST": {
+                          "op": "ctx_args"
+                        },
+                        "FROM": {
+                          "op": "lit",
+                          "v": 1
+                        },
+                        "TO": {
+                          "op": "lit",
+                          "v": 9999
+                        }
+                      }
+                    },
+                    "SEP": {
+                      "op": "lit",
+                      "v": " "
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "ogloszenia",
+    "title": "Automatyczne ogłoszenia + /ogloszenie",
+    "version": "1.0.0",
+    "craftbridge": "1.0.0",
+    "commands": [
+      "/ogloszenie"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "miecz_wampira",
+  "name": "<gradient:#e11d48:#7f1d1d>Miecz wampira</gradient>",
+  "description": "Każde trafienie leczy właściciela – żywi się krwią przeciwników.",
+  "category": "walka",
+  "version": 1,
+  "author": "evilesp",
+  "material": "IRON_SWORD",
+  "model_type": "handheld",
+  "max_stack": 1,
+  "enchants": {
+    "sharpness": 2
+  },
+  "attributes": [
+    {
+      "attribute": "attack_damage",
+      "amount": 2,
+      "operation": "add_value",
+      "slot": "mainhand"
+    }
+  ],
+  "hide": [
+    "enchants"
+  ],
+  "lore": [
+    "<gray>Uderzenie: leczy 25% zadanych obrażeń.",
+    "<gray>Zabójstwo: dodatkowe 2 ❤.",
+    "",
+    "<dark_gray>▸ <yellow>Uderzenie<gray>: <white>Pragnienie krwi",
+    "<dark_gray>▸ <yellow>Zabójstwo<gray>: <white>Uczta",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Pragnienie krwi",
+      "desc": "Leczy 25% zadanych obrażeń",
+      "trigger": "hit_entity",
+      "actions": [
+        {
+          "type": "lifesteal",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "name": "Uczta",
+      "desc": "Zabójstwo leczy 2 ❤",
+      "trigger": "kill_entity",
+      "actions": [
+        {
+          "type": "heal",
+          "amount": 4
+        },
+        {
+          "type": "particle",
+          "particle": "crimson_spore",
+          "count": 20,
+          "spread": 0.5,
+          "speed": 0.05,
+          "at": "self"
+        }
+      ]
+    }
+  ]
+}

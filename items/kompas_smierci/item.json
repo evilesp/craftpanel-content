@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "kompas_smierci",
+  "name": "<gradient:#facc15:#b91c1c>Kompas śmierci</gradient>",
+  "description": "Wskazuje drogę do miejsca Twojej ostatniej śmierci – strzałka, odległość i ścieżka cząsteczek.",
+  "category": "przetrwanie",
+  "version": 1,
+  "author": "evilesp",
+  "material": "RECOVERY_COMPASS",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: pokazuje kierunek do ostatniej śmierci.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Wskazanie",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Wskazanie",
+      "desc": "Kierunek i odległość do ostatniej śmierci",
+      "trigger": "right_click",
+      "cooldown": 2,
+      "cancel": true,
+      "actions": [
+        {
+          "type": "locate_death"
+        }
+      ]
+    }
+  ]
+}

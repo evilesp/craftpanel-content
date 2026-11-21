@@ -1,0 +1,776 @@
+{
+  "format": 1,
+  "name": "back",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "DELAY"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 3
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_teleport",
+      "s": {
+        "DO": [
+          {
+            "op": "call",
+            "name": "save",
+            "args": [
+              {
+                "op": "ctx_player"
+              },
+              {
+                "op": "ctx_tp_from"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_death",
+      "s": {
+        "DO": [
+          {
+            "op": "call",
+            "name": "save",
+            "args": [
+              {
+                "op": "ctx_player"
+              },
+              {
+                "op": "pl_loc",
+                "a": {
+                  "P": {
+                    "op": "ctx_player"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdBack",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "back"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "tpGo",
+      "params": [
+        "p",
+        "loc",
+        "label"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "logic",
+                "f": {
+                  "OP": "OR"
+                },
+                "a": {
+                  "A": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "OR"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "pl_is_op",
+                        "a": {
+                          "P": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "p"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "pl_perm",
+                        "a": {
+                          "P": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "p"
+                            }
+                          },
+                          "PERM": {
+                            "op": "lit",
+                            "v": "craftpanel.admin"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "EQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "DELAY"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": 0
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "call",
+                  "name": "tpDone",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "loc"
+                      }
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "label"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "pl_msg",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "TEXT": {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "lit",
+                      "v": "&b» &7"
+                    },
+                    {
+                      "op": "lit",
+                      "v": "Teleport do &b"
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "label"
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": "&7 za &f"
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "DELAY"
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": " s &7– nie ruszaj się!"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "op": "pl_countdown",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "SECS": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "DELAY"
+                  }
+                },
+                "TEXT": {
+                  "op": "lit",
+                  "v": "&7Teleport za &f{s} s"
+                }
+              },
+              "f": {
+                "CANCEL": "MOVE"
+              },
+              "s": {
+                "DO": [
+                  {
+                    "op": "call",
+                    "name": "tpDone",
+                    "args": [
+                      {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      },
+                      {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "loc"
+                        }
+                      },
+                      {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "label"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "FAIL": [
+                  {
+                    "op": "pl_msg",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      },
+                      "TEXT": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&c✖ &7"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "Teleport przerwany – ruszyłeś się."
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "pl_sound",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      },
+                      "SOUND": {
+                        "op": "lit",
+                        "v": "entity.villager.no"
+                      },
+                      "PITCH": {
+                        "op": "lit",
+                        "v": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tpDone",
+      "params": [
+        "p",
+        "loc",
+        "label"
+      ],
+      "body": [
+        {
+          "op": "fx_particle",
+          "a": {
+            "PARTICLE": {
+              "op": "lit",
+              "v": "portal"
+            },
+            "LOC": {
+              "op": "pl_loc",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            },
+            "COUNT": {
+              "op": "lit",
+              "v": 60
+            }
+          }
+        },
+        {
+          "op": "pl_tp",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "LOC": {
+              "op": "var_get",
+              "f": {
+                "VAR": "loc"
+              }
+            }
+          }
+        },
+        {
+          "op": "fx_particle",
+          "a": {
+            "PARTICLE": {
+              "op": "lit",
+              "v": "reverse_portal"
+            },
+            "LOC": {
+              "op": "pl_loc",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            },
+            "COUNT": {
+              "op": "lit",
+              "v": 50
+            }
+          }
+        },
+        {
+          "op": "pl_sound",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "SOUND": {
+              "op": "lit",
+              "v": "entity.enderman.teleport"
+            },
+            "PITCH": {
+              "op": "lit",
+              "v": 1
+            }
+          }
+        },
+        {
+          "op": "pl_screen",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TITLE": {
+              "op": "lit",
+              "v": "&a&l✔ Teleport"
+            },
+            "SUB": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&7"
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "label"
+                  }
+                }
+              ]
+            },
+            "FADEIN": {
+              "op": "lit",
+              "v": 0.1
+            },
+            "STAY": {
+              "op": "lit",
+              "v": 1.6
+            },
+            "FADEOUT": {
+              "op": "lit",
+              "v": 0.6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "save",
+      "params": [
+        "p",
+        "loc"
+      ],
+      "body": [
+        {
+          "op": "db_pset",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "back"
+            },
+            "VALUE": {
+              "op": "loc_to_map",
+              "a": {
+                "LOC": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "loc"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "cmdBack",
+      "params": [
+        "p",
+        "m"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "m"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_pget",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "back"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "m"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": null
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie masz zapamiętanego miejsca, do którego można wrócić."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "m"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "call",
+          "name": "tpGo",
+          "args": [
+            {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            {
+              "op": "map_to_loc",
+              "a": {
+                "MAP": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "m"
+                  }
+                }
+              }
+            },
+            {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "poprzednie miejsce &8("
+                },
+                {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "x"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": ", "
+                    },
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "y"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": ", "
+                    },
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "z"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "lit",
+                  "v": ")"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "back",
+    "title": "Powrót /back",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": [
+      "/back"
+    ]
+  }
+}

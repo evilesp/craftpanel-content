@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "lampion_duchow",
+  "name": "<gradient:#67e8f9:#1e3a8a>Lampion duchów</gradient>",
+  "description": "Duchowe światło ujawnia (podświetla) wrogie potwory w pobliżu, także za ścianami.",
+  "category": "pomocnicze",
+  "version": 1,
+  "author": "evilesp",
+  "material": "GHAST_TEAR",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>Trzymany w ręku: wrogie moby w promieniu 20 bloków",
+    "<gray>dostają podświetlenie.",
+    "",
+    "<dark_gray>▸ <yellow>Pasywnie<gray>: <white>Duchowy blask",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Duchowy blask",
+      "desc": "Podświetla wrogie potwory w promieniu 20 bloków",
+      "trigger": "passive",
+      "slot": "hands",
+      "interval": 2,
+      "actions": [
+        {
+          "type": "glow_mobs",
+          "radius": 20,
+          "seconds": 3,
+          "hostile_only": true
+        },
+        {
+          "type": "particle",
+          "particle": "soul",
+          "count": 2,
+          "spread": 0.3,
+          "speed": 0.01,
+          "offset_y": 1.2
+        }
+      ]
+    }
+  ]
+}

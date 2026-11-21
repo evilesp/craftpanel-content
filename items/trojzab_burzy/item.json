@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "trojzab_burzy",
+  "name": "<gradient:#22d3ee:#fde047>Trójząb burzy</gradient>",
+  "description": "Uderzenie lub rzut przyzywa piorun na trafiony cel. Piorun nie podpala terenu.",
+  "category": "walka",
+  "version": 1,
+  "author": "evilesp",
+  "material": "TRIDENT",
+  "model_type": "handheld",
+  "glint": true,
+  "max_stack": 1,
+  "enchants": {
+    "loyalty": 3
+  },
+  "hide": [
+    "enchants"
+  ],
+  "lore": [
+    "<gray>Uderzenie i rzut: piorun na celu.",
+    "",
+    "<dark_gray>▸ <yellow>Uderzenie<gray>: <white>Gromowładny cios",
+    "<dark_gray>▸ <yellow>Trafienie pocisku<gray>: <white>Gromowy rzut",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Gromowładny cios",
+      "desc": "Piorun na trafionym przeciwniku",
+      "trigger": "hit_entity",
+      "cooldown": 6,
+      "actions": [
+        {
+          "type": "lightning",
+          "at": "target",
+          "radius": 2.5,
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "name": "Gromowy rzut",
+      "desc": "Piorun w miejscu trafienia rzuconego trójzęba",
+      "trigger": "projectile_land",
+      "actions": [
+        {
+          "type": "lightning",
+          "at": "hit",
+          "radius": 3,
+          "amount": 8
+        }
+      ]
+    }
+  ]
+}

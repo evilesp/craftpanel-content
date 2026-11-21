@@ -1,0 +1,338 @@
+{
+  "format": 1,
+  "name": "sit",
+  "handlers": [
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "toggle",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "sit"
+      }
+    },
+    {
+      "op": "ev_sneak",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "pl_sitting",
+                  "a": {
+                    "P": {
+                      "op": "ctx_player"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "pl_unsit",
+                    "a": {
+                      "P": {
+                        "op": "ctx_player"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_interact",
+      "s": {
+        "DO": [
+          {
+            "op": "call",
+            "name": "click",
+            "args": [
+              {
+                "op": "ctx_player"
+              },
+              {
+                "op": "textcase",
+                "f": {
+                  "CASE": "UPPERCASE"
+                },
+                "a": {
+                  "TEXT": {
+                    "op": "ctx_block_type"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "ACTION": "RIGHT",
+        "MAT": "*"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "toggle",
+      "params": [
+        "p"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "pl_sitting",
+                "a": {
+                  "P": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "p"
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_unsit",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "pl_sit",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            },
+            {
+              "op": "pl_msg",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "TEXT": {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "lit",
+                      "v": "&b» &7"
+                    },
+                    {
+                      "op": "lit",
+                      "v": "Siedzisz. Skradaj się (Shift), aby wstać."
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "click",
+      "params": [
+        "p",
+        "b"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "logic",
+                "f": {
+                  "OP": "AND"
+                },
+                "a": {
+                  "A": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "OR"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "tx_contains",
+                        "a": {
+                          "TEXT": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "b"
+                            }
+                          },
+                          "FIND": {
+                            "op": "lit",
+                            "v": "STAIRS"
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "tx_contains",
+                        "a": {
+                          "TEXT": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "b"
+                            }
+                          },
+                          "FIND": {
+                            "op": "lit",
+                            "v": "_SLAB"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "AND"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "EQ"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "pl_hand",
+                            "a": {
+                              "P": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "p"
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": "AIR"
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "logic",
+                        "f": {
+                          "OP": "AND"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "not",
+                            "a": {
+                              "BOOL": {
+                                "op": "pl_sneaking",
+                                "a": {
+                                  "P": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "p"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "not",
+                            "a": {
+                              "BOOL": {
+                                "op": "pl_sitting",
+                                "a": {
+                                  "P": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "p"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_sit",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "sit",
+    "title": "Siadanie /sit",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": [
+      "/sit"
+    ]
+  }
+}

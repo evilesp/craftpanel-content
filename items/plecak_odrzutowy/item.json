@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "plecak_odrzutowy",
+  "name": "<gradient:#fb923c:#dc2626>Plecak odrzutowy</gradient>",
+  "description": "Krótki zryw w górę po naciśnięciu F. Zużywa węgiel i ma przerwę między zrywami – to nie latanie bez końca.",
+  "category": "mobilność",
+  "version": 1,
+  "author": "evilesp",
+  "material": "IRON_CHESTPLATE",
+  "model_type": "generated",
+  "unbreakable": true,
+  "hide": [
+    "attributes",
+    "unbreakable"
+  ],
+  "lore": [
+    "<gray>F (zamiana rąk): zryw w górę i do przodu.",
+    "<gray>Paliwo: 1 węgiel na zryw. Odnowienie 1,2 s.",
+    "<gray>Ogranicza obrażenia od upadku o 60%.",
+    "",
+    "<dark_gray>▸ <yellow>F<gray>: <white>Zryw",
+    "<dark_gray>▸ <yellow>Gdy dostajesz obrażenia<gray>: <white>Amortyzacja",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Zryw",
+      "desc": "Zryw w górę/przód, koszt: 1 węgiel, odnowienie 1,2 s",
+      "trigger": "swap_hand",
+      "slot": "armor",
+      "cooldown": 1.2,
+      "cost": {
+        "items": [
+          {
+            "item": "COAL",
+            "amount": 1
+          }
+        ]
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "velocity",
+          "forward": 0.55,
+          "up": 0.9,
+          "flat": true,
+          "mode": "set"
+        },
+        {
+          "type": "particle",
+          "particle": "flame",
+          "count": 25,
+          "spread": 0.2,
+          "speed": 0.05,
+          "at": "feet",
+          "offset_y": 0.2
+        },
+        {
+          "type": "particle",
+          "particle": "smoke",
+          "count": 12,
+          "spread": 0.2,
+          "speed": 0.03,
+          "at": "feet",
+          "offset_y": 0.2
+        },
+        {
+          "type": "sound",
+          "sound": "entity.firework_rocket.launch",
+          "volume": 0.7,
+          "pitch": 1.2
+        }
+      ]
+    },
+    {
+      "name": "Amortyzacja",
+      "desc": "Mniejsze obrażenia od upadku (−60%)",
+      "trigger": "damaged",
+      "slot": "armor",
+      "conditions": {
+        "damage_cause": [
+          "FALL"
+        ]
+      },
+      "actions": [
+        {
+          "type": "cancel_damage",
+          "percent": 60
+        }
+      ]
+    }
+  ]
+}

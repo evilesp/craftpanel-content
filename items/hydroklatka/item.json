@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "hydroklatka",
+  "name": "<gradient:#38bdf8:#2563eb>Hydroklatka</gradient>",
+  "description": "Wiaderko, które samo stawia wodę pod spadającym graczem i zaraz ją zbiera.",
+  "category": "przetrwanie",
+  "version": 1,
+  "author": "evilesp",
+  "material": "WATER_BUCKET",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "recipe": {
+    "type": "shaped",
+    "pattern": [
+      "I I",
+      "IWI",
+      " I "
+    ],
+    "ingredients": {
+      "I": "IRON_INGOT",
+      "W": "WATER_BUCKET"
+    }
+  },
+  "lore": [
+    "<gray>Trzymaj w ręce – gdy spadasz z wysokości,",
+    "<gray>wiaderko stawia wodę tuż przed ziemią",
+    "<gray>i zbiera ją po chwili.",
+    "",
+    "<dark_gray>▸ <yellow>Spadek<gray>: <white>Hydroklatka",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Hydroklatka",
+      "desc": "Woda pod spadającym graczem (od 4 bloków upadku)",
+      "trigger": "fall",
+      "slot": "hands",
+      "cooldown": 6,
+      "conditions": {
+        "fall_distance_min": 4,
+        "ground_within": 3.5
+      },
+      "message": "<aqua>Hydroklatka zamortyzowała upadek!",
+      "actions": [
+        {
+          "type": "place_water_clutch",
+          "reach": 3.5,
+          "duration": 2.5
+        }
+      ]
+    },
+    {
+      "name": "Zabezpieczenie",
+      "desc": "Wiaderko nie wylewa się samo",
+      "trigger": "right_click",
+      "slot": "hands",
+      "cancel": true,
+      "actions": []
+    }
+  ]
+}

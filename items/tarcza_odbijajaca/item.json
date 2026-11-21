@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "tarcza_odbijajaca",
+  "name": "<gradient:#7dd3fc:#e5e7eb>Tarcza odbijająca</gradient>",
+  "description": "Zasłoń się tarczą, a strzały polecą z powrotem do strzelca.",
+  "category": "walka",
+  "version": 1,
+  "author": "evilesp",
+  "material": "SHIELD",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>Blokując, odbijasz pociski (strzały, kule).",
+    "",
+    "<dark_gray>▸ <yellow>Gdy dostajesz obrażenia<gray>: <white>Odbicie",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Odbicie",
+      "desc": "Pociski trafiające w blokującego wracają do nadawcy",
+      "trigger": "damaged",
+      "slot": "hands",
+      "cooldown": 0.3,
+      "conditions": {
+        "projectile": true,
+        "blocking": true
+      },
+      "actions": [
+        {
+          "type": "reflect_projectile"
+        }
+      ]
+    }
+  ]
+}

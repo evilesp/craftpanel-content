@@ -1,0 +1,1150 @@
+{
+  "format": 1,
+  "repo": "evilesp/craftpanel-content",
+  "kind": "scripts",
+  "updated": "2026-11-21",
+  "scripts": [
+    {
+      "id": "rtp",
+      "name": "Losowy teleport /rtp",
+      "description": "Menu GUI wyboru świata (Overworld, Nether, End i własne światy z zakładki Światy), losowa BEZPIECZNA lokalizacja w promieniu ustawionym przy świecie, cooldown, odliczanie z anulowaniem przy ruchu lub obrażeniach.",
+      "category": "Teleportacja",
+      "tags": [
+        "teleport",
+        "rtp",
+        "światy",
+        "gui",
+        "cooldown"
+      ],
+      "version": "1.0.0",
+      "file": "rtp.json",
+      "commands": [
+        "/rtp"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_args",
+          "ctx_console",
+          "ctx_found_loc",
+          "ctx_player",
+          "db_pget",
+          "db_pset",
+          "ev_command",
+          "ev_load",
+          "fx_particle",
+          "gui_button",
+          "gui_close",
+          "gui_fill",
+          "gui_open",
+          "it_make",
+          "ls_slice",
+          "map_get",
+          "pl_actionbar",
+          "pl_countdown",
+          "pl_is_op",
+          "pl_loc",
+          "pl_msg",
+          "pl_perm",
+          "pl_screen",
+          "pl_sound",
+          "pl_tp",
+          "tm_duration_text",
+          "tm_now",
+          "tx_join_list",
+          "tx_strip_color",
+          "wd_get",
+          "wd_list",
+          "wo_coord",
+          "wo_random_safe"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 2,
+      "functions": 7
+    },
+    {
+      "id": "home",
+      "name": "Domy /home /sethome /delhome",
+      "description": "Wiele domów na gracza z menu GUI (kolorowe łóżka, świat i współrzędne), limit zależny od uprawnień (craftpanel.homes.5/10/20), odliczanie przerywane ruchem. LPM teleport, PPM nadpisz miejsce, Shift+LPM usuń.",
+      "category": "Teleportacja",
+      "tags": [
+        "home",
+        "dom",
+        "sethome",
+        "teleport",
+        "gui",
+        "łóżka"
+      ],
+      "version": "1.0.0",
+      "file": "home.json",
+      "commands": [
+        "/home",
+        "/homes",
+        "/sethome",
+        "/delhome"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_answer",
+          "ctx_arg",
+          "ctx_args",
+          "ctx_console",
+          "ctx_player",
+          "db_pget",
+          "db_pset",
+          "ev_command",
+          "ev_load",
+          "fx_particle",
+          "gui_button",
+          "gui_button_click",
+          "gui_close",
+          "gui_fill",
+          "gui_open",
+          "gui_set",
+          "it_make",
+          "loc_to_map",
+          "map_get",
+          "map_has",
+          "map_keys",
+          "map_new",
+          "map_remove",
+          "map_set",
+          "map_to_loc",
+          "pl_ask_chat",
+          "pl_countdown",
+          "pl_is_op",
+          "pl_loc",
+          "pl_msg",
+          "pl_perm",
+          "pl_screen",
+          "pl_sound",
+          "pl_tp",
+          "tx_join_list",
+          "tx_regex_match",
+          "tx_strip_color",
+          "wd_get"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 5,
+      "functions": 11
+    },
+    {
+      "id": "spawn",
+      "name": "Spawn /spawn /setspawn",
+      "description": "Teleport na spawn serwera z odliczaniem (przerywanym ruchem). Admin ustawia własny punkt komendą /setspawn (zapamiętywany w danych skryptu i jako spawn świata); domyślnie spawn głównego świata.",
+      "category": "Teleportacja",
+      "tags": [
+        "spawn",
+        "teleport",
+        "lobby"
+      ],
+      "version": "1.0.0",
+      "file": "spawn.json",
+      "commands": [
+        "/spawn",
+        "/setspawn"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_console",
+          "ctx_player",
+          "db_exists",
+          "db_get",
+          "db_set",
+          "ev_command",
+          "ev_load",
+          "fx_particle",
+          "loc_to_map",
+          "map_get",
+          "map_to_loc",
+          "pl_countdown",
+          "pl_is_op",
+          "pl_loc",
+          "pl_msg",
+          "pl_perm",
+          "pl_screen",
+          "pl_sound",
+          "pl_tp",
+          "wd_list",
+          "wd_spawn",
+          "wo_set_spawn"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 3,
+      "functions": 5
+    },
+    {
+      "id": "warp",
+      "name": "Warpy /warp /setwarp /delwarp",
+      "description": "Publiczne punkty teleportacji z menu GUI (ikona, świat, współrzędne). Admin tworzy: /setwarp <nazwa> [MATERIAŁ-ikony], usuwa: /delwarp <nazwa>. Gracze: /warp lub /warp <nazwa>.",
+      "category": "Teleportacja",
+      "tags": [
+        "warp",
+        "teleport",
+        "gui"
+      ],
+      "version": "1.0.0",
+      "file": "warp.json",
+      "commands": [
+        "/warp",
+        "/warps",
+        "/setwarp",
+        "/delwarp"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_arg",
+          "ctx_args",
+          "ctx_console",
+          "ctx_player",
+          "db_get",
+          "db_set",
+          "ev_command",
+          "ev_load",
+          "fx_particle",
+          "gui_button",
+          "gui_close",
+          "gui_fill",
+          "gui_open",
+          "it_make",
+          "loc_to_map",
+          "map_get",
+          "map_has",
+          "map_keys",
+          "map_new",
+          "map_remove",
+          "map_set",
+          "map_to_loc",
+          "pl_countdown",
+          "pl_is_op",
+          "pl_loc",
+          "pl_msg",
+          "pl_perm",
+          "pl_screen",
+          "pl_sound",
+          "pl_tp",
+          "tx_join_list",
+          "tx_regex_match",
+          "tx_strip_color",
+          "wd_get"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 5,
+      "functions": 8
+    },
+    {
+      "id": "tpa",
+      "name": "Prośby o teleport /tpa /tpahere /tpaccept /tpdeny",
+      "description": "Prośby o teleport między graczami: /tpa <gracz> (do niego), /tpahere <gracz> (do mnie), /tpaccept, /tpdeny. Prośba wygasa po 60 s, teleport z odliczaniem przerywanym ruchem.",
+      "category": "Teleportacja",
+      "tags": [
+        "tpa",
+        "teleport",
+        "gracze"
+      ],
+      "version": "1.0.0",
+      "file": "tpa.json",
+      "commands": [
+        "/tpa",
+        "/tpahere",
+        "/tpaccept",
+        "/tpyes",
+        "/tpdeny",
+        "/tpno"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_arg",
+          "ctx_args",
+          "ctx_console",
+          "ctx_player",
+          "ev_command",
+          "ev_load",
+          "ev_quit",
+          "fx_particle",
+          "map_get",
+          "map_new",
+          "map_remove",
+          "map_set",
+          "pl_by_name",
+          "pl_by_uuid",
+          "pl_countdown",
+          "pl_is_op",
+          "pl_loc",
+          "pl_msg",
+          "pl_name",
+          "pl_perm",
+          "pl_screen",
+          "pl_sound",
+          "pl_tp",
+          "pl_uuid",
+          "tm_now"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 8,
+      "functions": 6
+    },
+    {
+      "id": "back",
+      "name": "Powrót /back",
+      "description": "Komenda /back wraca do ostatniego miejsca sprzed teleportu albo śmierci. Zapamiętuje pozycję przy każdym teleporcie (ev_teleport) i przy śmierci; odliczanie przerywane ruchem.",
+      "category": "Teleportacja",
+      "tags": [
+        "back",
+        "teleport",
+        "śmierć"
+      ],
+      "version": "1.0.0",
+      "file": "back.json",
+      "commands": [
+        "/back"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_console",
+          "ctx_player",
+          "ctx_tp_from",
+          "db_pget",
+          "db_pset",
+          "ev_command",
+          "ev_death",
+          "ev_load",
+          "ev_teleport",
+          "fx_particle",
+          "loc_to_map",
+          "map_get",
+          "map_to_loc",
+          "pl_countdown",
+          "pl_is_op",
+          "pl_loc",
+          "pl_msg",
+          "pl_perm",
+          "pl_screen",
+          "pl_sound",
+          "pl_tp"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 4,
+      "functions": 4
+    },
+    {
+      "id": "kit",
+      "name": "Zestawy /kit",
+      "description": "Menu zestawów (starter, jedzenie, narzędzia, górnik, VIP) z cooldownem i uprawnieniami craftpanel.kit.<nazwa>. Zestawy edytujesz jako tekst JSON w bloczku „onLoad” (przedmiot:ilość:zaklęcie=poziom). Nadmiar trafia do skrytki.",
+      "category": "Gracze",
+      "tags": [
+        "kit",
+        "zestaw",
+        "cooldown",
+        "gui",
+        "vip"
+      ],
+      "version": "1.0.0",
+      "file": "kit.json",
+      "commands": [
+        "/kit",
+        "/kits"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_arg",
+          "ctx_args",
+          "ctx_console",
+          "ctx_player",
+          "db_pget",
+          "db_pset",
+          "ev_command",
+          "ev_load",
+          "fx_burst",
+          "gui_button",
+          "gui_close",
+          "gui_fill",
+          "gui_open",
+          "it_enchant",
+          "it_make",
+          "json_parse",
+          "map_get",
+          "map_has",
+          "map_keys",
+          "pl_give_or_stash",
+          "pl_is_op",
+          "pl_loc",
+          "pl_msg",
+          "pl_perm",
+          "pl_sound",
+          "tm_duration_text",
+          "tm_now",
+          "tx_join_list",
+          "tx_number",
+          "tx_replace",
+          "tx_split"
+        ],
+        "plugins": [],
+        "craftbridge": "1.0.0"
+      },
+      "handlers": 3,
+      "functions": 8
+    },
+    {
+      "id": "daily",
+      "name": "Nagroda dzienna /daily z serią",
+      "description": "Codzienna nagroda z serią 7 dni (coraz lepsza; pominięty dzień zeruje serię). Kalendarz w menu GUI, przypomnienie po wejściu na serwer. Dzień liczony wg UTC.",
+      "category": "Gracze",
+      "tags": [
+        "daily",
+        "nagroda",
+        "seria",
+        "gui"
+      ],
+      "version": "1.0.0",
+      "file": "daily.json",
+      "commands": [
+        "/daily"
+      ],
+      "requires": {
+        "blocks": [
+          "ch_broadcast",
+          "ctx_console",
+          "ctx_player",
+          "db_pget",
+          "db_pset",
+          "ev_command",
+          "ev_join",
+          "ev_load",
+          "fx_burst",
+          "gui_button",
+          "gui_close",
+          "gui_fill",
+          "gui_open",
+          "it_enchant",
+          "it_make",
+          "json_parse",
+          "pl_give_or_stash",
+          "pl_loc",
+          "pl_msg",
+          "pl_name",
+          "pl_screen",
+          "pl_sound",
+          "tm_after",
+          "tm_duration_text",
+          "tm_now",
+          "tx_number",
+          "tx_replace",
+          "tx_split"
+        ],
+        "plugins": [],
+        "craftbridge": "1.0.0"
+      },
+      "handlers": 3,
+      "functions": 8
+    },
+    {
+      "id": "powitanie",
+      "name": "Powitanie graczy (title + komunikaty)",
+      "description": "Efektowne powitanie na ekranie (title), ładne komunikaty wejścia/wyjścia, specjalne powitanie nowych graczy z fajerwerkiem i ogłoszeniem. Teksty zmieniasz w bloczkach.",
+      "category": "Gracze",
+      "tags": [
+        "powitanie",
+        "join",
+        "title",
+        "quit"
+      ],
+      "version": "1.0.0",
+      "file": "powitanie.json",
+      "commands": [],
+      "requires": {
+        "blocks": [
+          "ch_broadcast",
+          "ctx_player",
+          "ctx_set_message",
+          "ev_first_join",
+          "ev_join",
+          "ev_quit",
+          "fx_firework",
+          "pl_actionbar",
+          "pl_count",
+          "pl_loc",
+          "pl_name",
+          "pl_screen",
+          "pl_sound",
+          "tm_after"
+        ],
+        "plugins": [],
+        "craftbridge": "1.0.0"
+      },
+      "handlers": 3,
+      "functions": 2
+    },
+    {
+      "id": "rules",
+      "name": "Regulamin /rules z akceptacją (GUI)",
+      "description": "Regulamin w menu GUI (księgi z punktami). Nowi gracze dostają menu po wejściu i muszą kliknąć „Akceptuję”. Edytuj listę zasad w funkcji rulesList.",
+      "category": "Gracze",
+      "tags": [
+        "rules",
+        "regulamin",
+        "gui",
+        "akceptacja"
+      ],
+      "version": "1.0.0",
+      "file": "rules.json",
+      "commands": [
+        "/rules",
+        "/regulamin"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_console",
+          "ctx_player",
+          "db_pget",
+          "db_pset",
+          "ev_command",
+          "ev_join",
+          "gui_button",
+          "gui_close",
+          "gui_fill",
+          "gui_open",
+          "it_make",
+          "pl_msg",
+          "pl_sound",
+          "tm_after"
+        ],
+        "plugins": [],
+        "craftbridge": "1.0.0"
+      },
+      "handlers": 3,
+      "functions": 3
+    },
+    {
+      "id": "afk",
+      "name": "Tryb AFK /afk (automatyczny)",
+      "description": "Automatyczne wykrywanie AFK po 5 minutach bez ruchu i patrzenia (znacznik [AFK] na liście graczy + komunikat) oraz ręczne /afk. Powrót po poruszeniu się.",
+      "category": "Gracze",
+      "tags": [
+        "afk",
+        "tab",
+        "timer"
+      ],
+      "version": "1.0.0",
+      "file": "afk.json",
+      "commands": [
+        "/afk"
+      ],
+      "requires": {
+        "blocks": [
+          "ch_broadcast",
+          "ctx_console",
+          "ctx_player",
+          "db_pget",
+          "db_pset",
+          "ev_command",
+          "ev_join",
+          "ev_load",
+          "ev_timer",
+          "loc_to_map",
+          "map_get",
+          "pl_loc",
+          "pl_name",
+          "pl_online",
+          "pl_tab_name"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 4,
+      "functions": 4
+    },
+    {
+      "id": "nick",
+      "name": "Pseudonim /nick",
+      "description": "/nick <nazwa> ustawia pseudonim w czacie i na liście graczy (3–16 znaków, kolory &a… tylko z uprawnieniem craftpanel.nick.color), /nick off przywraca nick. Pseudonim nie może być nickiem innego gracza.",
+      "category": "Gracze",
+      "tags": [
+        "nick",
+        "pseudonim",
+        "tab",
+        "kolory"
+      ],
+      "version": "1.0.0",
+      "file": "nick.json",
+      "commands": [
+        "/nick"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_args",
+          "ctx_console",
+          "ctx_player",
+          "db_pget",
+          "db_pset",
+          "ev_command",
+          "ev_join",
+          "ls_slice",
+          "pl_by_name",
+          "pl_display_name",
+          "pl_is_op",
+          "pl_msg",
+          "pl_name",
+          "pl_perm",
+          "pl_tab_name",
+          "pl_uuid",
+          "tm_after",
+          "tx_join_list",
+          "tx_regex_match",
+          "tx_strip_color"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 2,
+      "functions": 2
+    },
+    {
+      "id": "gracze-online",
+      "name": "Lista graczy online (GUI) /gracze",
+      "description": "Menu z głowami wszystkich graczy online (świat, ping, zdrowie, czas gry). LPM: napisz wiadomość do gracza; admin: Shift+LPM teleportuje do gracza.",
+      "category": "Gracze",
+      "tags": [
+        "gracze",
+        "lista",
+        "gui",
+        "głowy"
+      ],
+      "version": "1.0.0",
+      "file": "gracze-online.json",
+      "commands": [
+        "/gracze",
+        "/online",
+        "/who"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_answer",
+          "ctx_console",
+          "ctx_player",
+          "ev_command",
+          "gui_button",
+          "gui_button_click",
+          "gui_close",
+          "gui_fill",
+          "gui_open",
+          "it_make",
+          "ls_slice",
+          "pl_ask_chat",
+          "pl_cmd",
+          "pl_count",
+          "pl_health_get",
+          "pl_is_op",
+          "pl_loc",
+          "pl_name",
+          "pl_online",
+          "pl_perm",
+          "pl_ping",
+          "pl_playtime",
+          "pl_tp",
+          "pl_world",
+          "tm_duration_text"
+        ],
+        "plugins": [],
+        "craftbridge": "1.0.0"
+      },
+      "handlers": 3,
+      "functions": 2
+    },
+    {
+      "id": "ping",
+      "name": "Ping /ping",
+      "description": "/ping pokazuje Twój ping; /ping <gracz> – ping innego gracza (kolor zależny od jakości).",
+      "category": "Gracze",
+      "tags": [
+        "ping",
+        "opóźnienie"
+      ],
+      "version": "1.0.0",
+      "file": "ping.json",
+      "commands": [
+        "/ping"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_arg",
+          "ctx_args",
+          "ctx_console",
+          "ctx_player",
+          "ev_command",
+          "pl_by_name",
+          "pl_msg",
+          "pl_name",
+          "pl_ping"
+        ],
+        "plugins": [],
+        "craftbridge": "1.0.0"
+      },
+      "handlers": 1,
+      "functions": 1
+    },
+    {
+      "id": "hat",
+      "name": "Czapka /hat",
+      "description": "/hat zakłada przedmiot trzymany w ręce na głowę (dowolny blok lub przedmiot); poprzedni hełm wraca do ręki.",
+      "category": "Gracze",
+      "tags": [
+        "hat",
+        "czapka",
+        "głowa"
+      ],
+      "version": "1.0.0",
+      "file": "hat.json",
+      "commands": [
+        "/hat"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_console",
+          "ctx_player",
+          "ev_command",
+          "pl_hand",
+          "pl_hat_swap",
+          "pl_msg",
+          "pl_sound"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 1,
+      "functions": 1
+    },
+    {
+      "id": "sit",
+      "name": "Siadanie /sit",
+      "description": "/sit sadza gracza w miejscu; można też usiąść, klikając prawym przyciskiem pustą ręką w schody lub płytę. Shift (skradanie) wstaje.",
+      "category": "Gracze",
+      "tags": [
+        "sit",
+        "siadanie",
+        "schody"
+      ],
+      "version": "1.0.0",
+      "file": "sit.json",
+      "commands": [
+        "/sit"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_block_type",
+          "ctx_console",
+          "ctx_player",
+          "ev_command",
+          "ev_interact",
+          "ev_sneak",
+          "pl_hand",
+          "pl_msg",
+          "pl_sit",
+          "pl_sitting",
+          "pl_sneaking",
+          "pl_unsit",
+          "tx_contains"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 3,
+      "functions": 2
+    },
+    {
+      "id": "okna",
+      "name": "Przenośne okna /ec /workbench /anvil …",
+      "description": "Komendy otwierające przenośne okna: /ec (skrzynia Endu), /workbench (stół rzemieślniczy), /anvil, /grindstone, /loom, /cartography, /smithing, /stonecutter, /enchanting. Opcjonalnie wymagają uprawnienia craftpanel.okna.<nazwa> (przełącznik PERMS w onLoad).",
+      "category": "Gracze",
+      "tags": [
+        "ec",
+        "enderchest",
+        "workbench",
+        "anvil",
+        "okna"
+      ],
+      "version": "1.0.0",
+      "file": "okna.json",
+      "commands": [
+        "/ec",
+        "/enderchest",
+        "/workbench",
+        "/wb",
+        "/craft",
+        "/anvil",
+        "/grindstone",
+        "/loom",
+        "/cartography",
+        "/smithing",
+        "/stonecutter",
+        "/enchanting"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_console",
+          "ctx_player",
+          "ev_command",
+          "ev_load",
+          "pl_is_op",
+          "pl_msg",
+          "pl_open",
+          "pl_perm",
+          "pl_sound"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 13,
+      "functions": 1
+    },
+    {
+      "id": "msg-reply",
+      "name": "Wiadomości prywatne /msg /r /ignore",
+      "description": "/msg <gracz> <tekst> i szybka odpowiedź /r, lista ignorowanych (/ignore <gracz>: ukrywa czat i wiadomości), podgląd wiadomości dla adminów z uprawnieniem craftpanel.spy.",
+      "category": "Czat",
+      "tags": [
+        "msg",
+        "reply",
+        "ignore",
+        "prywatne",
+        "czat"
+      ],
+      "version": "1.0.0",
+      "file": "msg-reply.json",
+      "commands": [
+        "/msg",
+        "/tell",
+        "/w",
+        "/m",
+        "/r",
+        "/reply",
+        "/ignore"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_arg",
+          "ctx_args",
+          "ctx_chat_hide",
+          "ctx_console",
+          "ctx_player",
+          "db_pget",
+          "db_pset",
+          "ev_chat",
+          "ev_command",
+          "ls_add",
+          "ls_contains",
+          "ls_remove_item",
+          "ls_slice",
+          "pl_actionbar",
+          "pl_by_name",
+          "pl_by_uuid",
+          "pl_msg",
+          "pl_name",
+          "pl_online",
+          "pl_perm",
+          "pl_sound",
+          "pl_uuid",
+          "tx_join_list"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 8,
+      "functions": 5
+    },
+    {
+      "id": "heal-feed",
+      "name": "Admin: /heal /feed",
+      "description": "/heal [gracz] leczy i usuwa efekty, /feed [gracz] zaspokaja głód. Tylko OP lub uprawnienie craftpanel.admin.",
+      "category": "Administracja",
+      "tags": [
+        "heal",
+        "feed",
+        "admin"
+      ],
+      "version": "1.0.0",
+      "file": "heal-feed.json",
+      "commands": [
+        "/heal",
+        "/feed"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_arg",
+          "ctx_args",
+          "ctx_console",
+          "ctx_player",
+          "ev_command",
+          "fx_burst",
+          "pl_by_name",
+          "pl_clear_effects",
+          "pl_food",
+          "pl_heal",
+          "pl_is_op",
+          "pl_loc",
+          "pl_msg",
+          "pl_name",
+          "pl_perm",
+          "pl_sound",
+          "pl_uuid"
+        ],
+        "plugins": [],
+        "craftbridge": "1.0.0"
+      },
+      "handlers": 2,
+      "functions": 1
+    },
+    {
+      "id": "ogloszenia",
+      "name": "Automatyczne ogłoszenia + /ogloszenie",
+      "description": "Co 5 minut ładne ogłoszenie na czacie (rotacja listy; edytuj w funkcji annList) oraz /ogloszenie <tekst> dla adminów – wielkie ogłoszenie na ekranie wszystkich.",
+      "category": "Czat",
+      "tags": [
+        "ogłoszenia",
+        "broadcast",
+        "timer",
+        "czat"
+      ],
+      "version": "1.0.0",
+      "file": "ogloszenia.json",
+      "commands": [
+        "/ogloszenie"
+      ],
+      "requires": {
+        "blocks": [
+          "ch_broadcast",
+          "ch_screen_all",
+          "ctx_args",
+          "ctx_console",
+          "ctx_player",
+          "ev_command",
+          "ev_load",
+          "ev_timer",
+          "ls_slice",
+          "pl_is_op",
+          "pl_msg",
+          "pl_perm",
+          "tx_join_list"
+        ],
+        "plugins": [],
+        "craftbridge": "1.0.0"
+      },
+      "handlers": 3,
+      "functions": 3
+    },
+    {
+      "id": "grob",
+      "name": "Grób po śmierci",
+      "description": "Po śmierci przedmioty i XP trafiają do grobu (skrzynia w miejscu śmierci) zamiast rozsypać się po ziemi. Właściciel odbiera zawartość prawym kliknięciem; po 5 minutach grób otwiera się dla każdego. Grób można odzyskać też po /grob (współrzędne).",
+      "category": "Gracze",
+      "tags": [
+        "grób",
+        "śmierć",
+        "ekwipunek",
+        "skrzynia"
+      ],
+      "version": "1.0.0",
+      "file": "grob.json",
+      "commands": [
+        "/grob"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_block",
+          "ctx_block_type",
+          "ctx_cancel",
+          "ctx_clear_drops",
+          "ctx_console",
+          "ctx_death_drops",
+          "ctx_death_xp",
+          "ctx_player",
+          "db_delete",
+          "db_exists",
+          "db_get",
+          "db_pget",
+          "db_pset",
+          "db_set",
+          "ev_break",
+          "ev_command",
+          "ev_death",
+          "ev_interact",
+          "ev_load",
+          "fx_burst",
+          "it_deserialize",
+          "it_serialize",
+          "loc_to_map",
+          "ls_add",
+          "map_get",
+          "map_new",
+          "map_set",
+          "pl_give_or_stash",
+          "pl_give_xp",
+          "pl_is_op",
+          "pl_loc",
+          "pl_msg",
+          "pl_name",
+          "pl_perm",
+          "pl_sound",
+          "pl_uuid",
+          "tm_duration_text",
+          "tm_now",
+          "wo_offset",
+          "wo_set_block"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 5,
+      "functions": 4
+    },
+    {
+      "id": "smierc-koordy",
+      "name": "Komunikat śmierci z koordynatami",
+      "description": "Po śmierci gracz dostaje prywatnie współrzędne i świat miejsca śmierci (komenda /death przypomina je później), a na czacie pojawia się stylowy komunikat; koordynaty publiczne włączysz przełącznikiem PUBLIC.",
+      "category": "Czat",
+      "tags": [
+        "śmierć",
+        "koordynaty",
+        "czat"
+      ],
+      "version": "1.0.0",
+      "file": "smierc-koordy.json",
+      "commands": [
+        "/death"
+      ],
+      "requires": {
+        "blocks": [
+          "ctx_console",
+          "ctx_message",
+          "ctx_player",
+          "ctx_set_message",
+          "db_pget",
+          "db_pset",
+          "ev_command",
+          "ev_death",
+          "ev_load",
+          "loc_to_map",
+          "map_get",
+          "pl_loc",
+          "pl_msg",
+          "wo_coord"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 3,
+      "functions": 2
+    },
+    {
+      "id": "sleep-vote",
+      "name": "Głosowanie snem (sleep-vote)",
+      "description": "Gdy wystarczający procent graczy w świecie (domyślnie 50%) leży w łóżkach, noc jest przewijana. Informuje o postępie (np. 2/3) – działa w każdym świecie osobno, także we własnych światach.",
+      "category": "Świat",
+      "tags": [
+        "sen",
+        "noc",
+        "łóżko",
+        "sleep"
+      ],
+      "version": "1.0.0",
+      "file": "sleep-vote.json",
+      "commands": [],
+      "requires": {
+        "blocks": [
+          "ctx_player",
+          "ev_bed",
+          "ev_load",
+          "loc_to_map",
+          "map_get",
+          "map_has",
+          "map_new",
+          "map_remove",
+          "map_set",
+          "pl_actionbar",
+          "pl_loc",
+          "pl_name",
+          "pl_screen",
+          "pl_sleeping",
+          "pl_sound",
+          "tm_after",
+          "wo_players",
+          "wo_time_get_world",
+          "wo_time_set_world",
+          "wo_weather_world"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 2,
+      "functions": 4
+    },
+    {
+      "id": "glosowanie-dzien-noc",
+      "name": "Głosowanie: dzień / noc",
+      "description": "Każdy gracz może zaproponować dzień lub noc (/glosuj dzien|noc, /voteday, /votenight). Pasek bossa odlicza 30 s, głosy oddaje się w menu lub /tak /nie; przy przewadze „tak” zmienia czas w świecie inicjatora. Cooldown 5 min.",
+      "category": "Świat",
+      "tags": [
+        "głosowanie",
+        "dzień",
+        "noc",
+        "gui",
+        "bossbar"
+      ],
+      "version": "1.0.0",
+      "file": "glosowanie-dzien-noc.json",
+      "commands": [
+        "/voteday",
+        "/votenight",
+        "/glosuj",
+        "/tak",
+        "/nie"
+      ],
+      "requires": {
+        "blocks": [
+          "ch_bossbar_all",
+          "ch_broadcast",
+          "ctx_arg",
+          "ctx_args",
+          "ctx_console",
+          "ctx_player",
+          "ev_command",
+          "ev_load",
+          "gui_button",
+          "gui_close",
+          "gui_fill",
+          "gui_open",
+          "it_make",
+          "loc_to_map",
+          "ls_add",
+          "ls_remove_item",
+          "map_get",
+          "pl_loc",
+          "pl_msg",
+          "pl_name",
+          "pl_sound",
+          "pl_uuid",
+          "tm_after",
+          "tm_duration_text",
+          "tm_now",
+          "wo_time_set_world",
+          "wo_weather_world"
+        ],
+        "plugins": [],
+        "craftbridge": "1.1.0"
+      },
+      "handlers": 6,
+      "functions": 5
+    }
+  ]
+}

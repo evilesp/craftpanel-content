@@ -1,0 +1,300 @@
+{
+  "format": 1,
+  "name": "powitanie",
+  "handlers": [
+    {
+      "op": "ev_join",
+      "s": {
+        "DO": [
+          {
+            "op": "ctx_set_message",
+            "a": {
+              "TEXT": {
+                "op": "join",
+                "items": [
+                  {
+                    "op": "lit",
+                    "v": "&8[&a+&8] &7"
+                  },
+                  {
+                    "op": "pl_name",
+                    "a": {
+                      "P": {
+                        "op": "ctx_player"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "op": "tm_after",
+            "a": {
+              "SECS": {
+                "op": "lit",
+                "v": 1
+              }
+            },
+            "s": {
+              "DO": [
+                {
+                  "op": "call",
+                  "name": "hello",
+                  "args": [
+                    {
+                      "op": "ctx_player"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_first_join",
+      "s": {
+        "DO": [
+          {
+            "op": "tm_after",
+            "a": {
+              "SECS": {
+                "op": "lit",
+                "v": 2
+              }
+            },
+            "s": {
+              "DO": [
+                {
+                  "op": "call",
+                  "name": "first",
+                  "args": [
+                    {
+                      "op": "ctx_player"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_quit",
+      "s": {
+        "DO": [
+          {
+            "op": "ctx_set_message",
+            "a": {
+              "TEXT": {
+                "op": "join",
+                "items": [
+                  {
+                    "op": "lit",
+                    "v": "&8[&c-&8] &7"
+                  },
+                  {
+                    "op": "pl_name",
+                    "a": {
+                      "P": {
+                        "op": "ctx_player"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "hello",
+      "params": [
+        "p"
+      ],
+      "body": [
+        {
+          "op": "pl_screen",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TITLE": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&6&lWitaj, &e"
+                },
+                {
+                  "op": "pl_name",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "SUB": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&7Graczy online: &f"
+                },
+                {
+                  "op": "pl_count"
+                },
+                {
+                  "op": "lit",
+                  "v": " &8· &7miłej gry!"
+                }
+              ]
+            },
+            "FADEIN": {
+              "op": "lit",
+              "v": 0.4
+            },
+            "STAY": {
+              "op": "lit",
+              "v": 3
+            },
+            "FADEOUT": {
+              "op": "lit",
+              "v": 1
+            }
+          }
+        },
+        {
+          "op": "pl_sound",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "SOUND": {
+              "op": "lit",
+              "v": "entity.experience_orb.pickup"
+            },
+            "PITCH": {
+              "op": "lit",
+              "v": 1.2
+            }
+          }
+        },
+        {
+          "op": "pl_actionbar",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "lit",
+              "v": "&8» &7Wpisz &e/rules &7aby poznać zasady &8«"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "first",
+      "params": [
+        "p"
+      ],
+      "body": [
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&6✦ &eWitamy nowego gracza &f"
+                },
+                {
+                  "op": "pl_name",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": "&e! &7Dołącza do nas po raz pierwszy."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "fx_firework",
+          "a": {
+            "LOC": {
+              "op": "pl_loc",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          },
+          "f": {
+            "COLOR": "YELLOW"
+          }
+        },
+        {
+          "op": "pl_sound",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "SOUND": {
+              "op": "lit",
+              "v": "ui.toast.challenge_complete"
+            },
+            "PITCH": {
+              "op": "lit",
+              "v": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "powitanie",
+    "title": "Powitanie graczy (title + komunikaty)",
+    "version": "1.0.0",
+    "craftbridge": "1.0.0",
+    "commands": []
+  }
+}

@@ -1,0 +1,606 @@
+{
+  "format": 1,
+  "name": "heal-feed",
+  "handlers": [
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "run",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "heal"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "run",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "lit",
+                        "v": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "feed"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "run",
+      "params": [
+        "p",
+        "heal",
+        "t"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "not",
+                "a": {
+                  "BOOL": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "OR"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "pl_is_op",
+                        "a": {
+                          "P": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "p"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "pl_perm",
+                        "a": {
+                          "P": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "p"
+                            }
+                          },
+                          "PERM": {
+                            "op": "lit",
+                            "v": "craftpanel.admin"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Tylko administracja."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "not",
+              "a": {
+                "BOOL": {
+                  "op": "logic",
+                  "f": {
+                    "OP": "OR"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "pl_is_op",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "pl_perm",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        "PERM": {
+                          "op": "lit",
+                          "v": "craftpanel.admin"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "t"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ternary",
+              "a": {
+                "IF": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "GT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "length",
+                      "a": {
+                        "VALUE": {
+                          "op": "ctx_args"
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  }
+                },
+                "THEN": {
+                  "op": "pl_by_name",
+                  "a": {
+                    "NAME": {
+                      "op": "ctx_arg",
+                      "a": {
+                        "N": {
+                          "op": "lit",
+                          "v": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "ELSE": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "t"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": null
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Gracz „&e"
+                        },
+                        {
+                          "op": "ctx_arg",
+                          "a": {
+                            "N": {
+                              "op": "lit",
+                              "v": 1
+                            }
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7” nie jest online."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "t"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "var_get",
+                "f": {
+                  "VAR": "heal"
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_heal",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "t"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "pl_clear_effects",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "t"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "t"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&a✔ &f"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Zostałeś uleczony."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "pl_food",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "t"
+                  }
+                },
+                "VALUE": {
+                  "op": "lit",
+                  "v": 20
+                }
+              }
+            },
+            {
+              "op": "pl_msg",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "t"
+                  }
+                },
+                "TEXT": {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "lit",
+                      "v": "&a✔ &f"
+                    },
+                    {
+                      "op": "lit",
+                      "v": "Najadłeś się."
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "NEQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "pl_uuid",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "t"
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "pl_uuid",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&a✔ &f"
+                        },
+                        {
+                          "op": "ternary",
+                          "a": {
+                            "IF": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "heal"
+                              }
+                            },
+                            "THEN": {
+                              "op": "lit",
+                              "v": "Uleczono &b"
+                            },
+                            "ELSE": {
+                              "op": "lit",
+                              "v": "Nakarmiono &b"
+                            }
+                          }
+                        },
+                        {
+                          "op": "pl_name",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "t"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "fx_burst",
+          "a": {
+            "PARTICLE": {
+              "op": "lit",
+              "v": "heart"
+            },
+            "LOC": {
+              "op": "pl_loc",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "t"
+                  }
+                }
+              }
+            },
+            "RADIUS": {
+              "op": "lit",
+              "v": 1
+            }
+          }
+        },
+        {
+          "op": "pl_sound",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "t"
+              }
+            },
+            "SOUND": {
+              "op": "lit",
+              "v": "entity.player.levelup"
+            },
+            "PITCH": {
+              "op": "lit",
+              "v": 1.5
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "heal-feed",
+    "title": "Admin: /heal /feed",
+    "version": "1.0.0",
+    "craftbridge": "1.0.0",
+    "commands": [
+      "/heal",
+      "/feed"
+    ]
+  }
+}

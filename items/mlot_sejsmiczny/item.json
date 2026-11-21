@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "mlot_sejsmiczny",
+  "name": "<gradient:#9ca3af:#f59e0b>Młot sejsmiczny</gradient>",
+  "description": "Uderz w ziemię: fala sejsmiczna podrzuca i rani pobliskie potwory (graczy omija).",
+  "category": "walka",
+  "version": 1,
+  "author": "evilesp",
+  "material": "MACE",
+  "model_type": "handheld",
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM na ziemi: fala uderzeniowa w promieniu 6 bloków.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Wstrząs",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Wstrząs",
+      "desc": "Fala 7 ❤ w promieniu 6 bloków, podrzuca potwory",
+      "trigger": "right_click",
+      "cooldown": 8,
+      "conditions": {
+        "on_ground": true
+      },
+      "cost": {
+        "durability": 4
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "ground_slam",
+          "radius": 6,
+          "amount": 7,
+          "up": 0.65
+        }
+      ]
+    }
+  ]
+}

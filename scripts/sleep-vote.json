@@ -1,0 +1,818 @@
+{
+  "format": 1,
+  "name": "sleep-vote",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "PCT"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 50
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "PENDING"
+            },
+            "a": {
+              "VALUE": {
+                "op": "map_new"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_bed",
+      "s": {
+        "DO": [
+          {
+            "op": "tm_after",
+            "a": {
+              "SECS": {
+                "op": "lit",
+                "v": 1
+              }
+            },
+            "s": {
+              "DO": [
+                {
+                  "op": "call",
+                  "name": "check",
+                  "args": [
+                    {
+                      "op": "ctx_player"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "count",
+      "params": [
+        "w",
+        "x",
+        "n"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "n"
+          },
+          "a": {
+            "VALUE": {
+              "op": "lit",
+              "v": 0
+            }
+          }
+        },
+        {
+          "op": "foreach",
+          "f": {
+            "VAR": "x"
+          },
+          "a": {
+            "LIST": {
+              "op": "wo_players",
+              "a": {
+                "WORLD": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "w"
+                  }
+                }
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "if",
+                "branches": [
+                  {
+                    "cond": {
+                      "op": "pl_sleeping",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "x"
+                          }
+                        }
+                      }
+                    },
+                    "body": [
+                      {
+                        "op": "var_change",
+                        "f": {
+                          "VAR": "n"
+                        },
+                        "a": {
+                          "DELTA": {
+                            "op": "lit",
+                            "v": 1
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "ret": {
+        "op": "var_get",
+        "f": {
+          "VAR": "n"
+        }
+      }
+    },
+    {
+      "name": "need",
+      "params": [
+        "w"
+      ],
+      "body": [],
+      "ret": {
+        "op": "round",
+        "f": {
+          "OP": "ROUNDDOWN"
+        },
+        "a": {
+          "NUM": {
+            "op": "arith",
+            "f": {
+              "OP": "DIVIDE"
+            },
+            "a": {
+              "A": {
+                "op": "arith",
+                "f": {
+                  "OP": "ADD"
+                },
+                "a": {
+                  "A": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "MULTIPLY"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "PCT"
+                        }
+                      },
+                      "B": {
+                        "op": "length",
+                        "a": {
+                          "VALUE": {
+                            "op": "wo_players",
+                            "a": {
+                              "WORLD": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "w"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 99
+                  }
+                }
+              },
+              "B": {
+                "op": "lit",
+                "v": 100
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "check",
+      "params": [
+        "p",
+        "w",
+        "n",
+        "need",
+        "x"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "w"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_get",
+              "a": {
+                "MAP": {
+                  "op": "loc_to_map",
+                  "a": {
+                    "LOC": {
+                      "op": "pl_loc",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "world"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "n"
+          },
+          "a": {
+            "VALUE": {
+              "op": "call",
+              "name": "count",
+              "args": [
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "w"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "need"
+          },
+          "a": {
+            "VALUE": {
+              "op": "call",
+              "name": "need",
+              "args": [
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "w"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "GT"
+                },
+                "a": {
+                  "A": {
+                    "op": "wo_time_get_world",
+                    "a": {
+                      "WORLD": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "w"
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 24000
+                  }
+                }
+              },
+              "body": []
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "GT"
+              },
+              "a": {
+                "A": {
+                  "op": "wo_time_get_world",
+                  "a": {
+                    "WORLD": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "w"
+                      }
+                    }
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 24000
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "foreach",
+          "f": {
+            "VAR": "x"
+          },
+          "a": {
+            "LIST": {
+              "op": "wo_players",
+              "a": {
+                "WORLD": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "w"
+                  }
+                }
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "pl_actionbar",
+                "a": {
+                  "P": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "x"
+                    }
+                  },
+                  "TEXT": {
+                    "op": "join",
+                    "items": [
+                      {
+                        "op": "lit",
+                        "v": "&e☾ &7"
+                      },
+                      {
+                        "op": "pl_name",
+                        "a": {
+                          "P": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "p"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "op": "lit",
+                        "v": " &7śpi &8(&f"
+                      },
+                      {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "n"
+                        }
+                      },
+                      {
+                        "op": "lit",
+                        "v": "&8/&f"
+                      },
+                      {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "need"
+                        }
+                      },
+                      {
+                        "op": "lit",
+                        "v": "&8)"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "logic",
+                "f": {
+                  "OP": "OR"
+                },
+                "a": {
+                  "A": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "LT"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "n"
+                        }
+                      },
+                      "B": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "need"
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "map_has",
+                    "a": {
+                      "MAP": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "PENDING"
+                        }
+                      },
+                      "KEY": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "w"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": []
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "logic",
+              "f": {
+                "OP": "OR"
+              },
+              "a": {
+                "A": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "LT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "n"
+                      }
+                    },
+                    "B": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "need"
+                      }
+                    }
+                  }
+                },
+                "B": {
+                  "op": "map_has",
+                  "a": {
+                    "MAP": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "PENDING"
+                      }
+                    },
+                    "KEY": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "w"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "map_set",
+          "a": {
+            "MAP": {
+              "op": "var_get",
+              "f": {
+                "VAR": "PENDING"
+              }
+            },
+            "KEY": {
+              "op": "var_get",
+              "f": {
+                "VAR": "w"
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": true
+            }
+          }
+        },
+        {
+          "op": "tm_after",
+          "a": {
+            "SECS": {
+              "op": "lit",
+              "v": 5
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "call",
+                "name": "finish",
+                "args": [
+                  {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "w"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "params": [
+        "w",
+        "x"
+      ],
+      "body": [
+        {
+          "op": "map_remove",
+          "a": {
+            "MAP": {
+              "op": "var_get",
+              "f": {
+                "VAR": "PENDING"
+              }
+            },
+            "KEY": {
+              "op": "var_get",
+              "f": {
+                "VAR": "w"
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LT"
+                },
+                "a": {
+                  "A": {
+                    "op": "call",
+                    "name": "count",
+                    "args": [
+                      {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "w"
+                        }
+                      }
+                    ]
+                  },
+                  "B": {
+                    "op": "call",
+                    "name": "need",
+                    "args": [
+                      {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "w"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "body": []
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "LT"
+              },
+              "a": {
+                "A": {
+                  "op": "call",
+                  "name": "count",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "w"
+                      }
+                    }
+                  ]
+                },
+                "B": {
+                  "op": "call",
+                  "name": "need",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "w"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "wo_time_set_world",
+          "a": {
+            "WORLD": {
+              "op": "var_get",
+              "f": {
+                "VAR": "w"
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": 0
+            }
+          }
+        },
+        {
+          "op": "wo_weather_world",
+          "a": {
+            "WORLD": {
+              "op": "var_get",
+              "f": {
+                "VAR": "w"
+              }
+            }
+          },
+          "f": {
+            "TYPE": "CLEAR"
+          }
+        },
+        {
+          "op": "foreach",
+          "f": {
+            "VAR": "x"
+          },
+          "a": {
+            "LIST": {
+              "op": "wo_players",
+              "a": {
+                "WORLD": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "w"
+                  }
+                }
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "pl_screen",
+                "a": {
+                  "P": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "x"
+                    }
+                  },
+                  "TITLE": {
+                    "op": "lit",
+                    "v": "&e&l☀ Dzień dobry!"
+                  },
+                  "SUB": {
+                    "op": "lit",
+                    "v": "&7Noc została przewinięta"
+                  },
+                  "FADEIN": {
+                    "op": "lit",
+                    "v": 0.2
+                  },
+                  "STAY": {
+                    "op": "lit",
+                    "v": 2
+                  },
+                  "FADEOUT": {
+                    "op": "lit",
+                    "v": 0.8
+                  }
+                }
+              },
+              {
+                "op": "pl_sound",
+                "a": {
+                  "P": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "x"
+                    }
+                  },
+                  "SOUND": {
+                    "op": "lit",
+                    "v": "entity.player.levelup"
+                  },
+                  "PITCH": {
+                    "op": "lit",
+                    "v": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "sleep-vote",
+    "title": "Głosowanie snem (sleep-vote)",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": []
+  }
+}

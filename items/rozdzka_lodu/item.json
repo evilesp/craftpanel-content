@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "rozdzka_lodu",
+  "name": "<gradient:#a5f3fc:#3b82f6>Różdżka lodu</gradient>",
+  "description": "Wystrzeliwuje lodowy pocisk, który mrozi i spowalnia potwory w miejscu trafienia.",
+  "category": "magia",
+  "version": 1,
+  "author": "evilesp",
+  "material": "BREEZE_ROD",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: lodowy pocisk – obszarowe zamrożenie wrogów.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Lodowy pocisk",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Lodowy pocisk",
+      "desc": "Mrozi i spowalnia potwory (promień 4) na 5 s",
+      "trigger": "right_click",
+      "cooldown": 3,
+      "cost": {
+        "hunger": 1
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "summon_projectile",
+          "projectile": "snowball",
+          "speed": 2.2,
+          "trail": "snowflake",
+          "on_land": [
+            {
+              "type": "freeze_area",
+              "radius": 4,
+              "seconds": 5,
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

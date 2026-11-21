@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "dzwonek_przywolania",
+  "name": "<gradient:#fde047:#d97706>Dzwonek przywołania</gradient>",
+  "description": "Jedno uderzenie dzwonka i wszystkie Twoje oswojone zwierzęta zjawiają się obok Ciebie.",
+  "category": "pomocnicze",
+  "version": 1,
+  "author": "evilesp",
+  "material": "GOLD_NUGGET",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: teleportuje Twoich oswojonych pupili do Ciebie.",
+    "<gray>Siedzące zwierzęta zostają na miejscu.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Przywołanie",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Przywołanie",
+      "desc": "Teleportuje oswojone zwierzęta do właściciela",
+      "trigger": "right_click",
+      "cooldown": 30,
+      "cost": {
+        "hunger": 2
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "summon_pets",
+          "max_distance": 256
+        }
+      ]
+    }
+  ]
+}

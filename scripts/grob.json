@@ -1,0 +1,1942 @@
+{
+  "format": 1,
+  "name": "grob",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "OPEN_AFTER"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 300
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_death",
+      "s": {
+        "DO": [
+          {
+            "op": "call",
+            "name": "bury",
+            "args": [
+              {
+                "op": "ctx_player"
+              },
+              {
+                "op": "ctx_death_drops"
+              },
+              {
+                "op": "ctx_death_xp"
+              }
+            ]
+          },
+          {
+            "op": "ctx_clear_drops"
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_interact",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "logic",
+                  "f": {
+                    "OP": "AND"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "EQ"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "textcase",
+                          "f": {
+                            "CASE": "UPPERCASE"
+                          },
+                          "a": {
+                            "TEXT": {
+                              "op": "ctx_block_type"
+                            }
+                          }
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": "CHEST"
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "db_exists",
+                      "a": {
+                        "KEY": {
+                          "op": "call",
+                          "name": "gkey",
+                          "args": [
+                            {
+                              "op": "ctx_block"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "ctx_cancel"
+                  },
+                  {
+                    "op": "call",
+                    "name": "open",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "ctx_block"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "ACTION": "RIGHT",
+        "MAT": "*"
+      }
+    },
+    {
+      "op": "ev_break",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "db_exists",
+                  "a": {
+                    "KEY": {
+                      "op": "call",
+                      "name": "gkey",
+                      "args": [
+                        {
+                          "op": "ctx_block"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "ctx_cancel"
+                  },
+                  {
+                    "op": "pl_msg",
+                    "a": {
+                      "P": {
+                        "op": "ctx_player"
+                      },
+                      "TEXT": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&c✖ &7"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "To grób – otwórz go prawym przyciskiem myszy."
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "where",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "grob"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "gkey",
+      "params": [
+        "loc",
+        "m"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "m"
+          },
+          "a": {
+            "VALUE": {
+              "op": "loc_to_map",
+              "a": {
+                "LOC": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "loc"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ret": {
+        "op": "join",
+        "items": [
+          {
+            "op": "lit",
+            "v": "grave."
+          },
+          {
+            "op": "map_get",
+            "a": {
+              "MAP": {
+                "op": "var_get",
+                "f": {
+                  "VAR": "m"
+                }
+              },
+              "KEY": {
+                "op": "lit",
+                "v": "world"
+              },
+              "DEFAULT": {
+                "op": "lit",
+                "v": ""
+              }
+            }
+          },
+          {
+            "op": "lit",
+            "v": "."
+          },
+          {
+            "op": "round",
+            "f": {
+              "OP": "ROUNDDOWN"
+            },
+            "a": {
+              "NUM": {
+                "op": "map_get",
+                "a": {
+                  "MAP": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "m"
+                    }
+                  },
+                  "KEY": {
+                    "op": "lit",
+                    "v": "x"
+                  },
+                  "DEFAULT": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "op": "lit",
+            "v": "."
+          },
+          {
+            "op": "round",
+            "f": {
+              "OP": "ROUNDDOWN"
+            },
+            "a": {
+              "NUM": {
+                "op": "map_get",
+                "a": {
+                  "MAP": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "m"
+                    }
+                  },
+                  "KEY": {
+                    "op": "lit",
+                    "v": "y"
+                  },
+                  "DEFAULT": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              }
+            }
+          },
+          {
+            "op": "lit",
+            "v": "."
+          },
+          {
+            "op": "round",
+            "f": {
+              "OP": "ROUNDDOWN"
+            },
+            "a": {
+              "NUM": {
+                "op": "map_get",
+                "a": {
+                  "MAP": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "m"
+                    }
+                  },
+                  "KEY": {
+                    "op": "lit",
+                    "v": "z"
+                  },
+                  "DEFAULT": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "bury",
+      "params": [
+        "p",
+        "drops",
+        "xp",
+        "loc",
+        "items",
+        "d",
+        "g",
+        "k",
+        "i"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "logic",
+                "f": {
+                  "OP": "AND"
+                },
+                "a": {
+                  "A": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "EQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "length",
+                        "a": {
+                          "VALUE": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "drops"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": 0
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "EQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "xp"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": 0
+                      }
+                    }
+                  }
+                }
+              },
+              "body": []
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "logic",
+              "f": {
+                "OP": "AND"
+              },
+              "a": {
+                "A": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "EQ"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "length",
+                      "a": {
+                        "VALUE": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "drops"
+                          }
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  }
+                },
+                "B": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "EQ"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "xp"
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "items"
+          },
+          "a": {
+            "VALUE": {
+              "op": "list",
+              "items": []
+            }
+          }
+        },
+        {
+          "op": "foreach",
+          "f": {
+            "VAR": "d"
+          },
+          "a": {
+            "LIST": {
+              "op": "var_get",
+              "f": {
+                "VAR": "drops"
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "ls_add",
+                "a": {
+                  "LIST": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "items"
+                    }
+                  },
+                  "ITEM": {
+                    "op": "it_serialize",
+                    "a": {
+                      "ITEM": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "d"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "loc"
+          },
+          "a": {
+            "VALUE": {
+              "op": "pl_loc",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "for",
+          "f": {
+            "VAR": "i"
+          },
+          "a": {
+            "FROM": {
+              "op": "lit",
+              "v": 1
+            },
+            "TO": {
+              "op": "lit",
+              "v": 6
+            },
+            "BY": {
+              "op": "lit",
+              "v": 1
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "if",
+                "branches": [
+                  {
+                    "cond": {
+                      "op": "db_exists",
+                      "a": {
+                        "KEY": {
+                          "op": "call",
+                          "name": "gkey",
+                          "args": [
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "loc"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "body": [
+                      {
+                        "op": "var_set",
+                        "f": {
+                          "VAR": "loc"
+                        },
+                        "a": {
+                          "VALUE": {
+                            "op": "wo_offset",
+                            "a": {
+                              "LOC": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "loc"
+                                }
+                              },
+                              "X": {
+                                "op": "lit",
+                                "v": 0
+                              },
+                              "Y": {
+                                "op": "lit",
+                                "v": 1
+                              },
+                              "Z": {
+                                "op": "lit",
+                                "v": 0
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "wo_set_block",
+          "a": {
+            "LOC": {
+              "op": "var_get",
+              "f": {
+                "VAR": "loc"
+              }
+            },
+            "MAT": {
+              "op": "lit",
+              "v": "CHEST"
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "g"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_new"
+            }
+          }
+        },
+        {
+          "op": "map_set",
+          "a": {
+            "MAP": {
+              "op": "var_get",
+              "f": {
+                "VAR": "g"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "owner"
+            },
+            "VALUE": {
+              "op": "pl_uuid",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "map_set",
+          "a": {
+            "MAP": {
+              "op": "var_get",
+              "f": {
+                "VAR": "g"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "name"
+            },
+            "VALUE": {
+              "op": "pl_name",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "map_set",
+          "a": {
+            "MAP": {
+              "op": "var_get",
+              "f": {
+                "VAR": "g"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "items"
+            },
+            "VALUE": {
+              "op": "var_get",
+              "f": {
+                "VAR": "items"
+              }
+            }
+          }
+        },
+        {
+          "op": "map_set",
+          "a": {
+            "MAP": {
+              "op": "var_get",
+              "f": {
+                "VAR": "g"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "xp"
+            },
+            "VALUE": {
+              "op": "var_get",
+              "f": {
+                "VAR": "xp"
+              }
+            }
+          }
+        },
+        {
+          "op": "map_set",
+          "a": {
+            "MAP": {
+              "op": "var_get",
+              "f": {
+                "VAR": "g"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "time"
+            },
+            "VALUE": {
+              "op": "tm_now"
+            }
+          }
+        },
+        {
+          "op": "db_set",
+          "a": {
+            "KEY": {
+              "op": "call",
+              "name": "gkey",
+              "args": [
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "loc"
+                  }
+                }
+              ]
+            },
+            "VALUE": {
+              "op": "var_get",
+              "f": {
+                "VAR": "g"
+              }
+            }
+          }
+        },
+        {
+          "op": "db_pset",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "last_grave"
+            },
+            "VALUE": {
+              "op": "loc_to_map",
+              "a": {
+                "LOC": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "loc"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&c☠ &7Twoje rzeczy czekają w grobie: &f"
+                },
+                {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "loc_to_map",
+                              "a": {
+                                "LOC": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "loc"
+                                  }
+                                }
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "x"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": ", "
+                    },
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "loc_to_map",
+                              "a": {
+                                "LOC": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "loc"
+                                  }
+                                }
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "y"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": ", "
+                    },
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "loc_to_map",
+                              "a": {
+                                "LOC": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "loc"
+                                  }
+                                }
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "z"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "lit",
+                  "v": "&7 ("
+                },
+                {
+                  "op": "map_get",
+                  "a": {
+                    "MAP": {
+                      "op": "loc_to_map",
+                      "a": {
+                        "LOC": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "loc"
+                          }
+                        }
+                      }
+                    },
+                    "KEY": {
+                      "op": "lit",
+                      "v": "world"
+                    },
+                    "DEFAULT": {
+                      "op": "lit",
+                      "v": ""
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": "). &e/grob &7przypomni miejsce."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "open",
+      "params": [
+        "p",
+        "b",
+        "g",
+        "wait",
+        "s"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "g"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_get",
+              "a": {
+                "KEY": {
+                  "op": "call",
+                  "name": "gkey",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "b"
+                      }
+                    }
+                  ]
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "g"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": null
+                  }
+                }
+              },
+              "body": []
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "g"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "wait"
+          },
+          "a": {
+            "VALUE": {
+              "op": "arith",
+              "f": {
+                "OP": "MINUS"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "OPEN_AFTER"
+                  }
+                },
+                "B": {
+                  "op": "round",
+                  "f": {
+                    "OP": "ROUNDDOWN"
+                  },
+                  "a": {
+                    "NUM": {
+                      "op": "arith",
+                      "f": {
+                        "OP": "DIVIDE"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "arith",
+                          "f": {
+                            "OP": "MINUS"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "tm_now"
+                            },
+                            "B": {
+                              "op": "map_get",
+                              "a": {
+                                "MAP": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "g"
+                                  }
+                                },
+                                "KEY": {
+                                  "op": "lit",
+                                  "v": "time"
+                                },
+                                "DEFAULT": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": 1000
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "logic",
+                "f": {
+                  "OP": "AND"
+                },
+                "a": {
+                  "A": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "NEQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "map_get",
+                        "a": {
+                          "MAP": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "g"
+                            }
+                          },
+                          "KEY": {
+                            "op": "lit",
+                            "v": "owner"
+                          },
+                          "DEFAULT": {
+                            "op": "lit",
+                            "v": ""
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "pl_uuid",
+                        "a": {
+                          "P": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "p"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "AND"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "not",
+                        "a": {
+                          "BOOL": {
+                            "op": "logic",
+                            "f": {
+                              "OP": "OR"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "pl_is_op",
+                                "a": {
+                                  "P": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "p"
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "op": "pl_perm",
+                                "a": {
+                                  "P": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "p"
+                                    }
+                                  },
+                                  "PERM": {
+                                    "op": "lit",
+                                    "v": "craftpanel.admin"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "GT"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "wait"
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "To grób gracza &e"
+                        },
+                        {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "g"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "name"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": "?"
+                            }
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7. Otworzy się dla wszystkich za &f"
+                        },
+                        {
+                          "op": "tm_duration_text",
+                          "a": {
+                            "MS": {
+                              "op": "arith",
+                              "f": {
+                                "OP": "MULTIPLY"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "wait"
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": 1000
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7."
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "op": "pl_sound",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "SOUND": {
+                      "op": "lit",
+                      "v": "block.chest.locked"
+                    },
+                    "PITCH": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "logic",
+              "f": {
+                "OP": "AND"
+              },
+              "a": {
+                "A": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "NEQ"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "map_get",
+                      "a": {
+                        "MAP": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "g"
+                          }
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "owner"
+                        },
+                        "DEFAULT": {
+                          "op": "lit",
+                          "v": ""
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "pl_uuid",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "B": {
+                  "op": "logic",
+                  "f": {
+                    "OP": "AND"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "not",
+                      "a": {
+                        "BOOL": {
+                          "op": "logic",
+                          "f": {
+                            "OP": "OR"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "pl_is_op",
+                              "a": {
+                                "P": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "p"
+                                  }
+                                }
+                              }
+                            },
+                            "B": {
+                              "op": "pl_perm",
+                              "a": {
+                                "P": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "p"
+                                  }
+                                },
+                                "PERM": {
+                                  "op": "lit",
+                                  "v": "craftpanel.admin"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "GT"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "wait"
+                          }
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "foreach",
+          "f": {
+            "VAR": "s"
+          },
+          "a": {
+            "LIST": {
+              "op": "map_get",
+              "a": {
+                "MAP": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "g"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "items"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "pl_give_or_stash",
+                "a": {
+                  "P": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "p"
+                    }
+                  },
+                  "ITEM": {
+                    "op": "it_deserialize",
+                    "a": {
+                      "TEXT": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "s"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "pl_give_xp",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "VALUE": {
+              "op": "map_get",
+              "a": {
+                "MAP": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "g"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "xp"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "wo_set_block",
+          "a": {
+            "LOC": {
+              "op": "var_get",
+              "f": {
+                "VAR": "b"
+              }
+            },
+            "MAT": {
+              "op": "lit",
+              "v": "AIR"
+            }
+          }
+        },
+        {
+          "op": "db_delete",
+          "a": {
+            "KEY": {
+              "op": "call",
+              "name": "gkey",
+              "args": [
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "b"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&a✔ &f"
+                },
+                {
+                  "op": "lit",
+                  "v": "Odebrano zawartość grobu."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "pl_sound",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "SOUND": {
+              "op": "lit",
+              "v": "entity.player.levelup"
+            },
+            "PITCH": {
+              "op": "lit",
+              "v": 1.2
+            }
+          }
+        },
+        {
+          "op": "fx_burst",
+          "a": {
+            "PARTICLE": {
+              "op": "lit",
+              "v": "soul"
+            },
+            "LOC": {
+              "op": "var_get",
+              "f": {
+                "VAR": "b"
+              }
+            },
+            "RADIUS": {
+              "op": "lit",
+              "v": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "where",
+      "params": [
+        "p",
+        "m"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "m"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_pget",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "last_grave"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "m"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": null
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie masz zapamiętanego grobu."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "m"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&b» &7"
+                },
+                {
+                  "op": "lit",
+                  "v": "Ostatni grób: &f"
+                },
+                {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "x"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": ", "
+                    },
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "y"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": ", "
+                    },
+                    {
+                      "op": "round",
+                      "f": {
+                        "OP": "ROUNDDOWN"
+                      },
+                      "a": {
+                        "NUM": {
+                          "op": "map_get",
+                          "a": {
+                            "MAP": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "m"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "z"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "lit",
+                  "v": " &7w świecie &f"
+                },
+                {
+                  "op": "map_get",
+                  "a": {
+                    "MAP": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "m"
+                      }
+                    },
+                    "KEY": {
+                      "op": "lit",
+                      "v": "world"
+                    },
+                    "DEFAULT": {
+                      "op": "lit",
+                      "v": ""
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "grob",
+    "title": "Grób po śmierci",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": [
+      "/grob"
+    ]
+  }
+}

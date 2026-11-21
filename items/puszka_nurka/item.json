@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "puszka_nurka",
+  "name": "<gradient:#38bdf8:#0e7490>Puszka nurka</gradient>",
+  "description": "Butla z powietrzem: pod wodą nie brakuje Ci tchu, dopóki trzymasz ją w dłoni.",
+  "category": "przetrwanie",
+  "version": 1,
+  "author": "evilesp",
+  "material": "HEART_OF_THE_SEA",
+  "model_type": "generated",
+  "max_stack": 1,
+  "lore": [
+    "<gray>Trzymana w ręku: uzupełnia powietrze pod wodą.",
+    "",
+    "<dark_gray>▸ <yellow>Pasywnie<gray>: <white>Oddychanie",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Oddychanie",
+      "desc": "Pod wodą stale uzupełnia powietrze",
+      "trigger": "passive",
+      "slot": "hands",
+      "interval": 0.5,
+      "conditions": {
+        "in_water": true
+      },
+      "actions": [
+        {
+          "type": "restore_air"
+        },
+        {
+          "type": "potion_effect",
+          "effect": "water_breathing",
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "luk_echa",
+  "name": "<gradient:#34d399:#0e7490>Łuk echa</gradient>",
+  "description": "Każda strzała ma dwa „echa” – lecą tuż za nią i trafiają to samo miejsce.",
+  "category": "walka",
+  "version": 1,
+  "author": "evilesp",
+  "material": "BOW",
+  "model_type": "handheld",
+  "max_stack": 1,
+  "enchants": {
+    "power": 2,
+    "unbreaking": 2
+  },
+  "hide": [
+    "enchants"
+  ],
+  "lore": [
+    "<gray>Strzał: dwie dodatkowe strzały z opóźnieniem.",
+    "<gray>Echo-strzały nie da się podnieść.",
+    "",
+    "<dark_gray>▸ <yellow>Strzał<gray>: <white>Echo",
+    "<dark_gray>▸ <yellow>Trafienie pocisku<gray>: <white>Fala echa",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Echo",
+      "desc": "Dwa dodatkowe pociski z opóźnieniem 0,25 s",
+      "trigger": "shoot_bow",
+      "cooldown": 1,
+      "actions": [
+        {
+          "type": "multishot",
+          "count": 2,
+          "delay_ticks": 5,
+          "spread": 0.04
+        }
+      ]
+    },
+    {
+      "name": "Fala echa",
+      "desc": "Dźwięk i cząsteczki w miejscu trafienia",
+      "trigger": "projectile_land",
+      "actions": [
+        {
+          "type": "particle",
+          "particle": "sculk_soul",
+          "count": 8,
+          "spread": 0.3,
+          "speed": 0.02,
+          "at": "hit"
+        },
+        {
+          "type": "sound",
+          "sound": "block.sculk_sensor.clicking",
+          "volume": 0.6,
+          "pitch": 1.3,
+          "at": "hit"
+        }
+      ]
+    }
+  ]
+}

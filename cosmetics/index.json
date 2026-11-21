@@ -1,0 +1,130 @@
+{
+ "format": 1,
+ "items": [
+  {
+   "id": "fox",
+   "name": "Lisek",
+   "type": "pet",
+   "description": "Rudy lisek, który biegnie za tobą i zbiera leżące przedmioty. Podwójny skok – lisi zryw.",
+   "author": "CraftPanel",
+   "version": "1.0.0",
+   "tags": [
+    "zwierzę",
+    "zbieranie"
+   ],
+   "rarity": "rare",
+   "preview": "fox/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "dragon",
+   "name": "Mały smok",
+   "type": "pet",
+   "description": "Fioletowy smoczek lata obok ciebie. 2× kucnięcie – smoczy skok, przy niskim zdrowiu leczy.",
+   "author": "CraftPanel",
+   "version": "1.0.0",
+   "tags": [
+    "latanie",
+    "smok"
+   ],
+   "rarity": "legendary",
+   "preview": "dragon/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "ghost",
+   "name": "Duszek",
+   "type": "pet",
+   "description": "Półprzezroczysty duszek. 3× kucnięcie – pełna niewidzialność na 15 s (odnowienie 60 s). Widzisz w ciemności.",
+   "author": "CraftPanel",
+   "version": "1.0.0",
+   "tags": [
+    "magia",
+    "niewidzialność"
+   ],
+   "rarity": "epic",
+   "preview": "ghost/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "robot",
+   "name": "Robot",
+   "type": "pet",
+   "description": "Mały robot-pomocnik: powoli naprawia twoje zdrowie, a po trafieniu włącza tarczę.",
+   "author": "CraftPanel",
+   "version": "1.0.0",
+   "tags": [
+    "technologia",
+    "leczenie"
+   ],
+   "rarity": "rare",
+   "preview": "robot/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "angel_wings",
+   "name": "Anielskie skrzydła",
+   "type": "wings",
+   "description": "Białe skrzydła ze złotymi lotkami. Spadając szybujesz łagodnie; podwójny skok – wzlot.",
+   "author": "CraftPanel",
+   "version": "1.0.0",
+   "tags": [
+    "latanie",
+    "skrzydła"
+   ],
+   "rarity": "legendary",
+   "preview": "angel_wings/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "royal_crown",
+   "name": "Królewska korona",
+   "type": "hat",
+   "description": "Złota korona z rubinem i szafirami. Stała aura szczęścia, 2× kucnięcie – królewski blask.",
+   "author": "CraftPanel",
+   "version": "1.0.0",
+   "tags": [
+    "korona",
+    "aura"
+   ],
+   "rarity": "epic",
+   "preview": "royal_crown/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "adventure_backpack",
+   "name": "Plecak podróżnika",
+   "type": "back",
+   "description": "Skórzany plecak ze śpiworem. Przyspiesza kopanie, a przy sprincie dodaje szybkości.",
+   "author": "CraftPanel",
+   "version": "1.0.0",
+   "tags": [
+    "podróż"
+   ],
+   "rarity": "common",
+   "preview": "adventure_backpack/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  }
+ ]
+}

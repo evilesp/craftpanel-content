@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "pierscien_niewidki",
+  "name": "<gradient:#c084fc:#7e22ce>Pierścień niewidki</gradient>",
+  "description": "Wystarczy go mieć w ekwipunku. Kucnij trzy razy z rzędu, a znikniesz na 25 sekund.",
+  "category": "magia",
+  "version": 1,
+  "author": "evilesp",
+  "material": "AMETHYST_SHARD",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>Trzymany w ekwipunku. Kucnij 3× szybko,",
+    "<gray>aby stać się niewidzialnym (25 s).",
+    "",
+    "<dark_gray>▸ <yellow>Kucnij 3×<gray>: <white>Zniknięcie",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Zniknięcie",
+      "desc": "Niewidzialność na 25 s (koszt 3 sytości)",
+      "trigger": "sneak_x3",
+      "slot": "inventory",
+      "cooldown": 45,
+      "cost": {
+        "hunger": 3
+      },
+      "message": "<dark_purple>Znikasz na 25 sekund…",
+      "actions": [
+        {
+          "type": "potion_effect",
+          "effect": "invisibility",
+          "seconds": 25,
+          "amplifier": 0
+        },
+        {
+          "type": "particle",
+          "particle": "portal",
+          "count": 30,
+          "spread": 0.4,
+          "speed": 0.3,
+          "offset_y": 1
+        },
+        {
+          "type": "sound",
+          "sound": "entity.illusioner.cast_spell",
+          "volume": 0.8,
+          "pitch": 1.3
+        }
+      ]
+    }
+  ]
+}

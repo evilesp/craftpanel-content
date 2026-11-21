@@ -1,0 +1,1092 @@
+{
+  "format": 1,
+  "name": "nick",
+  "handlers": [
+    {
+      "op": "ev_join",
+      "s": {
+        "DO": [
+          {
+            "op": "tm_after",
+            "a": {
+              "SECS": {
+                "op": "lit",
+                "v": 1
+              }
+            },
+            "s": {
+              "DO": [
+                {
+                  "op": "call",
+                  "name": "apply",
+                  "args": [
+                    {
+                      "op": "ctx_player"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdNick",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "nick"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "apply",
+      "params": [
+        "p",
+        "n"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "n"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_pget",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "nick"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "n"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": ""
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_display_name",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "pl_name",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "pl_tab_name",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "pl_name",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "pl_display_name",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "TEXT": {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "lit",
+                      "v": "&7~&f"
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "n"
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": "&r"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "op": "pl_tab_name",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "TEXT": {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "lit",
+                      "v": "&7~&f"
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "n"
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": "&r"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cmdNick",
+      "params": [
+        "p",
+        "raw",
+        "plain",
+        "o"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "ctx_args"
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Użycie: &e/nick <nazwa>&7 lub &e/nick off"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Aktualny: &f"
+                        },
+                        {
+                          "op": "ternary",
+                          "a": {
+                            "IF": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "EQ"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "db_pget",
+                                  "a": {
+                                    "P": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "p"
+                                      }
+                                    },
+                                    "KEY": {
+                                      "op": "lit",
+                                      "v": "nick"
+                                    },
+                                    "DEFAULT": {
+                                      "op": "lit",
+                                      "v": ""
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": ""
+                                }
+                              }
+                            },
+                            "THEN": {
+                              "op": "pl_name",
+                              "a": {
+                                "P": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "p"
+                                  }
+                                }
+                              }
+                            },
+                            "ELSE": {
+                              "op": "db_pget",
+                              "a": {
+                                "P": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "p"
+                                  }
+                                },
+                                "KEY": {
+                                  "op": "lit",
+                                  "v": "nick"
+                                },
+                                "DEFAULT": {
+                                  "op": "lit",
+                                  "v": ""
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "ctx_args"
+                    }
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "raw"
+          },
+          "a": {
+            "VALUE": {
+              "op": "tx_join_list",
+              "a": {
+                "LIST": {
+                  "op": "ls_slice",
+                  "a": {
+                    "LIST": {
+                      "op": "ctx_args"
+                    },
+                    "FROM": {
+                      "op": "lit",
+                      "v": 1
+                    },
+                    "TO": {
+                      "op": "lit",
+                      "v": 9999
+                    }
+                  }
+                },
+                "SEP": {
+                  "op": "lit",
+                  "v": " "
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "logic",
+                "f": {
+                  "OP": "OR"
+                },
+                "a": {
+                  "A": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "EQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "textcase",
+                        "f": {
+                          "CASE": "LOWERCASE"
+                        },
+                        "a": {
+                          "TEXT": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "raw"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": "off"
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "EQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "textcase",
+                        "f": {
+                          "CASE": "LOWERCASE"
+                        },
+                        "a": {
+                          "TEXT": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "raw"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": "reset"
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "db_pset",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "KEY": {
+                      "op": "lit",
+                      "v": "nick"
+                    },
+                    "VALUE": {
+                      "op": "lit",
+                      "v": ""
+                    }
+                  }
+                },
+                {
+                  "op": "call",
+                  "name": "apply",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&a✔ &f"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Przywrócono prawdziwy nick."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "branches": [
+                {
+                  "cond": {
+                    "op": "not",
+                    "a": {
+                      "BOOL": {
+                        "op": "logic",
+                        "f": {
+                          "OP": "OR"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "pl_perm",
+                            "a": {
+                              "P": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "p"
+                                }
+                              },
+                              "PERM": {
+                                "op": "lit",
+                                "v": "craftpanel.nick.color"
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "logic",
+                            "f": {
+                              "OP": "OR"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "pl_is_op",
+                                "a": {
+                                  "P": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "p"
+                                    }
+                                  }
+                                }
+                              },
+                              "B": {
+                                "op": "pl_perm",
+                                "a": {
+                                  "P": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "p"
+                                    }
+                                  },
+                                  "PERM": {
+                                    "op": "lit",
+                                    "v": "craftpanel.admin"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body": [
+                    {
+                      "op": "var_set",
+                      "f": {
+                        "VAR": "raw"
+                      },
+                      "a": {
+                        "VALUE": {
+                          "op": "tx_strip_color",
+                          "a": {
+                            "TEXT": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "raw"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "var_set",
+              "f": {
+                "VAR": "plain"
+              },
+              "a": {
+                "VALUE": {
+                  "op": "tx_strip_color",
+                  "a": {
+                    "TEXT": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "raw"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "op": "if",
+              "branches": [
+                {
+                  "cond": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "OR"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "LT"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "length",
+                            "a": {
+                              "VALUE": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "plain"
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": 0
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "not",
+                        "a": {
+                          "BOOL": {
+                            "op": "tx_regex_match",
+                            "a": {
+                              "TEXT": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "plain"
+                                }
+                              },
+                              "PATTERN": {
+                                "op": "lit",
+                                "v": "^[A-Za-z0-9_ ]{3,16}$"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body": [
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&c✖ &7"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Pseudonim: 3–16 znaków (litery, cyfry, _ i spacja)."
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "ifreturn",
+              "a": {
+                "CONDITION": {
+                  "op": "logic",
+                  "f": {
+                    "OP": "OR"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "LT"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "length",
+                          "a": {
+                            "VALUE": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "plain"
+                              }
+                            }
+                          }
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": 0
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "not",
+                      "a": {
+                        "BOOL": {
+                          "op": "tx_regex_match",
+                          "a": {
+                            "TEXT": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "plain"
+                              }
+                            },
+                            "PATTERN": {
+                              "op": "lit",
+                              "v": "^[A-Za-z0-9_ ]{3,16}$"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "VALUE": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            },
+            {
+              "op": "var_set",
+              "f": {
+                "VAR": "o"
+              },
+              "a": {
+                "VALUE": {
+                  "op": "pl_by_name",
+                  "a": {
+                    "NAME": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "plain"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "op": "if",
+              "branches": [
+                {
+                  "cond": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "AND"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "not",
+                        "a": {
+                          "BOOL": {
+                            "op": "compare",
+                            "f": {
+                              "OP": "EQ"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "o"
+                                }
+                              },
+                              "B": {
+                                "op": "lit",
+                                "v": null
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "NEQ"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "pl_uuid",
+                            "a": {
+                              "P": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "o"
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "pl_uuid",
+                            "a": {
+                              "P": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "p"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body": [
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&c✖ &7"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Ten pseudonim jest nickiem innego gracza."
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "ifreturn",
+              "a": {
+                "CONDITION": {
+                  "op": "logic",
+                  "f": {
+                    "OP": "AND"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "not",
+                      "a": {
+                        "BOOL": {
+                          "op": "compare",
+                          "f": {
+                            "OP": "EQ"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "o"
+                              }
+                            },
+                            "B": {
+                              "op": "lit",
+                              "v": null
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "NEQ"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "pl_uuid",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "o"
+                              }
+                            }
+                          }
+                        },
+                        "B": {
+                          "op": "pl_uuid",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "p"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "VALUE": {
+                  "op": "lit",
+                  "v": null
+                }
+              }
+            },
+            {
+              "op": "db_pset",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "nick"
+                },
+                "VALUE": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "raw"
+                  }
+                }
+              }
+            },
+            {
+              "op": "call",
+              "name": "apply",
+              "args": [
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              ]
+            },
+            {
+              "op": "pl_msg",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "TEXT": {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "lit",
+                      "v": "&a✔ &f"
+                    },
+                    {
+                      "op": "lit",
+                      "v": "Twój pseudonim: &f"
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "raw"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "nick",
+    "title": "Pseudonim /nick",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": [
+      "/nick"
+    ]
+  }
+}
