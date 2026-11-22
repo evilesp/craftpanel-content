@@ -413,6 +413,633 @@
     "cosmetic.json",
     "texture.png"
    ]
+  },
+  {
+   "id": "dog_brown",
+   "name": "Piesek",
+   "type": "pet",
+   "description": "Wesoły złocisty szczeniak z klapniętymi uszami, merda ogonem. Aportuje – zbiera leżące przedmioty; kucnięcie = pies się cieszy.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "pies",
+    "zbieranie"
+   ],
+   "rarity": "common",
+   "preview": "dog_brown/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "dog_husky",
+   "name": "Husky",
+   "type": "pet",
+   "description": "Puchaty husky o lodowych oczach i pięknej masce. Przy starcie sprintu dostajesz krótki zryw szybkości.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "pies",
+    "szybkość"
+   ],
+   "rarity": "rare",
+   "preview": "dog_husky/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "dog_dalmatian",
+   "name": "Dalmatyńczyk",
+   "type": "pet",
+   "description": "Biały piesek w czarne kropki, wierny strażak-pomocnik. Gdy dostaniesz obrażenia, na chwilę jesteś odporny na ogień.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "pies",
+    "ogień"
+   ],
+   "rarity": "rare",
+   "preview": "dog_dalmatian/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "cat_orange",
+   "name": "Rudy kotek",
+   "type": "pet",
+   "description": "Rudy pręgowany kotek z wielkimi zielonymi oczami. Lekki skok – kot zawsze spada na cztery łapy; kucnięcie = mruczy.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "kot",
+    "skok"
+   ],
+   "rarity": "common",
+   "preview": "cat_orange/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "cat_black",
+   "name": "Czarny kot",
+   "type": "pet",
+   "description": "Elegancki czarny kot z bursztynowymi oczami i białymi skarpetkami. Przynosi szczęście (Szczęście I) i widzi w ciemności, gdy stoisz w bezruchu.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "kot",
+    "szczęście"
+   ],
+   "rarity": "rare",
+   "preview": "cat_black/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "cat_siamese",
+   "name": "Kot syjamski",
+   "type": "pet",
+   "description": "Smukły kot syjamski o błękitnych oczach i ciemnych znaczeniach. Podwójny skok – miękkie lądowanie (powolne opadanie 6 s).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "kot",
+    "skok"
+   ],
+   "rarity": "rare",
+   "preview": "cat_siamese/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "panda",
+   "name": "Panda",
+   "type": "pet",
+   "description": "Pucułowata panda w czarno-białym futerku. Gdy stoisz w bezruchu, drzemie z tobą i leczy ci zdrowie (Regeneracja na 6 s).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "bambus",
+    "leczenie"
+   ],
+   "rarity": "rare",
+   "preview": "panda/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "wolf",
+   "name": "Wilczek",
+   "type": "pet",
+   "description": "Młody szary wilk z puszystym ogonem i bursztynowym spojrzeniem. Przy niskim zdrowiu zawyje i da ci regenerację.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "wilk",
+    "regeneracja"
+   ],
+   "rarity": "rare",
+   "preview": "wolf/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "bunny",
+   "name": "Króliczek",
+   "type": "pet",
+   "description": "Biały króliczek z długimi uszami i pomponikiem. 2× skok – króliczy podskok (Skok II na 5 s).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "królik",
+    "skok"
+   ],
+   "rarity": "common",
+   "preview": "bunny/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "bunny_brown",
+   "name": "Brązowy króliczek",
+   "type": "pet",
+   "description": "Brązowy królik z jasnym brzuszkiem. Zbiera leżące w pobliżu przedmioty, a 2× skok daje króliczy podskok.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "królik",
+    "zbieranie"
+   ],
+   "rarity": "common",
+   "preview": "bunny_brown/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "teddy",
+   "name": "Miś",
+   "type": "pet",
+   "description": "Miękki pluszowy miś z czerwoną kokardką. Przytul go – gdy stoisz w bezruchu, odnawia ci odrobinę zdrowia.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "miś",
+    "leczenie"
+   ],
+   "rarity": "common",
+   "preview": "teddy/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "deer",
+   "name": "Jelonek",
+   "type": "pet",
+   "description": "Smukły jelonek z rozłożystym porożem i jasnymi łatkami. Przy sprincie zrywa się do biegu (Szybkość II na 4 s) i zostawia liście.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "las",
+    "szybkość"
+   ],
+   "rarity": "rare",
+   "preview": "deer/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "unicorn",
+   "name": "Jednorożec",
+   "type": "pet",
+   "description": "Lśniący jednorożec z tęczową grzywą i złotym rogiem. Zostawia za sobą magiczny pył, a przy sprincie dodaje ci szybkości.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "magia",
+    "szybkość"
+   ],
+   "rarity": "epic",
+   "preview": "unicorn/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "axolotl",
+   "name": "Aksolotl",
+   "type": "pet",
+   "description": "Różowy aksolotl z puszystymi skrzelami i uśmiechem. Pozwala oddychać pod wodą; zostawia bąbelki.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "woda",
+    "oddychanie"
+   ],
+   "rarity": "epic",
+   "preview": "axolotl/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "frog",
+   "name": "Żabka",
+   "type": "pet",
+   "description": "Wesoła zielona żabka z wytrzeszczonymi oczkami. Skacze, a 2× skok daje żabi podskok (Skok II na 5 s i miękkie lądowanie).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "żaba",
+    "skok"
+   ],
+   "rarity": "common",
+   "preview": "frog/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "turtle",
+   "name": "Żółwik",
+   "type": "pet",
+   "description": "Spokojny żółwik z wielkim, wzorzystym pancerzem. Gdy oberwiesz, chowa się w skorupie – krótka Odporność.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "żółw",
+    "obrona"
+   ],
+   "rarity": "rare",
+   "preview": "turtle/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "hedgehog",
+   "name": "Jeżyk",
+   "type": "pet",
+   "description": "Mały jeżyk z kolczastym grzbietem i wielkim czarnym noskiem. Gdy oberwiesz, zwija się i regeneruje zdrowie (Regeneracja na 3 s).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "jeż",
+    "regeneracja"
+   ],
+   "rarity": "common",
+   "preview": "hedgehog/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "monkey",
+   "name": "Małpka",
+   "type": "pet",
+   "description": "Zwinna małpka z długim ogonem. Zbiera przedmioty w promieniu 4 bloków, a 2× kucnięcie daje chwilową zręczność (Pośpiech I na 10 s).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "małpa",
+    "zbieranie"
+   ],
+   "rarity": "rare",
+   "preview": "monkey/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "koala",
+   "name": "Koala",
+   "type": "pet",
+   "description": "Senny koala, który wiecznie łapie drzemkę. Trzyma się blisko właściciela i co 8 s leczy go o 1 HP.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "koala",
+    "leczenie"
+   ],
+   "rarity": "rare",
+   "preview": "koala/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "sloth",
+   "name": "Leniwiec",
+   "type": "pet",
+   "description": "Leniwiec porusza się we własnym tempie. Gdy stoisz w bezruchu, zasypia i powoli się leczy.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "leniwiec",
+    "odpoczynek"
+   ],
+   "rarity": "rare",
+   "preview": "sloth/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "otter",
+   "name": "Wydra",
+   "type": "pet",
+   "description": "Figlarna wydra z długim ogonem. Nurkuje jak ryba – w wodzie oddycha pod wodą (Oddychanie wodne).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "wydra",
+    "woda"
+   ],
+   "rarity": "common",
+   "preview": "otter/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "piglet",
+   "name": "Prosiaczek",
+   "type": "pet",
+   "description": "Różowy prosiaczek z kręconym ogonkiem. Ma nosa do szczęścia – przyciąga leżące przedmioty (Szczęśliwy trufel: Szczęście I).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "świnka",
+    "szczęście"
+   ],
+   "rarity": "common",
+   "preview": "piglet/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "lamb",
+   "name": "Jagniątko",
+   "type": "pet",
+   "description": "Puszyste jagniątko w miękkiej wełnie. Pasie się przy tobie i daje lekką ochronę (Absorpcja).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "owca",
+    "ochrona"
+   ],
+   "rarity": "common",
+   "preview": "lamb/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "hamster",
+   "name": "Chomik",
+   "type": "pet",
+   "description": "Pulchny chomik z pełnymi policzkami. Zbiera drobne przedmioty w promieniu 2 bloków.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "chomik",
+    "zbieranie"
+   ],
+   "rarity": "common",
+   "preview": "hamster/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "raccoon",
+   "name": "Szop",
+   "type": "pet",
+   "description": "Szop w czarnej masce z pierścieniowym ogonem. Widzi w ciemności – stały efekt Nocnego wzroku.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "szop",
+    "noc"
+   ],
+   "rarity": "rare",
+   "preview": "raccoon/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "squirrel",
+   "name": "Wiewiórka",
+   "type": "pet",
+   "description": "Ruda wiewiórka z puszystym ogonem. 2× kucnięcie = wiewiórczy skok w górę.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "wiewiórka",
+    "skok"
+   ],
+   "rarity": "common",
+   "preview": "squirrel/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "lion_cub",
+   "name": "Lwiątko",
+   "type": "pet",
+   "description": "Dzielne lwiątko z grzywką. 3× kucnięcie = ryk, który daje Siłę I na 12 s.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "lew",
+    "siła"
+   ],
+   "rarity": "epic",
+   "preview": "lion_cub/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "calf",
+   "name": "Cielątko",
+   "type": "pet",
+   "description": "Łaciate cielątko, które dumnie muczy. 2× kucnięcie = „Muuu!” i serduszka nad głową.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "krowa",
+    "mleko"
+   ],
+   "rarity": "common",
+   "preview": "calf/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "penguin",
+   "name": "Pingwinek",
+   "type": "pet",
+   "description": "Elegancki pingwinek w smokingu. Świetnie pływa – stały efekt Delfiniego skoku (Delfini mknięcie).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "zwierzę",
+    "pingwin",
+    "woda"
+   ],
+   "rarity": "rare",
+   "preview": "penguin/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "owl",
+   "name": "Sowa",
+   "type": "pet",
+   "description": "Mądra sowa o wielkich oczach. Krąży nad właścicielem i widzi w nocy (Nocny wzrok).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "ptak",
+    "sowa",
+    "noc"
+   ],
+   "rarity": "epic",
+   "preview": "owl/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "parrot",
+   "name": "Papuga",
+   "type": "pet",
+   "description": "Kolorowa papuga, która lata obok właściciela. 2× kucnięcie = „Polly chce ciasteczko!”.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "ptak",
+    "papuga",
+    "gadanie"
+   ],
+   "rarity": "rare",
+   "preview": "parrot/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "chick",
+   "name": "Kurczaczek",
+   "type": "pet",
+   "description": "Puchaty żółty kurczaczek. 2× kucnięcie = zniesienie jajka i cicha „kwoka”.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "ptak",
+    "kurczak",
+    "jajko"
+   ],
+   "rarity": "common",
+   "preview": "chick/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "bee",
+   "name": "Pszczółka",
+   "type": "pet",
+   "description": "Pracowita pszczółka krąży obok ciebie. Co 10 s leczy właściciela o 1 HP (Miodek).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "owad",
+    "pszczoła",
+    "leczenie"
+   ],
+   "rarity": "rare",
+   "preview": "bee/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
   }
  ]
 }
