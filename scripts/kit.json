@@ -2271,246 +2271,253 @@
           "s": {
             "DO": [
               {
-                "op": "for",
-                "f": {
-                  "VAR": "i"
-                },
-                "a": {
-                  "FROM": {
-                    "op": "lit",
-                    "v": 0
-                  },
-                  "TO": {
-                    "op": "arith",
-                    "f": {
-                      "OP": "MINUS"
-                    },
-                    "a": {
-                      "A": {
-                        "op": "var_get",
-                        "f": {
-                          "VAR": "n"
-                        }
-                      },
-                      "B": {
-                        "op": "lit",
-                        "v": 1
-                      }
-                    }
-                  },
-                  "BY": {
-                    "op": "lit",
-                    "v": 1
-                  }
-                },
-                "s": {
-                  "DO": [
-                    {
-                      "op": "var_set",
+                "op": "if",
+                "branches": [
+                  {
+                    "cond": {
+                      "op": "compare",
                       "f": {
-                        "VAR": "k"
+                        "OP": "LTE"
                       },
                       "a": {
-                        "VALUE": {
-                          "op": "list_get",
+                        "A": {
+                          "op": "lit",
+                          "v": 0
+                        },
+                        "B": {
+                          "op": "arith",
                           "f": {
-                            "MODE": "GET",
-                            "WHERE": "FROM_START"
+                            "OP": "MINUS"
                           },
                           "a": {
-                            "VALUE": {
+                            "A": {
                               "op": "var_get",
                               "f": {
-                                "VAR": "keys"
+                                "VAR": "n"
                               }
                             },
-                            "AT": {
-                              "op": "arith",
+                            "B": {
+                              "op": "lit",
+                              "v": 1
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "body": [
+                      {
+                        "op": "for",
+                        "f": {
+                          "VAR": "i"
+                        },
+                        "a": {
+                          "FROM": {
+                            "op": "lit",
+                            "v": 0
+                          },
+                          "TO": {
+                            "op": "arith",
+                            "f": {
+                              "OP": "MINUS"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "n"
+                                }
+                              },
+                              "B": {
+                                "op": "lit",
+                                "v": 1
+                              }
+                            }
+                          },
+                          "BY": {
+                            "op": "lit",
+                            "v": 1
+                          }
+                        },
+                        "s": {
+                          "DO": [
+                            {
+                              "op": "var_set",
                               "f": {
-                                "OP": "ADD"
+                                "VAR": "k"
                               },
                               "a": {
-                                "A": {
-                                  "op": "var_get",
+                                "VALUE": {
+                                  "op": "list_get",
                                   "f": {
-                                    "VAR": "i"
-                                  }
-                                },
-                                "B": {
-                                  "op": "lit",
-                                  "v": 1
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    },
-                    {
-                      "op": "var_set",
-                      "f": {
-                        "VAR": "c"
-                      },
-                      "a": {
-                        "VALUE": {
-                          "op": "map_get",
-                          "a": {
-                            "MAP": {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "KITS"
-                              }
-                            },
-                            "KEY": {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "k"
-                              }
-                            },
-                            "DEFAULT": {
-                              "op": "lit",
-                              "v": null
-                            }
-                          }
-                        }
-                      }
-                    },
-                    {
-                      "op": "var_set",
-                      "f": {
-                        "VAR": "l"
-                      },
-                      "a": {
-                        "VALUE": {
-                          "op": "call",
-                          "name": "left",
-                          "args": [
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "p"
-                              }
-                            },
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "k"
-                              }
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    {
-                      "op": "var_set",
-                      "f": {
-                        "VAR": "ok"
-                      },
-                      "a": {
-                        "VALUE": {
-                          "op": "call",
-                          "name": "allowed",
-                          "args": [
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "p"
-                              }
-                            },
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "k"
-                              }
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    {
-                      "op": "var_set",
-                      "f": {
-                        "VAR": "status"
-                      },
-                      "a": {
-                        "VALUE": {
-                          "op": "ternary",
-                          "a": {
-                            "IF": {
-                              "op": "not",
-                              "a": {
-                                "BOOL": {
-                                  "op": "var_get",
-                                  "f": {
-                                    "VAR": "ok"
-                                  }
-                                }
-                              }
-                            },
-                            "THEN": {
-                              "op": "lit",
-                              "v": "&c✖ Brak uprawnień"
-                            },
-                            "ELSE": {
-                              "op": "ternary",
-                              "a": {
-                                "IF": {
-                                  "op": "compare",
-                                  "f": {
-                                    "OP": "EQ"
+                                    "MODE": "GET",
+                                    "WHERE": "FROM_START"
                                   },
                                   "a": {
-                                    "A": {
+                                    "VALUE": {
                                       "op": "var_get",
                                       "f": {
-                                        "VAR": "l"
+                                        "VAR": "keys"
                                       }
                                     },
-                                    "B": {
-                                      "op": "lit",
-                                      "v": -1
-                                    }
-                                  }
-                                },
-                                "THEN": {
-                                  "op": "lit",
-                                  "v": "&c✖ Odebrany (jednorazowy)"
-                                },
-                                "ELSE": {
-                                  "op": "ternary",
-                                  "a": {
-                                    "IF": {
-                                      "op": "compare",
+                                    "AT": {
+                                      "op": "arith",
                                       "f": {
-                                        "OP": "GT"
+                                        "OP": "ADD"
                                       },
                                       "a": {
                                         "A": {
                                           "op": "var_get",
                                           "f": {
-                                            "VAR": "l"
+                                            "VAR": "i"
                                           }
                                         },
                                         "B": {
                                           "op": "lit",
-                                          "v": 0
+                                          "v": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "op": "var_set",
+                              "f": {
+                                "VAR": "c"
+                              },
+                              "a": {
+                                "VALUE": {
+                                  "op": "map_get",
+                                  "a": {
+                                    "MAP": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "KITS"
+                                      }
+                                    },
+                                    "KEY": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "k"
+                                      }
+                                    },
+                                    "DEFAULT": {
+                                      "op": "lit",
+                                      "v": null
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "op": "var_set",
+                              "f": {
+                                "VAR": "l"
+                              },
+                              "a": {
+                                "VALUE": {
+                                  "op": "call",
+                                  "name": "left",
+                                  "args": [
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "p"
+                                      }
+                                    },
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "k"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "op": "var_set",
+                              "f": {
+                                "VAR": "ok"
+                              },
+                              "a": {
+                                "VALUE": {
+                                  "op": "call",
+                                  "name": "allowed",
+                                  "args": [
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "p"
+                                      }
+                                    },
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "k"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "op": "var_set",
+                              "f": {
+                                "VAR": "status"
+                              },
+                              "a": {
+                                "VALUE": {
+                                  "op": "ternary",
+                                  "a": {
+                                    "IF": {
+                                      "op": "not",
+                                      "a": {
+                                        "BOOL": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "ok"
+                                          }
                                         }
                                       }
                                     },
                                     "THEN": {
-                                      "op": "join",
-                                      "items": [
-                                        {
-                                          "op": "lit",
-                                          "v": "&e⏳ Za "
-                                        },
-                                        {
-                                          "op": "tm_duration_text",
+                                      "op": "lit",
+                                      "v": "&c✖ Brak uprawnień"
+                                    },
+                                    "ELSE": {
+                                      "op": "ternary",
+                                      "a": {
+                                        "IF": {
+                                          "op": "compare",
+                                          "f": {
+                                            "OP": "EQ"
+                                          },
                                           "a": {
-                                            "MS": {
-                                              "op": "arith",
+                                            "A": {
+                                              "op": "var_get",
                                               "f": {
-                                                "OP": "MULTIPLY"
+                                                "VAR": "l"
+                                              }
+                                            },
+                                            "B": {
+                                              "op": "lit",
+                                              "v": -1
+                                            }
+                                          }
+                                        },
+                                        "THEN": {
+                                          "op": "lit",
+                                          "v": "&c✖ Odebrany (jednorazowy)"
+                                        },
+                                        "ELSE": {
+                                          "op": "ternary",
+                                          "a": {
+                                            "IF": {
+                                              "op": "compare",
+                                              "f": {
+                                                "OP": "GT"
                                               },
                                               "a": {
                                                 "A": {
@@ -2521,378 +2528,410 @@
                                                 },
                                                 "B": {
                                                   "op": "lit",
-                                                  "v": 1000
+                                                  "v": 0
                                                 }
                                               }
+                                            },
+                                            "THEN": {
+                                              "op": "join",
+                                              "items": [
+                                                {
+                                                  "op": "lit",
+                                                  "v": "&e⏳ Za "
+                                                },
+                                                {
+                                                  "op": "tm_duration_text",
+                                                  "a": {
+                                                    "MS": {
+                                                      "op": "arith",
+                                                      "f": {
+                                                        "OP": "MULTIPLY"
+                                                      },
+                                                      "a": {
+                                                        "A": {
+                                                          "op": "var_get",
+                                                          "f": {
+                                                            "VAR": "l"
+                                                          }
+                                                        },
+                                                        "B": {
+                                                          "op": "lit",
+                                                          "v": 1000
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            "ELSE": {
+                                              "op": "lit",
+                                              "v": "&a✔ Kliknij, aby odebrać"
                                             }
                                           }
                                         }
-                                      ]
-                                    },
-                                    "ELSE": {
-                                      "op": "lit",
-                                      "v": "&a✔ Kliknij, aby odebrać"
+                                      }
                                     }
                                   }
                                 }
                               }
-                            }
-                          }
-                        }
-                      }
-                    },
-                    {
-                      "op": "var_set",
-                      "f": {
-                        "VAR": "lore"
-                      },
-                      "a": {
-                        "VALUE": {
-                          "op": "join",
-                          "items": [
-                            {
-                              "op": "lit",
-                              "v": "&7"
                             },
                             {
-                              "op": "map_get",
+                              "op": "var_set",
+                              "f": {
+                                "VAR": "lore"
+                              },
                               "a": {
-                                "MAP": {
-                                  "op": "var_get",
-                                  "f": {
-                                    "VAR": "c"
-                                  }
-                                },
-                                "KEY": {
-                                  "op": "lit",
-                                  "v": "desc"
-                                },
-                                "DEFAULT": {
-                                  "op": "lit",
-                                  "v": ""
+                                "VALUE": {
+                                  "op": "join",
+                                  "items": [
+                                    {
+                                      "op": "lit",
+                                      "v": "&7"
+                                    },
+                                    {
+                                      "op": "map_get",
+                                      "a": {
+                                        "MAP": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "c"
+                                          }
+                                        },
+                                        "KEY": {
+                                          "op": "lit",
+                                          "v": "desc"
+                                        },
+                                        "DEFAULT": {
+                                          "op": "lit",
+                                          "v": ""
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "op": "lit",
+                                      "v": "|"
+                                    },
+                                    {
+                                      "op": "lit",
+                                      "v": "|"
+                                    }
+                                  ]
                                 }
                               }
                             },
                             {
-                              "op": "lit",
-                              "v": "|"
-                            },
-                            {
-                              "op": "lit",
-                              "v": "|"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    {
-                      "op": "foreach",
-                      "f": {
-                        "VAR": "s"
-                      },
-                      "a": {
-                        "LIST": {
-                          "op": "map_get",
-                          "a": {
-                            "MAP": {
-                              "op": "var_get",
+                              "op": "foreach",
                               "f": {
-                                "VAR": "c"
-                              }
-                            },
-                            "KEY": {
-                              "op": "lit",
-                              "v": "items"
-                            },
-                            "DEFAULT": {
-                              "op": "lit",
-                              "v": null
-                            }
-                          }
-                        }
-                      },
-                      "s": {
-                        "DO": [
-                          {
-                            "op": "var_set",
-                            "f": {
-                              "VAR": "lore"
-                            },
-                            "a": {
-                              "VALUE": {
-                                "op": "join",
-                                "items": [
+                                "VAR": "s"
+                              },
+                              "a": {
+                                "LIST": {
+                                  "op": "map_get",
+                                  "a": {
+                                    "MAP": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "c"
+                                      }
+                                    },
+                                    "KEY": {
+                                      "op": "lit",
+                                      "v": "items"
+                                    },
+                                    "DEFAULT": {
+                                      "op": "lit",
+                                      "v": null
+                                    }
+                                  }
+                                }
+                              },
+                              "s": {
+                                "DO": [
                                   {
-                                    "op": "var_get",
+                                    "op": "var_set",
                                     "f": {
                                       "VAR": "lore"
+                                    },
+                                    "a": {
+                                      "VALUE": {
+                                        "op": "join",
+                                        "items": [
+                                          {
+                                            "op": "var_get",
+                                            "f": {
+                                              "VAR": "lore"
+                                            }
+                                          },
+                                          {
+                                            "op": "call",
+                                            "name": "nice",
+                                            "args": [
+                                              {
+                                                "op": "var_get",
+                                                "f": {
+                                                  "VAR": "s"
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "op": "lit",
+                                            "v": "|"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "op": "var_set",
+                              "f": {
+                                "VAR": "lore"
+                              },
+                              "a": {
+                                "VALUE": {
+                                  "op": "join",
+                                  "items": [
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "lore"
+                                      }
+                                    },
+                                    {
+                                      "op": "lit",
+                                      "v": "|"
+                                    },
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "status"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "op": "gui_button",
+                              "a": {
+                                "SLOT": {
+                                  "op": "call",
+                                  "name": "slotAt",
+                                  "args": [
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "i"
+                                      }
+                                    },
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "n"
+                                      }
+                                    }
+                                  ]
+                                },
+                                "ITEM": {
+                                  "op": "ternary",
+                                  "a": {
+                                    "IF": {
+                                      "op": "logic",
+                                      "f": {
+                                        "OP": "AND"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "ok"
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "compare",
+                                          "f": {
+                                            "OP": "EQ"
+                                          },
+                                          "a": {
+                                            "A": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "l"
+                                              }
+                                            },
+                                            "B": {
+                                              "op": "lit",
+                                              "v": 0
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "THEN": {
+                                      "op": "it_make",
+                                      "a": {
+                                        "MAT": {
+                                          "op": "map_get",
+                                          "a": {
+                                            "MAP": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "c"
+                                              }
+                                            },
+                                            "KEY": {
+                                              "op": "lit",
+                                              "v": "icon"
+                                            },
+                                            "DEFAULT": {
+                                              "op": "lit",
+                                              "v": "CHEST"
+                                            }
+                                          }
+                                        },
+                                        "NAME": {
+                                          "op": "map_get",
+                                          "a": {
+                                            "MAP": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "c"
+                                              }
+                                            },
+                                            "KEY": {
+                                              "op": "lit",
+                                              "v": "name"
+                                            },
+                                            "DEFAULT": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "k"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "LORE": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "lore"
+                                          }
+                                        },
+                                        "AMOUNT": {
+                                          "op": "lit",
+                                          "v": 1
+                                        },
+                                        "TAG": {
+                                          "op": "lit",
+                                          "v": ""
+                                        }
+                                      },
+                                      "f": {
+                                        "GLOW": "TRUE"
+                                      }
+                                    },
+                                    "ELSE": {
+                                      "op": "it_make",
+                                      "a": {
+                                        "MAT": {
+                                          "op": "map_get",
+                                          "a": {
+                                            "MAP": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "c"
+                                              }
+                                            },
+                                            "KEY": {
+                                              "op": "lit",
+                                              "v": "icon"
+                                            },
+                                            "DEFAULT": {
+                                              "op": "lit",
+                                              "v": "CHEST"
+                                            }
+                                          }
+                                        },
+                                        "NAME": {
+                                          "op": "map_get",
+                                          "a": {
+                                            "MAP": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "c"
+                                              }
+                                            },
+                                            "KEY": {
+                                              "op": "lit",
+                                              "v": "name"
+                                            },
+                                            "DEFAULT": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "k"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "LORE": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "lore"
+                                          }
+                                        },
+                                        "AMOUNT": {
+                                          "op": "lit",
+                                          "v": 1
+                                        },
+                                        "TAG": {
+                                          "op": "lit",
+                                          "v": ""
+                                        }
+                                      },
+                                      "f": {
+                                        "GLOW": "FALSE"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "s": {
+                                "DO": [
+                                  {
+                                    "op": "gui_close",
+                                    "a": {
+                                      "P": {
+                                        "op": "ctx_player"
+                                      }
                                     }
                                   },
                                   {
                                     "op": "call",
-                                    "name": "nice",
+                                    "name": "claim",
                                     "args": [
+                                      {
+                                        "op": "ctx_player"
+                                      },
                                       {
                                         "op": "var_get",
                                         "f": {
-                                          "VAR": "s"
+                                          "VAR": "k"
                                         }
                                       }
                                     ]
-                                  },
-                                  {
-                                    "op": "lit",
-                                    "v": "|"
                                   }
                                 ]
                               }
                             }
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "op": "var_set",
-                      "f": {
-                        "VAR": "lore"
-                      },
-                      "a": {
-                        "VALUE": {
-                          "op": "join",
-                          "items": [
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "lore"
-                              }
-                            },
-                            {
-                              "op": "lit",
-                              "v": "|"
-                            },
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "status"
-                              }
-                            }
                           ]
                         }
                       }
-                    },
-                    {
-                      "op": "gui_button",
-                      "a": {
-                        "SLOT": {
-                          "op": "call",
-                          "name": "slotAt",
-                          "args": [
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "i"
-                              }
-                            },
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "n"
-                              }
-                            }
-                          ]
-                        },
-                        "ITEM": {
-                          "op": "ternary",
-                          "a": {
-                            "IF": {
-                              "op": "logic",
-                              "f": {
-                                "OP": "AND"
-                              },
-                              "a": {
-                                "A": {
-                                  "op": "var_get",
-                                  "f": {
-                                    "VAR": "ok"
-                                  }
-                                },
-                                "B": {
-                                  "op": "compare",
-                                  "f": {
-                                    "OP": "EQ"
-                                  },
-                                  "a": {
-                                    "A": {
-                                      "op": "var_get",
-                                      "f": {
-                                        "VAR": "l"
-                                      }
-                                    },
-                                    "B": {
-                                      "op": "lit",
-                                      "v": 0
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "THEN": {
-                              "op": "it_make",
-                              "a": {
-                                "MAT": {
-                                  "op": "map_get",
-                                  "a": {
-                                    "MAP": {
-                                      "op": "var_get",
-                                      "f": {
-                                        "VAR": "c"
-                                      }
-                                    },
-                                    "KEY": {
-                                      "op": "lit",
-                                      "v": "icon"
-                                    },
-                                    "DEFAULT": {
-                                      "op": "lit",
-                                      "v": "CHEST"
-                                    }
-                                  }
-                                },
-                                "NAME": {
-                                  "op": "map_get",
-                                  "a": {
-                                    "MAP": {
-                                      "op": "var_get",
-                                      "f": {
-                                        "VAR": "c"
-                                      }
-                                    },
-                                    "KEY": {
-                                      "op": "lit",
-                                      "v": "name"
-                                    },
-                                    "DEFAULT": {
-                                      "op": "var_get",
-                                      "f": {
-                                        "VAR": "k"
-                                      }
-                                    }
-                                  }
-                                },
-                                "LORE": {
-                                  "op": "var_get",
-                                  "f": {
-                                    "VAR": "lore"
-                                  }
-                                },
-                                "AMOUNT": {
-                                  "op": "lit",
-                                  "v": 1
-                                },
-                                "TAG": {
-                                  "op": "lit",
-                                  "v": ""
-                                }
-                              },
-                              "f": {
-                                "GLOW": "TRUE"
-                              }
-                            },
-                            "ELSE": {
-                              "op": "it_make",
-                              "a": {
-                                "MAT": {
-                                  "op": "map_get",
-                                  "a": {
-                                    "MAP": {
-                                      "op": "var_get",
-                                      "f": {
-                                        "VAR": "c"
-                                      }
-                                    },
-                                    "KEY": {
-                                      "op": "lit",
-                                      "v": "icon"
-                                    },
-                                    "DEFAULT": {
-                                      "op": "lit",
-                                      "v": "CHEST"
-                                    }
-                                  }
-                                },
-                                "NAME": {
-                                  "op": "map_get",
-                                  "a": {
-                                    "MAP": {
-                                      "op": "var_get",
-                                      "f": {
-                                        "VAR": "c"
-                                      }
-                                    },
-                                    "KEY": {
-                                      "op": "lit",
-                                      "v": "name"
-                                    },
-                                    "DEFAULT": {
-                                      "op": "var_get",
-                                      "f": {
-                                        "VAR": "k"
-                                      }
-                                    }
-                                  }
-                                },
-                                "LORE": {
-                                  "op": "var_get",
-                                  "f": {
-                                    "VAR": "lore"
-                                  }
-                                },
-                                "AMOUNT": {
-                                  "op": "lit",
-                                  "v": 1
-                                },
-                                "TAG": {
-                                  "op": "lit",
-                                  "v": ""
-                                }
-                              },
-                              "f": {
-                                "GLOW": "FALSE"
-                              }
-                            }
-                          }
-                        }
-                      },
-                      "s": {
-                        "DO": [
-                          {
-                            "op": "gui_close",
-                            "a": {
-                              "P": {
-                                "op": "ctx_player"
-                              }
-                            }
-                          },
-                          {
-                            "op": "call",
-                            "name": "claim",
-                            "args": [
-                              {
-                                "op": "ctx_player"
-                              },
-                              {
-                                "op": "var_get",
-                                "f": {
-                                  "VAR": "k"
-                                }
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                }
+                    ]
+                  }
+                ]
               },
               {
                 "op": "gui_button",

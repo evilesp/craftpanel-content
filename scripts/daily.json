@@ -1400,254 +1400,154 @@
           "s": {
             "DO": [
               {
-                "op": "for",
-                "f": {
-                  "VAR": "d"
-                },
-                "a": {
-                  "FROM": {
-                    "op": "lit",
-                    "v": 1
-                  },
-                  "TO": {
-                    "op": "lit",
-                    "v": 7
-                  },
-                  "BY": {
-                    "op": "lit",
-                    "v": 1
-                  }
-                },
-                "s": {
-                  "DO": [
-                    {
-                      "op": "var_set",
+                "op": "if",
+                "branches": [
+                  {
+                    "cond": {
+                      "op": "compare",
                       "f": {
-                        "VAR": "lore"
+                        "OP": "LTE"
                       },
                       "a": {
-                        "VALUE": {
-                          "op": "join",
-                          "items": [
-                            {
-                              "op": "lit",
-                              "v": "&7Nagroda za dzień &f"
-                            },
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "d"
-                              }
-                            },
-                            {
-                              "op": "lit",
-                              "v": "|"
-                            },
-                            {
-                              "op": "lit",
-                              "v": "|"
-                            }
-                          ]
+                        "A": {
+                          "op": "lit",
+                          "v": 1
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": 7
                         }
                       }
                     },
-                    {
-                      "op": "foreach",
-                      "f": {
-                        "VAR": "s"
-                      },
-                      "a": {
-                        "LIST": {
-                          "op": "list_get",
-                          "f": {
-                            "MODE": "GET",
-                            "WHERE": "FROM_START"
+                    "body": [
+                      {
+                        "op": "for",
+                        "f": {
+                          "VAR": "d"
+                        },
+                        "a": {
+                          "FROM": {
+                            "op": "lit",
+                            "v": 1
                           },
-                          "a": {
-                            "VALUE": {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "REWARDS"
-                              }
-                            },
-                            "AT": {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "d"
-                              }
-                            }
+                          "TO": {
+                            "op": "lit",
+                            "v": 7
+                          },
+                          "BY": {
+                            "op": "lit",
+                            "v": 1
                           }
-                        }
-                      },
-                      "s": {
-                        "DO": [
-                          {
-                            "op": "var_set",
-                            "f": {
-                              "VAR": "lore"
-                            },
-                            "a": {
-                              "VALUE": {
-                                "op": "join",
-                                "items": [
-                                  {
-                                    "op": "var_get",
-                                    "f": {
-                                      "VAR": "lore"
-                                    }
-                                  },
-                                  {
-                                    "op": "call",
-                                    "name": "nice",
-                                    "args": [
-                                      {
-                                        "op": "var_get",
-                                        "f": {
-                                          "VAR": "s"
-                                        }
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "op": "lit",
-                                    "v": "|"
-                                  }
-                                ]
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "op": "if",
-                      "branches": [
-                        {
-                          "cond": {
-                            "op": "compare",
-                            "f": {
-                              "OP": "LTE"
-                            },
-                            "a": {
-                              "A": {
-                                "op": "var_get",
-                                "f": {
-                                  "VAR": "d"
-                                }
+                        },
+                        "s": {
+                          "DO": [
+                            {
+                              "op": "var_set",
+                              "f": {
+                                "VAR": "lore"
                               },
-                              "B": {
-                                "op": "var_get",
-                                "f": {
-                                  "VAR": "done"
+                              "a": {
+                                "VALUE": {
+                                  "op": "join",
+                                  "items": [
+                                    {
+                                      "op": "lit",
+                                      "v": "&7Nagroda za dzień &f"
+                                    },
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "d"
+                                      }
+                                    },
+                                    {
+                                      "op": "lit",
+                                      "v": "|"
+                                    },
+                                    {
+                                      "op": "lit",
+                                      "v": "|"
+                                    }
+                                  ]
                                 }
                               }
-                            }
-                          },
-                          "body": [
+                            },
                             {
-                              "op": "gui_button",
+                              "op": "foreach",
+                              "f": {
+                                "VAR": "s"
+                              },
                               "a": {
-                                "SLOT": {
-                                  "op": "arith",
+                                "LIST": {
+                                  "op": "list_get",
                                   "f": {
-                                    "OP": "ADD"
+                                    "MODE": "GET",
+                                    "WHERE": "FROM_START"
                                   },
                                   "a": {
-                                    "A": {
-                                      "op": "lit",
-                                      "v": 9
+                                    "VALUE": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "REWARDS"
+                                      }
                                     },
-                                    "B": {
+                                    "AT": {
                                       "op": "var_get",
                                       "f": {
                                         "VAR": "d"
                                       }
                                     }
                                   }
-                                },
-                                "ITEM": {
-                                  "op": "it_make",
-                                  "a": {
-                                    "MAT": {
-                                      "op": "lit",
-                                      "v": "LIME_STAINED_GLASS_PANE"
-                                    },
-                                    "NAME": {
-                                      "op": "join",
-                                      "items": [
-                                        {
-                                          "op": "lit",
-                                          "v": "&a&lDzień "
-                                        },
-                                        {
-                                          "op": "var_get",
-                                          "f": {
-                                            "VAR": "d"
-                                          }
-                                        },
-                                        {
-                                          "op": "lit",
-                                          "v": " &a✔"
-                                        }
-                                      ]
-                                    },
-                                    "LORE": {
-                                      "op": "join",
-                                      "items": [
-                                        {
-                                          "op": "var_get",
-                                          "f": {
-                                            "VAR": "lore"
-                                          }
-                                        },
-                                        {
-                                          "op": "lit",
-                                          "v": "|&aOdebrano"
-                                        }
-                                      ]
-                                    },
-                                    "AMOUNT": {
-                                      "op": "lit",
-                                      "v": 1
-                                    },
-                                    "TAG": {
-                                      "op": "lit",
-                                      "v": ""
-                                    }
-                                  },
-                                  "f": {
-                                    "GLOW": "FALSE"
-                                  }
                                 }
                               },
                               "s": {
-                                "DO": []
-                              }
-                            }
-                          ]
-                        }
-                      ],
-                      "else": [
-                        {
-                          "op": "if",
-                          "branches": [
-                            {
-                              "cond": {
-                                "op": "logic",
-                                "f": {
-                                  "OP": "AND"
-                                },
-                                "a": {
-                                  "A": {
-                                    "op": "var_get",
+                                "DO": [
+                                  {
+                                    "op": "var_set",
                                     "f": {
-                                      "VAR": "can"
+                                      "VAR": "lore"
+                                    },
+                                    "a": {
+                                      "VALUE": {
+                                        "op": "join",
+                                        "items": [
+                                          {
+                                            "op": "var_get",
+                                            "f": {
+                                              "VAR": "lore"
+                                            }
+                                          },
+                                          {
+                                            "op": "call",
+                                            "name": "nice",
+                                            "args": [
+                                              {
+                                                "op": "var_get",
+                                                "f": {
+                                                  "VAR": "s"
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "op": "lit",
+                                            "v": "|"
+                                          }
+                                        ]
+                                      }
                                     }
-                                  },
-                                  "B": {
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "op": "if",
+                              "branches": [
+                                {
+                                  "cond": {
                                     "op": "compare",
                                     "f": {
-                                      "OP": "EQ"
+                                      "OP": "LTE"
                                     },
                                     "a": {
                                       "A": {
@@ -1657,266 +1557,391 @@
                                         }
                                       },
                                       "B": {
-                                        "op": "arith",
+                                        "op": "var_get",
                                         "f": {
-                                          "OP": "ADD"
-                                        },
-                                        "a": {
-                                          "A": {
-                                            "op": "var_get",
-                                            "f": {
-                                              "VAR": "done"
-                                            }
-                                          },
-                                          "B": {
-                                            "op": "lit",
-                                            "v": 1
-                                          }
+                                          "VAR": "done"
                                         }
                                       }
                                     }
-                                  }
-                                }
-                              },
-                              "body": [
-                                {
-                                  "op": "gui_button",
-                                  "a": {
-                                    "SLOT": {
-                                      "op": "arith",
-                                      "f": {
-                                        "OP": "ADD"
-                                      },
+                                  },
+                                  "body": [
+                                    {
+                                      "op": "gui_button",
                                       "a": {
-                                        "A": {
-                                          "op": "lit",
-                                          "v": 9
-                                        },
-                                        "B": {
-                                          "op": "var_get",
+                                        "SLOT": {
+                                          "op": "arith",
                                           "f": {
-                                            "VAR": "d"
-                                          }
-                                        }
-                                      }
-                                    },
-                                    "ITEM": {
-                                      "op": "it_make",
-                                      "a": {
-                                        "MAT": {
-                                          "op": "ternary",
+                                            "OP": "ADD"
+                                          },
                                           "a": {
-                                            "IF": {
-                                              "op": "compare",
+                                            "A": {
+                                              "op": "lit",
+                                              "v": 9
+                                            },
+                                            "B": {
+                                              "op": "var_get",
                                               "f": {
-                                                "OP": "EQ"
-                                              },
-                                              "a": {
-                                                "A": {
+                                                "VAR": "d"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "ITEM": {
+                                          "op": "it_make",
+                                          "a": {
+                                            "MAT": {
+                                              "op": "lit",
+                                              "v": "LIME_STAINED_GLASS_PANE"
+                                            },
+                                            "NAME": {
+                                              "op": "join",
+                                              "items": [
+                                                {
+                                                  "op": "lit",
+                                                  "v": "&a&lDzień "
+                                                },
+                                                {
                                                   "op": "var_get",
                                                   "f": {
                                                     "VAR": "d"
                                                   }
                                                 },
-                                                "B": {
+                                                {
                                                   "op": "lit",
-                                                  "v": 7
+                                                  "v": " &a✔"
+                                                }
+                                              ]
+                                            },
+                                            "LORE": {
+                                              "op": "join",
+                                              "items": [
+                                                {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "lore"
+                                                  }
+                                                },
+                                                {
+                                                  "op": "lit",
+                                                  "v": "|&aOdebrano"
+                                                }
+                                              ]
+                                            },
+                                            "AMOUNT": {
+                                              "op": "lit",
+                                              "v": 1
+                                            },
+                                            "TAG": {
+                                              "op": "lit",
+                                              "v": ""
+                                            }
+                                          },
+                                          "f": {
+                                            "GLOW": "FALSE"
+                                          }
+                                        }
+                                      },
+                                      "s": {
+                                        "DO": []
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "op": "if",
+                                  "branches": [
+                                    {
+                                      "cond": {
+                                        "op": "logic",
+                                        "f": {
+                                          "OP": "AND"
+                                        },
+                                        "a": {
+                                          "A": {
+                                            "op": "var_get",
+                                            "f": {
+                                              "VAR": "can"
+                                            }
+                                          },
+                                          "B": {
+                                            "op": "compare",
+                                            "f": {
+                                              "OP": "EQ"
+                                            },
+                                            "a": {
+                                              "A": {
+                                                "op": "var_get",
+                                                "f": {
+                                                  "VAR": "d"
+                                                }
+                                              },
+                                              "B": {
+                                                "op": "arith",
+                                                "f": {
+                                                  "OP": "ADD"
+                                                },
+                                                "a": {
+                                                  "A": {
+                                                    "op": "var_get",
+                                                    "f": {
+                                                      "VAR": "done"
+                                                    }
+                                                  },
+                                                  "B": {
+                                                    "op": "lit",
+                                                    "v": 1
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "body": [
+                                        {
+                                          "op": "gui_button",
+                                          "a": {
+                                            "SLOT": {
+                                              "op": "arith",
+                                              "f": {
+                                                "OP": "ADD"
+                                              },
+                                              "a": {
+                                                "A": {
+                                                  "op": "lit",
+                                                  "v": 9
+                                                },
+                                                "B": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "d"
+                                                  }
                                                 }
                                               }
                                             },
-                                            "THEN": {
-                                              "op": "lit",
-                                              "v": "ENDER_CHEST"
-                                            },
-                                            "ELSE": {
-                                              "op": "lit",
-                                              "v": "CHEST"
+                                            "ITEM": {
+                                              "op": "it_make",
+                                              "a": {
+                                                "MAT": {
+                                                  "op": "ternary",
+                                                  "a": {
+                                                    "IF": {
+                                                      "op": "compare",
+                                                      "f": {
+                                                        "OP": "EQ"
+                                                      },
+                                                      "a": {
+                                                        "A": {
+                                                          "op": "var_get",
+                                                          "f": {
+                                                            "VAR": "d"
+                                                          }
+                                                        },
+                                                        "B": {
+                                                          "op": "lit",
+                                                          "v": 7
+                                                        }
+                                                      }
+                                                    },
+                                                    "THEN": {
+                                                      "op": "lit",
+                                                      "v": "ENDER_CHEST"
+                                                    },
+                                                    "ELSE": {
+                                                      "op": "lit",
+                                                      "v": "CHEST"
+                                                    }
+                                                  }
+                                                },
+                                                "NAME": {
+                                                  "op": "join",
+                                                  "items": [
+                                                    {
+                                                      "op": "lit",
+                                                      "v": "&e&lDzień "
+                                                    },
+                                                    {
+                                                      "op": "var_get",
+                                                      "f": {
+                                                        "VAR": "d"
+                                                      }
+                                                    },
+                                                    {
+                                                      "op": "lit",
+                                                      "v": " &8– &6DZIŚ"
+                                                    }
+                                                  ]
+                                                },
+                                                "LORE": {
+                                                  "op": "join",
+                                                  "items": [
+                                                    {
+                                                      "op": "var_get",
+                                                      "f": {
+                                                        "VAR": "lore"
+                                                      }
+                                                    },
+                                                    {
+                                                      "op": "lit",
+                                                      "v": "|&a➜ Kliknij, aby odebrać"
+                                                    }
+                                                  ]
+                                                },
+                                                "AMOUNT": {
+                                                  "op": "lit",
+                                                  "v": 1
+                                                },
+                                                "TAG": {
+                                                  "op": "lit",
+                                                  "v": ""
+                                                }
+                                              },
+                                              "f": {
+                                                "GLOW": "TRUE"
+                                              }
                                             }
+                                          },
+                                          "s": {
+                                            "DO": [
+                                              {
+                                                "op": "gui_close",
+                                                "a": {
+                                                  "P": {
+                                                    "op": "ctx_player"
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                "op": "call",
+                                                "name": "claim",
+                                                "args": [
+                                                  {
+                                                    "op": "ctx_player"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "op": "call",
+                                                "name": "menu",
+                                                "args": [
+                                                  {
+                                                    "op": "ctx_player"
+                                                  }
+                                                ]
+                                              }
+                                            ]
                                           }
-                                        },
-                                        "NAME": {
-                                          "op": "join",
-                                          "items": [
-                                            {
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "op": "gui_button",
+                                      "a": {
+                                        "SLOT": {
+                                          "op": "arith",
+                                          "f": {
+                                            "OP": "ADD"
+                                          },
+                                          "a": {
+                                            "A": {
                                               "op": "lit",
-                                              "v": "&e&lDzień "
+                                              "v": 9
                                             },
-                                            {
+                                            "B": {
                                               "op": "var_get",
                                               "f": {
                                                 "VAR": "d"
                                               }
-                                            },
-                                            {
-                                              "op": "lit",
-                                              "v": " &8– &6DZIŚ"
                                             }
-                                          ]
+                                          }
                                         },
-                                        "LORE": {
-                                          "op": "join",
-                                          "items": [
-                                            {
+                                        "ITEM": {
+                                          "op": "it_make",
+                                          "a": {
+                                            "MAT": {
+                                              "op": "ternary",
+                                              "a": {
+                                                "IF": {
+                                                  "op": "compare",
+                                                  "f": {
+                                                    "OP": "EQ"
+                                                  },
+                                                  "a": {
+                                                    "A": {
+                                                      "op": "var_get",
+                                                      "f": {
+                                                        "VAR": "d"
+                                                      }
+                                                    },
+                                                    "B": {
+                                                      "op": "lit",
+                                                      "v": 7
+                                                    }
+                                                  }
+                                                },
+                                                "THEN": {
+                                                  "op": "lit",
+                                                  "v": "ENDER_CHEST"
+                                                },
+                                                "ELSE": {
+                                                  "op": "lit",
+                                                  "v": "CHEST_MINECART"
+                                                }
+                                              }
+                                            },
+                                            "NAME": {
+                                              "op": "join",
+                                              "items": [
+                                                {
+                                                  "op": "lit",
+                                                  "v": "&7Dzień "
+                                                },
+                                                {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "d"
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            "LORE": {
                                               "op": "var_get",
                                               "f": {
                                                 "VAR": "lore"
                                               }
                                             },
-                                            {
+                                            "AMOUNT": {
                                               "op": "lit",
-                                              "v": "|&a➜ Kliknij, aby odebrać"
+                                              "v": 1
+                                            },
+                                            "TAG": {
+                                              "op": "lit",
+                                              "v": ""
                                             }
-                                          ]
-                                        },
-                                        "AMOUNT": {
-                                          "op": "lit",
-                                          "v": 1
-                                        },
-                                        "TAG": {
-                                          "op": "lit",
-                                          "v": ""
+                                          },
+                                          "f": {
+                                            "GLOW": "FALSE"
+                                          }
                                         }
                                       },
-                                      "f": {
-                                        "GLOW": "TRUE"
+                                      "s": {
+                                        "DO": []
                                       }
                                     }
-                                  },
-                                  "s": {
-                                    "DO": [
-                                      {
-                                        "op": "gui_close",
-                                        "a": {
-                                          "P": {
-                                            "op": "ctx_player"
-                                          }
-                                        }
-                                      },
-                                      {
-                                        "op": "call",
-                                        "name": "claim",
-                                        "args": [
-                                          {
-                                            "op": "ctx_player"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "op": "call",
-                                        "name": "menu",
-                                        "args": [
-                                          {
-                                            "op": "ctx_player"
-                                          }
-                                        ]
-                                      }
-                                    ]
-                                  }
+                                  ]
                                 }
                               ]
                             }
-                          ],
-                          "else": [
-                            {
-                              "op": "gui_button",
-                              "a": {
-                                "SLOT": {
-                                  "op": "arith",
-                                  "f": {
-                                    "OP": "ADD"
-                                  },
-                                  "a": {
-                                    "A": {
-                                      "op": "lit",
-                                      "v": 9
-                                    },
-                                    "B": {
-                                      "op": "var_get",
-                                      "f": {
-                                        "VAR": "d"
-                                      }
-                                    }
-                                  }
-                                },
-                                "ITEM": {
-                                  "op": "it_make",
-                                  "a": {
-                                    "MAT": {
-                                      "op": "ternary",
-                                      "a": {
-                                        "IF": {
-                                          "op": "compare",
-                                          "f": {
-                                            "OP": "EQ"
-                                          },
-                                          "a": {
-                                            "A": {
-                                              "op": "var_get",
-                                              "f": {
-                                                "VAR": "d"
-                                              }
-                                            },
-                                            "B": {
-                                              "op": "lit",
-                                              "v": 7
-                                            }
-                                          }
-                                        },
-                                        "THEN": {
-                                          "op": "lit",
-                                          "v": "ENDER_CHEST"
-                                        },
-                                        "ELSE": {
-                                          "op": "lit",
-                                          "v": "CHEST_MINECART"
-                                        }
-                                      }
-                                    },
-                                    "NAME": {
-                                      "op": "join",
-                                      "items": [
-                                        {
-                                          "op": "lit",
-                                          "v": "&7Dzień "
-                                        },
-                                        {
-                                          "op": "var_get",
-                                          "f": {
-                                            "VAR": "d"
-                                          }
-                                        }
-                                      ]
-                                    },
-                                    "LORE": {
-                                      "op": "var_get",
-                                      "f": {
-                                        "VAR": "lore"
-                                      }
-                                    },
-                                    "AMOUNT": {
-                                      "op": "lit",
-                                      "v": 1
-                                    },
-                                    "TAG": {
-                                      "op": "lit",
-                                      "v": ""
-                                    }
-                                  },
-                                  "f": {
-                                    "GLOW": "FALSE"
-                                  }
-                                }
-                              },
-                              "s": {
-                                "DO": []
-                              }
-                            }
                           ]
                         }
-                      ]
-                    }
-                  ]
-                }
+                      }
+                    ]
+                  }
+                ]
               },
               {
                 "op": "gui_button",

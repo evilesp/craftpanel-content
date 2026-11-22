@@ -548,207 +548,246 @@
           "s": {
             "DO": [
               {
-                "op": "for",
-                "f": {
-                  "VAR": "i"
-                },
-                "a": {
-                  "FROM": {
-                    "op": "lit",
-                    "v": 0
-                  },
-                  "TO": {
-                    "op": "arith",
-                    "f": {
-                      "OP": "MINUS"
-                    },
-                    "a": {
-                      "A": {
-                        "op": "var_get",
-                        "f": {
-                          "VAR": "n"
-                        }
-                      },
-                      "B": {
-                        "op": "lit",
-                        "v": 1
-                      }
-                    }
-                  },
-                  "BY": {
-                    "op": "lit",
-                    "v": 1
-                  }
-                },
-                "s": {
-                  "DO": [
-                    {
-                      "op": "var_set",
+                "op": "if",
+                "branches": [
+                  {
+                    "cond": {
+                      "op": "compare",
                       "f": {
-                        "VAR": "r"
+                        "OP": "LTE"
                       },
                       "a": {
-                        "VALUE": {
-                          "op": "list_get",
+                        "A": {
+                          "op": "lit",
+                          "v": 0
+                        },
+                        "B": {
+                          "op": "arith",
                           "f": {
-                            "MODE": "GET",
-                            "WHERE": "FROM_START"
+                            "OP": "MINUS"
                           },
                           "a": {
-                            "VALUE": {
+                            "A": {
                               "op": "var_get",
                               "f": {
-                                "VAR": "rs"
+                                "VAR": "n"
                               }
                             },
-                            "AT": {
-                              "op": "arith",
-                              "f": {
-                                "OP": "ADD"
-                              },
-                              "a": {
-                                "A": {
-                                  "op": "var_get",
-                                  "f": {
-                                    "VAR": "i"
-                                  }
-                                },
-                                "B": {
-                                  "op": "lit",
-                                  "v": 1
-                                }
-                              }
+                            "B": {
+                              "op": "lit",
+                              "v": 1
                             }
                           }
                         }
                       }
                     },
-                    {
-                      "op": "gui_button",
-                      "a": {
-                        "SLOT": {
-                          "op": "call",
-                          "name": "slotAt",
-                          "args": [
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "i"
-                              }
+                    "body": [
+                      {
+                        "op": "for",
+                        "f": {
+                          "VAR": "i"
+                        },
+                        "a": {
+                          "FROM": {
+                            "op": "lit",
+                            "v": 0
+                          },
+                          "TO": {
+                            "op": "arith",
+                            "f": {
+                              "OP": "MINUS"
                             },
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "n"
+                            "a": {
+                              "A": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "n"
+                                }
+                              },
+                              "B": {
+                                "op": "lit",
+                                "v": 1
                               }
                             }
-                          ]
+                          },
+                          "BY": {
+                            "op": "lit",
+                            "v": 1
+                          }
                         },
-                        "ITEM": {
-                          "op": "it_make",
-                          "a": {
-                            "MAT": {
-                              "op": "lit",
-                              "v": "WRITABLE_BOOK"
-                            },
-                            "NAME": {
-                              "op": "join",
-                              "items": [
-                                {
-                                  "op": "lit",
-                                  "v": "&e&l"
-                                },
-                                {
-                                  "op": "arith",
+                        "s": {
+                          "DO": [
+                            {
+                              "op": "var_set",
+                              "f": {
+                                "VAR": "r"
+                              },
+                              "a": {
+                                "VALUE": {
+                                  "op": "list_get",
                                   "f": {
-                                    "OP": "ADD"
+                                    "MODE": "GET",
+                                    "WHERE": "FROM_START"
                                   },
                                   "a": {
-                                    "A": {
+                                    "VALUE": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "rs"
+                                      }
+                                    },
+                                    "AT": {
+                                      "op": "arith",
+                                      "f": {
+                                        "OP": "ADD"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "i"
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "lit",
+                                          "v": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "op": "gui_button",
+                              "a": {
+                                "SLOT": {
+                                  "op": "call",
+                                  "name": "slotAt",
+                                  "args": [
+                                    {
                                       "op": "var_get",
                                       "f": {
                                         "VAR": "i"
                                       }
                                     },
-                                    "B": {
-                                      "op": "lit",
-                                      "v": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": ". &f"
-                                },
-                                {
-                                  "op": "list_get",
-                                  "f": {
-                                    "MODE": "GET",
-                                    "WHERE": "FROM_START"
-                                  },
-                                  "a": {
-                                    "VALUE": {
+                                    {
                                       "op": "var_get",
                                       "f": {
-                                        "VAR": "r"
+                                        "VAR": "n"
                                       }
+                                    }
+                                  ]
+                                },
+                                "ITEM": {
+                                  "op": "it_make",
+                                  "a": {
+                                    "MAT": {
+                                      "op": "lit",
+                                      "v": "WRITABLE_BOOK"
                                     },
-                                    "AT": {
+                                    "NAME": {
+                                      "op": "join",
+                                      "items": [
+                                        {
+                                          "op": "lit",
+                                          "v": "&e&l"
+                                        },
+                                        {
+                                          "op": "arith",
+                                          "f": {
+                                            "OP": "ADD"
+                                          },
+                                          "a": {
+                                            "A": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "i"
+                                              }
+                                            },
+                                            "B": {
+                                              "op": "lit",
+                                              "v": 1
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": ". &f"
+                                        },
+                                        {
+                                          "op": "list_get",
+                                          "f": {
+                                            "MODE": "GET",
+                                            "WHERE": "FROM_START"
+                                          },
+                                          "a": {
+                                            "VALUE": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "r"
+                                              }
+                                            },
+                                            "AT": {
+                                              "op": "lit",
+                                              "v": 1
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "LORE": {
+                                      "op": "join",
+                                      "items": [
+                                        {
+                                          "op": "lit",
+                                          "v": "&7"
+                                        },
+                                        {
+                                          "op": "list_get",
+                                          "f": {
+                                            "MODE": "GET",
+                                            "WHERE": "FROM_START"
+                                          },
+                                          "a": {
+                                            "VALUE": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "r"
+                                              }
+                                            },
+                                            "AT": {
+                                              "op": "lit",
+                                              "v": 2
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "AMOUNT": {
                                       "op": "lit",
                                       "v": 1
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            "LORE": {
-                              "op": "join",
-                              "items": [
-                                {
-                                  "op": "lit",
-                                  "v": "&7"
-                                },
-                                {
-                                  "op": "list_get",
-                                  "f": {
-                                    "MODE": "GET",
-                                    "WHERE": "FROM_START"
-                                  },
-                                  "a": {
-                                    "VALUE": {
-                                      "op": "var_get",
-                                      "f": {
-                                        "VAR": "r"
-                                      }
                                     },
-                                    "AT": {
+                                    "TAG": {
                                       "op": "lit",
-                                      "v": 2
+                                      "v": ""
                                     }
+                                  },
+                                  "f": {
+                                    "GLOW": "FALSE"
                                   }
                                 }
-                              ]
-                            },
-                            "AMOUNT": {
-                              "op": "lit",
-                              "v": 1
-                            },
-                            "TAG": {
-                              "op": "lit",
-                              "v": ""
+                              },
+                              "s": {
+                                "DO": []
+                              }
                             }
-                          },
-                          "f": {
-                            "GLOW": "FALSE"
-                          }
+                          ]
                         }
-                      },
-                      "s": {
-                        "DO": []
                       }
-                    }
-                  ]
-                }
+                    ]
+                  }
+                ]
               },
               {
                 "op": "if",

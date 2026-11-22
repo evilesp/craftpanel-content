@@ -688,390 +688,150 @@
           "s": {
             "DO": [
               {
-                "op": "for",
-                "f": {
-                  "VAR": "i"
-                },
-                "a": {
-                  "FROM": {
-                    "op": "lit",
-                    "v": 0
-                  },
-                  "TO": {
-                    "op": "arith",
-                    "f": {
-                      "OP": "MINUS"
-                    },
-                    "a": {
-                      "A": {
-                        "op": "var_get",
-                        "f": {
-                          "VAR": "n"
-                        }
-                      },
-                      "B": {
-                        "op": "lit",
-                        "v": 1
-                      }
-                    }
-                  },
-                  "BY": {
-                    "op": "lit",
-                    "v": 1
-                  }
-                },
-                "s": {
-                  "DO": [
-                    {
-                      "op": "var_set",
+                "op": "if",
+                "branches": [
+                  {
+                    "cond": {
+                      "op": "compare",
                       "f": {
-                        "VAR": "x"
+                        "OP": "LTE"
                       },
                       "a": {
-                        "VALUE": {
-                          "op": "list_get",
+                        "A": {
+                          "op": "lit",
+                          "v": 0
+                        },
+                        "B": {
+                          "op": "arith",
                           "f": {
-                            "MODE": "GET",
-                            "WHERE": "FROM_START"
+                            "OP": "MINUS"
                           },
                           "a": {
-                            "VALUE": {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "ps"
-                              }
-                            },
-                            "AT": {
-                              "op": "arith",
-                              "f": {
-                                "OP": "ADD"
-                              },
-                              "a": {
-                                "A": {
-                                  "op": "var_get",
-                                  "f": {
-                                    "VAR": "i"
-                                  }
-                                },
-                                "B": {
-                                  "op": "lit",
-                                  "v": 1
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    },
-                    {
-                      "op": "gui_button_click",
-                      "a": {
-                        "SLOT": {
-                          "op": "call",
-                          "name": "slotAt",
-                          "args": [
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "i"
-                              }
-                            },
-                            {
+                            "A": {
                               "op": "var_get",
                               "f": {
                                 "VAR": "n"
                               }
-                            }
-                          ]
-                        },
-                        "ITEM": {
-                          "op": "it_make",
-                          "a": {
-                            "MAT": {
-                              "op": "lit",
-                              "v": "PLAYER_HEAD"
                             },
-                            "NAME": {
-                              "op": "join",
-                              "items": [
-                                {
-                                  "op": "lit",
-                                  "v": "&b&l"
-                                },
-                                {
-                                  "op": "pl_name",
+                            "B": {
+                              "op": "lit",
+                              "v": 1
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "body": [
+                      {
+                        "op": "for",
+                        "f": {
+                          "VAR": "i"
+                        },
+                        "a": {
+                          "FROM": {
+                            "op": "lit",
+                            "v": 0
+                          },
+                          "TO": {
+                            "op": "arith",
+                            "f": {
+                              "OP": "MINUS"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "n"
+                                }
+                              },
+                              "B": {
+                                "op": "lit",
+                                "v": 1
+                              }
+                            }
+                          },
+                          "BY": {
+                            "op": "lit",
+                            "v": 1
+                          }
+                        },
+                        "s": {
+                          "DO": [
+                            {
+                              "op": "var_set",
+                              "f": {
+                                "VAR": "x"
+                              },
+                              "a": {
+                                "VALUE": {
+                                  "op": "list_get",
+                                  "f": {
+                                    "MODE": "GET",
+                                    "WHERE": "FROM_START"
+                                  },
                                   "a": {
-                                    "P": {
+                                    "VALUE": {
                                       "op": "var_get",
                                       "f": {
-                                        "VAR": "x"
-                                      }
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            "LORE": {
-                              "op": "join",
-                              "items": [
-                                {
-                                  "op": "join",
-                                  "items": [
-                                    {
-                                      "op": "lit",
-                                      "v": "&7Świat: &f"
-                                    },
-                                    {
-                                      "op": "pl_world",
-                                      "a": {
-                                        "P": {
-                                          "op": "var_get",
-                                          "f": {
-                                            "VAR": "x"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  ]
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "|"
-                                },
-                                {
-                                  "op": "join",
-                                  "items": [
-                                    {
-                                      "op": "lit",
-                                      "v": "&7Ping: &f"
-                                    },
-                                    {
-                                      "op": "pl_ping",
-                                      "a": {
-                                        "P": {
-                                          "op": "var_get",
-                                          "f": {
-                                            "VAR": "x"
-                                          }
-                                        }
+                                        "VAR": "ps"
                                       }
                                     },
-                                    {
-                                      "op": "lit",
-                                      "v": " ms"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "|"
-                                },
-                                {
-                                  "op": "join",
-                                  "items": [
-                                    {
-                                      "op": "lit",
-                                      "v": "&7Zdrowie: &c"
-                                    },
-                                    {
-                                      "op": "pl_health_get",
-                                      "a": {
-                                        "P": {
-                                          "op": "var_get",
-                                          "f": {
-                                            "VAR": "x"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  ]
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "|"
-                                },
-                                {
-                                  "op": "join",
-                                  "items": [
-                                    {
-                                      "op": "lit",
-                                      "v": "&7Czas gry: &f"
-                                    },
-                                    {
-                                      "op": "tm_duration_text",
-                                      "a": {
-                                        "MS": {
-                                          "op": "arith",
-                                          "f": {
-                                            "OP": "MULTIPLY"
-                                          },
-                                          "a": {
-                                            "A": {
-                                              "op": "pl_playtime",
-                                              "a": {
-                                                "P": {
-                                                  "op": "var_get",
-                                                  "f": {
-                                                    "VAR": "x"
-                                                  }
-                                                }
-                                              }
-                                            },
-                                            "B": {
-                                              "op": "lit",
-                                              "v": 60000
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  ]
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "|"
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": ""
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "|"
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "&e▸ LPM &7– napisz wiadomość"
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "|"
-                                },
-                                {
-                                  "op": "ternary",
-                                  "a": {
-                                    "IF": {
-                                      "op": "logic",
+                                    "AT": {
+                                      "op": "arith",
                                       "f": {
-                                        "OP": "OR"
+                                        "OP": "ADD"
                                       },
                                       "a": {
                                         "A": {
-                                          "op": "pl_is_op",
-                                          "a": {
-                                            "P": {
-                                              "op": "var_get",
-                                              "f": {
-                                                "VAR": "p"
-                                              }
-                                            }
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "i"
                                           }
                                         },
                                         "B": {
-                                          "op": "pl_perm",
-                                          "a": {
-                                            "P": {
-                                              "op": "var_get",
-                                              "f": {
-                                                "VAR": "p"
-                                              }
-                                            },
-                                            "PERM": {
-                                              "op": "lit",
-                                              "v": "craftpanel.admin"
-                                            }
-                                          }
+                                          "op": "lit",
+                                          "v": 1
                                         }
                                       }
-                                    },
-                                    "THEN": {
-                                      "op": "lit",
-                                      "v": "&c▸ Shift+LPM &7– teleport do gracza"
-                                    },
-                                    "ELSE": {
-                                      "op": "lit",
-                                      "v": ""
                                     }
                                   }
                                 }
-                              ]
-                            },
-                            "AMOUNT": {
-                              "op": "lit",
-                              "v": 1
-                            },
-                            "TAG": {
-                              "op": "lit",
-                              "v": ""
-                            }
-                          },
-                          "f": {
-                            "GLOW": "FALSE"
-                          }
-                        }
-                      },
-                      "f": {
-                        "CLICK": "LEFT"
-                      },
-                      "s": {
-                        "DO": [
-                          {
-                            "op": "gui_close",
-                            "a": {
-                              "P": {
-                                "op": "ctx_player"
                               }
-                            }
-                          },
-                          {
-                            "op": "pl_ask_chat",
-                            "a": {
-                              "P": {
-                                "op": "ctx_player"
-                              },
-                              "QUESTION": {
-                                "op": "join",
-                                "items": [
-                                  {
-                                    "op": "lit",
-                                    "v": "&bWiadomość do &f"
-                                  },
-                                  {
-                                    "op": "pl_name",
-                                    "a": {
-                                      "P": {
-                                        "op": "var_get",
-                                        "f": {
-                                          "VAR": "x"
-                                        }
+                            },
+                            {
+                              "op": "gui_button_click",
+                              "a": {
+                                "SLOT": {
+                                  "op": "call",
+                                  "name": "slotAt",
+                                  "args": [
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "i"
+                                      }
+                                    },
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "n"
                                       }
                                     }
-                                  },
-                                  {
-                                    "op": "lit",
-                                    "v": "&b (napisz na czacie):"
-                                  }
-                                ]
-                              },
-                              "SECS": {
-                                "op": "lit",
-                                "v": 30
-                              }
-                            },
-                            "s": {
-                              "DO": [
-                                {
-                                  "op": "pl_cmd",
+                                  ]
+                                },
+                                "ITEM": {
+                                  "op": "it_make",
                                   "a": {
-                                    "P": {
-                                      "op": "ctx_player"
+                                    "MAT": {
+                                      "op": "lit",
+                                      "v": "PLAYER_HEAD"
                                     },
-                                    "CMD": {
+                                    "NAME": {
                                       "op": "join",
                                       "items": [
                                         {
                                           "op": "lit",
-                                          "v": "msg "
+                                          "v": "&b&l"
                                         },
                                         {
                                           "op": "pl_name",
@@ -1083,129 +843,213 @@
                                               }
                                             }
                                           }
-                                        },
-                                        {
-                                          "op": "lit",
-                                          "v": " "
-                                        },
-                                        {
-                                          "op": "ctx_answer"
                                         }
                                       ]
-                                    }
-                                  }
-                                }
-                              ],
-                              "FAIL": []
-                            }
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "op": "gui_button_click",
-                      "a": {
-                        "SLOT": {
-                          "op": "call",
-                          "name": "slotAt",
-                          "args": [
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "i"
-                              }
-                            },
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "n"
-                              }
-                            }
-                          ]
-                        },
-                        "ITEM": {
-                          "op": "it_make",
-                          "a": {
-                            "MAT": {
-                              "op": "lit",
-                              "v": "PLAYER_HEAD"
-                            },
-                            "NAME": {
-                              "op": "join",
-                              "items": [
-                                {
-                                  "op": "lit",
-                                  "v": "&b&l"
-                                },
-                                {
-                                  "op": "pl_name",
-                                  "a": {
-                                    "P": {
-                                      "op": "var_get",
-                                      "f": {
-                                        "VAR": "x"
-                                      }
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            "LORE": {
-                              "op": "lit",
-                              "v": ""
-                            },
-                            "AMOUNT": {
-                              "op": "lit",
-                              "v": 1
-                            },
-                            "TAG": {
-                              "op": "lit",
-                              "v": ""
-                            }
-                          },
-                          "f": {
-                            "GLOW": "FALSE"
-                          }
-                        }
-                      },
-                      "f": {
-                        "CLICK": "SHIFT"
-                      },
-                      "s": {
-                        "DO": [
-                          {
-                            "op": "if",
-                            "branches": [
-                              {
-                                "cond": {
-                                  "op": "logic",
-                                  "f": {
-                                    "OP": "OR"
-                                  },
-                                  "a": {
-                                    "A": {
-                                      "op": "pl_is_op",
-                                      "a": {
-                                        "P": {
-                                          "op": "ctx_player"
-                                        }
-                                      }
                                     },
-                                    "B": {
-                                      "op": "pl_perm",
-                                      "a": {
-                                        "P": {
-                                          "op": "ctx_player"
+                                    "LORE": {
+                                      "op": "join",
+                                      "items": [
+                                        {
+                                          "op": "join",
+                                          "items": [
+                                            {
+                                              "op": "lit",
+                                              "v": "&7Świat: &f"
+                                            },
+                                            {
+                                              "op": "pl_world",
+                                              "a": {
+                                                "P": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "x"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          ]
                                         },
-                                        "PERM": {
+                                        {
                                           "op": "lit",
-                                          "v": "craftpanel.admin"
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "join",
+                                          "items": [
+                                            {
+                                              "op": "lit",
+                                              "v": "&7Ping: &f"
+                                            },
+                                            {
+                                              "op": "pl_ping",
+                                              "a": {
+                                                "P": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "x"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "op": "lit",
+                                              "v": " ms"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "join",
+                                          "items": [
+                                            {
+                                              "op": "lit",
+                                              "v": "&7Zdrowie: &c"
+                                            },
+                                            {
+                                              "op": "pl_health_get",
+                                              "a": {
+                                                "P": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "x"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "join",
+                                          "items": [
+                                            {
+                                              "op": "lit",
+                                              "v": "&7Czas gry: &f"
+                                            },
+                                            {
+                                              "op": "tm_duration_text",
+                                              "a": {
+                                                "MS": {
+                                                  "op": "arith",
+                                                  "f": {
+                                                    "OP": "MULTIPLY"
+                                                  },
+                                                  "a": {
+                                                    "A": {
+                                                      "op": "pl_playtime",
+                                                      "a": {
+                                                        "P": {
+                                                          "op": "var_get",
+                                                          "f": {
+                                                            "VAR": "x"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "B": {
+                                                      "op": "lit",
+                                                      "v": 60000
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": ""
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "&e▸ LPM &7– napisz wiadomość"
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "ternary",
+                                          "a": {
+                                            "IF": {
+                                              "op": "logic",
+                                              "f": {
+                                                "OP": "OR"
+                                              },
+                                              "a": {
+                                                "A": {
+                                                  "op": "pl_is_op",
+                                                  "a": {
+                                                    "P": {
+                                                      "op": "var_get",
+                                                      "f": {
+                                                        "VAR": "p"
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "B": {
+                                                  "op": "pl_perm",
+                                                  "a": {
+                                                    "P": {
+                                                      "op": "var_get",
+                                                      "f": {
+                                                        "VAR": "p"
+                                                      }
+                                                    },
+                                                    "PERM": {
+                                                      "op": "lit",
+                                                      "v": "craftpanel.admin"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "THEN": {
+                                              "op": "lit",
+                                              "v": "&c▸ Shift+LPM &7– teleport do gracza"
+                                            },
+                                            "ELSE": {
+                                              "op": "lit",
+                                              "v": ""
+                                            }
+                                          }
                                         }
-                                      }
+                                      ]
+                                    },
+                                    "AMOUNT": {
+                                      "op": "lit",
+                                      "v": 1
+                                    },
+                                    "TAG": {
+                                      "op": "lit",
+                                      "v": ""
                                     }
+                                  },
+                                  "f": {
+                                    "GLOW": "FALSE"
                                   }
-                                },
-                                "body": [
+                                }
+                              },
+                              "f": {
+                                "CLICK": "LEFT"
+                              },
+                              "s": {
+                                "DO": [
                                   {
                                     "op": "gui_close",
                                     "a": {
@@ -1215,33 +1059,228 @@
                                     }
                                   },
                                   {
-                                    "op": "pl_tp",
+                                    "op": "pl_ask_chat",
                                     "a": {
                                       "P": {
                                         "op": "ctx_player"
                                       },
-                                      "LOC": {
-                                        "op": "pl_loc",
-                                        "a": {
-                                          "P": {
-                                            "op": "var_get",
-                                            "f": {
-                                              "VAR": "x"
+                                      "QUESTION": {
+                                        "op": "join",
+                                        "items": [
+                                          {
+                                            "op": "lit",
+                                            "v": "&bWiadomość do &f"
+                                          },
+                                          {
+                                            "op": "pl_name",
+                                            "a": {
+                                              "P": {
+                                                "op": "var_get",
+                                                "f": {
+                                                  "VAR": "x"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "op": "lit",
+                                            "v": "&b (napisz na czacie):"
+                                          }
+                                        ]
+                                      },
+                                      "SECS": {
+                                        "op": "lit",
+                                        "v": 30
+                                      }
+                                    },
+                                    "s": {
+                                      "DO": [
+                                        {
+                                          "op": "pl_cmd",
+                                          "a": {
+                                            "P": {
+                                              "op": "ctx_player"
+                                            },
+                                            "CMD": {
+                                              "op": "join",
+                                              "items": [
+                                                {
+                                                  "op": "lit",
+                                                  "v": "msg "
+                                                },
+                                                {
+                                                  "op": "pl_name",
+                                                  "a": {
+                                                    "P": {
+                                                      "op": "var_get",
+                                                      "f": {
+                                                        "VAR": "x"
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                {
+                                                  "op": "lit",
+                                                  "v": " "
+                                                },
+                                                {
+                                                  "op": "ctx_answer"
+                                                }
+                                              ]
                                             }
                                           }
                                         }
-                                      }
+                                      ],
+                                      "FAIL": []
                                     }
                                   }
                                 ]
                               }
-                            ]
-                          }
-                        ]
+                            },
+                            {
+                              "op": "gui_button_click",
+                              "a": {
+                                "SLOT": {
+                                  "op": "call",
+                                  "name": "slotAt",
+                                  "args": [
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "i"
+                                      }
+                                    },
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "n"
+                                      }
+                                    }
+                                  ]
+                                },
+                                "ITEM": {
+                                  "op": "it_make",
+                                  "a": {
+                                    "MAT": {
+                                      "op": "lit",
+                                      "v": "PLAYER_HEAD"
+                                    },
+                                    "NAME": {
+                                      "op": "join",
+                                      "items": [
+                                        {
+                                          "op": "lit",
+                                          "v": "&b&l"
+                                        },
+                                        {
+                                          "op": "pl_name",
+                                          "a": {
+                                            "P": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "x"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "LORE": {
+                                      "op": "lit",
+                                      "v": ""
+                                    },
+                                    "AMOUNT": {
+                                      "op": "lit",
+                                      "v": 1
+                                    },
+                                    "TAG": {
+                                      "op": "lit",
+                                      "v": ""
+                                    }
+                                  },
+                                  "f": {
+                                    "GLOW": "FALSE"
+                                  }
+                                }
+                              },
+                              "f": {
+                                "CLICK": "SHIFT"
+                              },
+                              "s": {
+                                "DO": [
+                                  {
+                                    "op": "if",
+                                    "branches": [
+                                      {
+                                        "cond": {
+                                          "op": "logic",
+                                          "f": {
+                                            "OP": "OR"
+                                          },
+                                          "a": {
+                                            "A": {
+                                              "op": "pl_is_op",
+                                              "a": {
+                                                "P": {
+                                                  "op": "ctx_player"
+                                                }
+                                              }
+                                            },
+                                            "B": {
+                                              "op": "pl_perm",
+                                              "a": {
+                                                "P": {
+                                                  "op": "ctx_player"
+                                                },
+                                                "PERM": {
+                                                  "op": "lit",
+                                                  "v": "craftpanel.admin"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "body": [
+                                          {
+                                            "op": "gui_close",
+                                            "a": {
+                                              "P": {
+                                                "op": "ctx_player"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "op": "pl_tp",
+                                            "a": {
+                                              "P": {
+                                                "op": "ctx_player"
+                                              },
+                                              "LOC": {
+                                                "op": "pl_loc",
+                                                "a": {
+                                                  "P": {
+                                                    "op": "var_get",
+                                                    "f": {
+                                                      "VAR": "x"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
                       }
-                    }
-                  ]
-                }
+                    ]
+                  }
+                ]
               },
               {
                 "op": "gui_button",

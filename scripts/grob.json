@@ -568,85 +568,110 @@
           }
         },
         {
-          "op": "for",
-          "f": {
-            "VAR": "i"
-          },
-          "a": {
-            "FROM": {
-              "op": "lit",
-              "v": 1
-            },
-            "TO": {
-              "op": "lit",
-              "v": 6
-            },
-            "BY": {
-              "op": "lit",
-              "v": 1
-            }
-          },
-          "s": {
-            "DO": [
-              {
-                "op": "if",
-                "branches": [
-                  {
-                    "cond": {
-                      "op": "db_exists",
-                      "a": {
-                        "KEY": {
-                          "op": "call",
-                          "name": "gkey",
-                          "args": [
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "loc"
-                              }
-                            }
-                          ]
-                        }
-                      }
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LTE"
+                },
+                "a": {
+                  "A": {
+                    "op": "lit",
+                    "v": 1
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 6
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "for",
+                  "f": {
+                    "VAR": "i"
+                  },
+                  "a": {
+                    "FROM": {
+                      "op": "lit",
+                      "v": 1
                     },
-                    "body": [
+                    "TO": {
+                      "op": "lit",
+                      "v": 6
+                    },
+                    "BY": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  },
+                  "s": {
+                    "DO": [
                       {
-                        "op": "var_set",
-                        "f": {
-                          "VAR": "loc"
-                        },
-                        "a": {
-                          "VALUE": {
-                            "op": "wo_offset",
-                            "a": {
-                              "LOC": {
-                                "op": "var_get",
+                        "op": "if",
+                        "branches": [
+                          {
+                            "cond": {
+                              "op": "db_exists",
+                              "a": {
+                                "KEY": {
+                                  "op": "call",
+                                  "name": "gkey",
+                                  "args": [
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "loc"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "body": [
+                              {
+                                "op": "var_set",
                                 "f": {
                                   "VAR": "loc"
+                                },
+                                "a": {
+                                  "VALUE": {
+                                    "op": "wo_offset",
+                                    "a": {
+                                      "LOC": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "loc"
+                                        }
+                                      },
+                                      "X": {
+                                        "op": "lit",
+                                        "v": 0
+                                      },
+                                      "Y": {
+                                        "op": "lit",
+                                        "v": 1
+                                      },
+                                      "Z": {
+                                        "op": "lit",
+                                        "v": 0
+                                      }
+                                    }
+                                  }
                                 }
-                              },
-                              "X": {
-                                "op": "lit",
-                                "v": 0
-                              },
-                              "Y": {
-                                "op": "lit",
-                                "v": 1
-                              },
-                              "Z": {
-                                "op": "lit",
-                                "v": 0
                               }
-                            }
+                            ]
                           }
-                        }
+                        ]
                       }
                     ]
                   }
-                ]
-              }
-            ]
-          }
+                }
+              ]
+            }
+          ]
         },
         {
           "op": "wo_set_block",

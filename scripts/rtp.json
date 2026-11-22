@@ -1055,306 +1055,313 @@
           "s": {
             "DO": [
               {
-                "op": "for",
-                "f": {
-                  "VAR": "i"
-                },
-                "a": {
-                  "FROM": {
-                    "op": "lit",
-                    "v": 0
-                  },
-                  "TO": {
-                    "op": "arith",
-                    "f": {
-                      "OP": "MINUS"
-                    },
-                    "a": {
-                      "A": {
-                        "op": "var_get",
-                        "f": {
-                          "VAR": "n"
-                        }
-                      },
-                      "B": {
-                        "op": "lit",
-                        "v": 1
-                      }
-                    }
-                  },
-                  "BY": {
-                    "op": "lit",
-                    "v": 1
-                  }
-                },
-                "s": {
-                  "DO": [
-                    {
-                      "op": "var_set",
+                "op": "if",
+                "branches": [
+                  {
+                    "cond": {
+                      "op": "compare",
                       "f": {
-                        "VAR": "w"
+                        "OP": "LTE"
                       },
                       "a": {
-                        "VALUE": {
-                          "op": "list_get",
+                        "A": {
+                          "op": "lit",
+                          "v": 0
+                        },
+                        "B": {
+                          "op": "arith",
                           "f": {
-                            "MODE": "GET",
-                            "WHERE": "FROM_START"
+                            "OP": "MINUS"
                           },
                           "a": {
-                            "VALUE": {
+                            "A": {
                               "op": "var_get",
                               "f": {
-                                "VAR": "ws"
+                                "VAR": "n"
                               }
                             },
-                            "AT": {
-                              "op": "arith",
-                              "f": {
-                                "OP": "ADD"
-                              },
-                              "a": {
-                                "A": {
-                                  "op": "var_get",
-                                  "f": {
-                                    "VAR": "i"
-                                  }
-                                },
-                                "B": {
-                                  "op": "lit",
-                                  "v": 1
-                                }
-                              }
+                            "B": {
+                              "op": "lit",
+                              "v": 1
                             }
                           }
                         }
                       }
                     },
-                    {
-                      "op": "gui_button",
-                      "a": {
-                        "SLOT": {
-                          "op": "call",
-                          "name": "slotAt",
-                          "args": [
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "i"
-                              }
+                    "body": [
+                      {
+                        "op": "for",
+                        "f": {
+                          "VAR": "i"
+                        },
+                        "a": {
+                          "FROM": {
+                            "op": "lit",
+                            "v": 0
+                          },
+                          "TO": {
+                            "op": "arith",
+                            "f": {
+                              "OP": "MINUS"
                             },
-                            {
-                              "op": "var_get",
-                              "f": {
-                                "VAR": "n"
+                            "a": {
+                              "A": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "n"
+                                }
+                              },
+                              "B": {
+                                "op": "lit",
+                                "v": 1
                               }
                             }
-                          ]
+                          },
+                          "BY": {
+                            "op": "lit",
+                            "v": 1
+                          }
                         },
-                        "ITEM": {
-                          "op": "it_make",
-                          "a": {
-                            "MAT": {
-                              "op": "map_get",
+                        "s": {
+                          "DO": [
+                            {
+                              "op": "var_set",
+                              "f": {
+                                "VAR": "w"
+                              },
                               "a": {
-                                "MAP": {
-                                  "op": "var_get",
+                                "VALUE": {
+                                  "op": "list_get",
                                   "f": {
-                                    "VAR": "w"
-                                  }
-                                },
-                                "KEY": {
-                                  "op": "lit",
-                                  "v": "icon"
-                                },
-                                "DEFAULT": {
-                                  "op": "lit",
-                                  "v": "GRASS_BLOCK"
-                                }
-                              }
-                            },
-                            "NAME": {
-                              "op": "join",
-                              "items": [
-                                {
-                                  "op": "lit",
-                                  "v": "&b&l"
-                                },
-                                {
-                                  "op": "map_get",
+                                    "MODE": "GET",
+                                    "WHERE": "FROM_START"
+                                  },
                                   "a": {
-                                    "MAP": {
+                                    "VALUE": {
                                       "op": "var_get",
                                       "f": {
-                                        "VAR": "w"
+                                        "VAR": "ws"
                                       }
                                     },
-                                    "KEY": {
-                                      "op": "lit",
-                                      "v": "display"
-                                    },
-                                    "DEFAULT": {
-                                      "op": "lit",
-                                      "v": ""
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            "LORE": {
-                              "op": "join",
-                              "items": [
-                                {
-                                  "op": "join",
-                                  "items": [
-                                    {
-                                      "op": "lit",
-                                      "v": "&7"
-                                    },
-                                    {
-                                      "op": "map_get",
-                                      "a": {
-                                        "MAP": {
-                                          "op": "var_get",
-                                          "f": {
-                                            "VAR": "w"
-                                          }
-                                        },
-                                        "KEY": {
-                                          "op": "lit",
-                                          "v": "description"
-                                        },
-                                        "DEFAULT": {
-                                          "op": "lit",
-                                          "v": ""
-                                        }
-                                      }
-                                    }
-                                  ]
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "|"
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": ""
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "|"
-                                },
-                                {
-                                  "op": "join",
-                                  "items": [
-                                    {
-                                      "op": "lit",
-                                      "v": "&8▸ &7Promień: &f"
-                                    },
-                                    {
-                                      "op": "map_get",
-                                      "a": {
-                                        "MAP": {
-                                          "op": "var_get",
-                                          "f": {
-                                            "VAR": "w"
-                                          }
-                                        },
-                                        "KEY": {
-                                          "op": "lit",
-                                          "v": "radius"
-                                        },
-                                        "DEFAULT": {
-                                          "op": "lit",
-                                          "v": 0
-                                        }
-                                      }
-                                    },
-                                    {
-                                      "op": "lit",
-                                      "v": " &7bloków"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "|"
-                                },
-                                {
-                                  "op": "join",
-                                  "items": [
-                                    {
-                                      "op": "lit",
-                                      "v": "&8▸ &7Graczy w świecie: &f"
-                                    },
-                                    {
-                                      "op": "map_get",
-                                      "a": {
-                                        "MAP": {
-                                          "op": "var_get",
-                                          "f": {
-                                            "VAR": "w"
-                                          }
-                                        },
-                                        "KEY": {
-                                          "op": "lit",
-                                          "v": "players"
-                                        },
-                                        "DEFAULT": {
-                                          "op": "lit",
-                                          "v": 0
-                                        }
-                                      }
-                                    }
-                                  ]
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "|"
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": ""
-                                },
-                                {
-                                  "op": "lit",
-                                  "v": "|"
-                                },
-                                {
-                                  "op": "ternary",
-                                  "a": {
-                                    "IF": {
-                                      "op": "compare",
+                                    "AT": {
+                                      "op": "arith",
                                       "f": {
-                                        "OP": "GT"
+                                        "OP": "ADD"
                                       },
                                       "a": {
                                         "A": {
                                           "op": "var_get",
                                           "f": {
-                                            "VAR": "left"
+                                            "VAR": "i"
                                           }
                                         },
                                         "B": {
                                           "op": "lit",
-                                          "v": 0
+                                          "v": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "op": "gui_button",
+                              "a": {
+                                "SLOT": {
+                                  "op": "call",
+                                  "name": "slotAt",
+                                  "args": [
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "i"
+                                      }
+                                    },
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "n"
+                                      }
+                                    }
+                                  ]
+                                },
+                                "ITEM": {
+                                  "op": "it_make",
+                                  "a": {
+                                    "MAT": {
+                                      "op": "map_get",
+                                      "a": {
+                                        "MAP": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "w"
+                                          }
+                                        },
+                                        "KEY": {
+                                          "op": "lit",
+                                          "v": "icon"
+                                        },
+                                        "DEFAULT": {
+                                          "op": "lit",
+                                          "v": "GRASS_BLOCK"
                                         }
                                       }
                                     },
-                                    "THEN": {
+                                    "NAME": {
                                       "op": "join",
                                       "items": [
                                         {
                                           "op": "lit",
-                                          "v": "&c⏳ Cooldown: &f"
+                                          "v": "&b&l"
                                         },
                                         {
-                                          "op": "tm_duration_text",
+                                          "op": "map_get",
                                           "a": {
-                                            "MS": {
-                                              "op": "arith",
+                                            "MAP": {
+                                              "op": "var_get",
                                               "f": {
-                                                "OP": "MULTIPLY"
+                                                "VAR": "w"
+                                              }
+                                            },
+                                            "KEY": {
+                                              "op": "lit",
+                                              "v": "display"
+                                            },
+                                            "DEFAULT": {
+                                              "op": "lit",
+                                              "v": ""
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "LORE": {
+                                      "op": "join",
+                                      "items": [
+                                        {
+                                          "op": "join",
+                                          "items": [
+                                            {
+                                              "op": "lit",
+                                              "v": "&7"
+                                            },
+                                            {
+                                              "op": "map_get",
+                                              "a": {
+                                                "MAP": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "w"
+                                                  }
+                                                },
+                                                "KEY": {
+                                                  "op": "lit",
+                                                  "v": "description"
+                                                },
+                                                "DEFAULT": {
+                                                  "op": "lit",
+                                                  "v": ""
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": ""
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "join",
+                                          "items": [
+                                            {
+                                              "op": "lit",
+                                              "v": "&8▸ &7Promień: &f"
+                                            },
+                                            {
+                                              "op": "map_get",
+                                              "a": {
+                                                "MAP": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "w"
+                                                  }
+                                                },
+                                                "KEY": {
+                                                  "op": "lit",
+                                                  "v": "radius"
+                                                },
+                                                "DEFAULT": {
+                                                  "op": "lit",
+                                                  "v": 0
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "op": "lit",
+                                              "v": " &7bloków"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "join",
+                                          "items": [
+                                            {
+                                              "op": "lit",
+                                              "v": "&8▸ &7Graczy w świecie: &f"
+                                            },
+                                            {
+                                              "op": "map_get",
+                                              "a": {
+                                                "MAP": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "w"
+                                                  }
+                                                },
+                                                "KEY": {
+                                                  "op": "lit",
+                                                  "v": "players"
+                                                },
+                                                "DEFAULT": {
+                                                  "op": "lit",
+                                                  "v": 0
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": ""
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "ternary",
+                                          "a": {
+                                            "IF": {
+                                              "op": "compare",
+                                              "f": {
+                                                "OP": "GT"
                                               },
                                               "a": {
                                                 "A": {
@@ -1365,79 +1372,111 @@
                                                 },
                                                 "B": {
                                                   "op": "lit",
-                                                  "v": 1000
+                                                  "v": 0
                                                 }
                                               }
+                                            },
+                                            "THEN": {
+                                              "op": "join",
+                                              "items": [
+                                                {
+                                                  "op": "lit",
+                                                  "v": "&c⏳ Cooldown: &f"
+                                                },
+                                                {
+                                                  "op": "tm_duration_text",
+                                                  "a": {
+                                                    "MS": {
+                                                      "op": "arith",
+                                                      "f": {
+                                                        "OP": "MULTIPLY"
+                                                      },
+                                                      "a": {
+                                                        "A": {
+                                                          "op": "var_get",
+                                                          "f": {
+                                                            "VAR": "left"
+                                                          }
+                                                        },
+                                                        "B": {
+                                                          "op": "lit",
+                                                          "v": 1000
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            "ELSE": {
+                                              "op": "lit",
+                                              "v": "&e➜ Kliknij, aby wylosować miejsce"
                                             }
                                           }
                                         }
                                       ]
                                     },
-                                    "ELSE": {
+                                    "AMOUNT": {
                                       "op": "lit",
-                                      "v": "&e➜ Kliknij, aby wylosować miejsce"
+                                      "v": 1
+                                    },
+                                    "TAG": {
+                                      "op": "lit",
+                                      "v": ""
                                     }
+                                  },
+                                  "f": {
+                                    "GLOW": "TRUE"
                                   }
                                 }
-                              ]
-                            },
-                            "AMOUNT": {
-                              "op": "lit",
-                              "v": 1
-                            },
-                            "TAG": {
-                              "op": "lit",
-                              "v": ""
-                            }
-                          },
-                          "f": {
-                            "GLOW": "TRUE"
-                          }
-                        }
-                      },
-                      "s": {
-                        "DO": [
-                          {
-                            "op": "gui_close",
-                            "a": {
-                              "P": {
-                                "op": "ctx_player"
-                              }
-                            }
-                          },
-                          {
-                            "op": "call",
-                            "name": "start",
-                            "args": [
-                              {
-                                "op": "ctx_player"
                               },
-                              {
-                                "op": "map_get",
-                                "a": {
-                                  "MAP": {
-                                    "op": "var_get",
-                                    "f": {
-                                      "VAR": "w"
+                              "s": {
+                                "DO": [
+                                  {
+                                    "op": "gui_close",
+                                    "a": {
+                                      "P": {
+                                        "op": "ctx_player"
+                                      }
                                     }
                                   },
-                                  "KEY": {
-                                    "op": "lit",
-                                    "v": "name"
-                                  },
-                                  "DEFAULT": {
-                                    "op": "lit",
-                                    "v": ""
+                                  {
+                                    "op": "call",
+                                    "name": "start",
+                                    "args": [
+                                      {
+                                        "op": "ctx_player"
+                                      },
+                                      {
+                                        "op": "map_get",
+                                        "a": {
+                                          "MAP": {
+                                            "op": "var_get",
+                                            "f": {
+                                              "VAR": "w"
+                                            }
+                                          },
+                                          "KEY": {
+                                            "op": "lit",
+                                            "v": "name"
+                                          },
+                                          "DEFAULT": {
+                                            "op": "lit",
+                                            "v": ""
+                                          }
+                                        }
+                                      }
+                                    ]
                                   }
-                                }
+                                ]
                               }
-                            ]
-                          }
-                        ]
+                            }
+                          ]
+                        }
                       }
-                    }
-                  ]
-                }
+                    ]
+                  }
+                ]
               },
               {
                 "op": "gui_button",
