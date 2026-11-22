@@ -1,0 +1,411 @@
+{
+ "format": 1,
+ "id": "aviator_goggles",
+ "name": "Gogle lotnika",
+ "type": "face",
+ "description": "Mosiężne gogle na skórzanym pasku. Podwójny skok – niewielki wyskok w powietrze.",
+ "author": "CraftPanel",
+ "version": "2.0.0",
+ "tags": [
+  "lotnictwo",
+  "twarz"
+ ],
+ "rarity": "rare",
+ "icon": "minecraft:spyglass",
+ "fallbackItem": "minecraft:brown_wool",
+ "free": false,
+ "scale": 1.0,
+ "textureSize": [
+  512,
+  256
+ ],
+ "attach": {
+  "anchor": "head",
+  "offset": [
+   0,
+   0,
+   0
+  ],
+  "hideForOwner": true
+ },
+ "bones": [
+  {
+   "id": "goggles",
+   "parent": null,
+   "pivot": [
+    0,
+    26,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "elements": [
+    {
+     "from": [
+      -4.05,
+      25.4,
+      -4.05
+     ],
+     "to": [
+      4.05,
+      26.6,
+      4.05
+     ],
+     "faces": {
+      "east": {
+       "uv": [
+        0,
+        65,
+        65,
+        75
+       ]
+      },
+      "west": {
+       "uv": [
+        130,
+        65,
+        195,
+        75
+       ]
+      },
+      "south": {
+       "uv": [
+        195,
+        65,
+        260,
+        75
+       ]
+      }
+     }
+    },
+    {
+     "from": [
+      0.3,
+      24.5,
+      -4.85
+     ],
+     "to": [
+      3.6,
+      27.5,
+      -4.05
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        266,
+        6,
+        292,
+        30
+       ]
+      },
+      "south": {
+       "uv": [
+        298,
+        6,
+        324,
+        30
+       ]
+      },
+      "east": {
+       "uv": [
+        260,
+        6,
+        266,
+        30
+       ]
+      },
+      "west": {
+       "uv": [
+        292,
+        6,
+        298,
+        30
+       ]
+      },
+      "up": {
+       "uv": [
+        266,
+        0,
+        292,
+        6
+       ]
+      },
+      "down": {
+       "uv": [
+        292,
+        0,
+        318,
+        6
+       ]
+      }
+     }
+    },
+    {
+     "from": [
+      -3.6,
+      24.5,
+      -4.85
+     ],
+     "to": [
+      -0.3,
+      27.5,
+      -4.05
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        330,
+        6,
+        356,
+        30
+       ]
+      },
+      "south": {
+       "uv": [
+        362,
+        6,
+        388,
+        30
+       ]
+      },
+      "east": {
+       "uv": [
+        324,
+        6,
+        330,
+        30
+       ]
+      },
+      "west": {
+       "uv": [
+        356,
+        6,
+        362,
+        30
+       ]
+      },
+      "up": {
+       "uv": [
+        330,
+        0,
+        356,
+        6
+       ]
+      },
+      "down": {
+       "uv": [
+        356,
+        0,
+        382,
+        6
+       ]
+      }
+     }
+    },
+    {
+     "from": [
+      0.75,
+      24.95,
+      -4.9
+     ],
+     "to": [
+      3.15,
+      27.05,
+      -4.85
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        389,
+        1,
+        408,
+        18
+       ]
+      }
+     },
+     "fallback": "minecraft:light_blue_stained_glass"
+    },
+    {
+     "from": [
+      -3.15,
+      24.95,
+      -4.9
+     ],
+     "to": [
+      -0.75,
+      27.05,
+      -4.85
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        429,
+        1,
+        448,
+        18
+       ]
+      }
+     },
+     "fallback": "minecraft:light_blue_stained_glass"
+    },
+    {
+     "from": [
+      -0.3,
+      25.7,
+      -4.55
+     ],
+     "to": [
+      0.3,
+      26.3,
+      -4.05
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        4,
+        79,
+        9,
+        84
+       ]
+      },
+      "south": {
+       "uv": [
+        13,
+        79,
+        18,
+        84
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        79,
+        4,
+        84
+       ]
+      },
+      "west": {
+       "uv": [
+        9,
+        79,
+        13,
+        84
+       ]
+      },
+      "up": {
+       "uv": [
+        4,
+        75,
+        9,
+        79
+       ]
+      },
+      "down": {
+       "uv": [
+        9,
+        75,
+        14,
+        79
+       ]
+      }
+     }
+    },
+    {
+     "from": [
+      -0.8,
+      25.2,
+      4.05
+     ],
+     "to": [
+      0.8,
+      26.8,
+      4.4
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        471,
+        3,
+        484,
+        16
+       ]
+      },
+      "south": {
+       "uv": [
+        487,
+        3,
+        500,
+        16
+       ]
+      },
+      "east": {
+       "uv": [
+        468,
+        3,
+        471,
+        16
+       ]
+      },
+      "west": {
+       "uv": [
+        484,
+        3,
+        487,
+        16
+       ]
+      },
+      "up": {
+       "uv": [
+        471,
+        0,
+        484,
+        3
+       ]
+      },
+      "down": {
+       "uv": [
+        484,
+        0,
+        497,
+        3
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "animations": {},
+ "powers": [
+  {
+   "id": "takeoff",
+   "name": "Start!",
+   "trigger": "jump_x2",
+   "window": 0.7,
+   "cooldown": 12,
+   "effects": [
+    {
+     "type": "launch",
+     "power": 0.35,
+     "up": 0.75
+    },
+    {
+     "type": "particles",
+     "particle": "minecraft:cloud",
+     "count": 16,
+     "spread": 0.4,
+     "dy": 0.2
+    },
+    {
+     "type": "sound",
+     "sound": "minecraft:entity.breeze.jump",
+     "volume": 0.6,
+     "pitch": 1.3
+    }
+   ]
+  }
+ ]
+}

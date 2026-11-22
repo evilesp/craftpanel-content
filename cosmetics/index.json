@@ -5,9 +5,9 @@
    "id": "fox",
    "name": "Lisek",
    "type": "pet",
-   "description": "Rudy lisek, który biegnie za tobą i zbiera leżące przedmioty. Podwójny skok – lisi zryw.",
+   "description": "Puchaty rudy lisek: macha ogonem, strzyże uszami i patrzy na ciebie. Zbiera leżące przedmioty, podwójny skok – lisi zryw.",
    "author": "CraftPanel",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "tags": [
     "zwierzę",
     "zbieranie"
@@ -23,9 +23,9 @@
    "id": "dragon",
    "name": "Mały smok",
    "type": "pet",
-   "description": "Fioletowy smoczek lata obok ciebie. 2× kucnięcie – smoczy skok, przy niskim zdrowiu leczy.",
+   "description": "Fioletowy smoczek z błoniastymi skrzydłami i ogonem-grotem. 2× kucnięcie – smoczy skok, przy niskim zdrowiu leczy.",
    "author": "CraftPanel",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "tags": [
     "latanie",
     "smok"
@@ -41,9 +41,9 @@
    "id": "ghost",
    "name": "Duszek",
    "type": "pet",
-   "description": "Półprzezroczysty duszek. 3× kucnięcie – pełna niewidzialność na 15 s (odnowienie 60 s). Widzisz w ciemności.",
+   "description": "Półprzezroczysty, rumiany duszek z falującym ogonkiem; świeci lekko w ciemności. 3× kucnięcie – niewidzialność na 15 s, widzisz w ciemności.",
    "author": "CraftPanel",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "tags": [
     "magia",
     "niewidzialność"
@@ -57,11 +57,11 @@
   },
   {
    "id": "robot",
-   "name": "Robot",
+   "name": "Robocik",
    "type": "pet",
-   "description": "Mały robot-pomocnik: powoli naprawia twoje zdrowie, a po trafieniu włącza tarczę.",
+   "description": "Mały robot z ekranem-buzią: mruga, macha do ciebie i kiwa anteną. Powoli leczy, po trafieniu włącza tarczę.",
    "author": "CraftPanel",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "tags": [
     "technologia",
     "leczenie"
@@ -74,12 +74,300 @@
    ]
   },
   {
+   "id": "halo",
+   "name": "Aureola",
+   "type": "hat",
+   "description": "Świetlista aureola krążąca nad głową. Delikatnie świeci; przy niskim zdrowiu – anielska łaska (regeneracja).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "anioł",
+    "światło"
+   ],
+   "rarity": "epic",
+   "preview": "halo/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "wizard_hat",
+   "name": "Kapelusz czarodzieja",
+   "type": "hat",
+   "description": "Spiczasty kapelusz w złote gwiazdki z falującym czubkiem. Sypie iskrami magii; 2× kucnięcie – zaklęcie.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "magia",
+    "czapka"
+   ],
+   "rarity": "rare",
+   "preview": "wizard_hat/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "devil_horns",
+   "name": "Diabelskie rogi",
+   "type": "hat",
+   "description": "Zakręcone, czerwono-czarne rogi. Po trafieniu sypią iskrami; 2× kucnięcie – piekielny wybuch (tylko efekt).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "demon",
+    "czapka"
+   ],
+   "rarity": "rare",
+   "preview": "devil_horns/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "alien_helmet",
+   "name": "Hełm kosmity",
+   "type": "hat",
+   "description": "Szklana bańka z kołnierzem i zielonymi antenkami. Pod wodą oddychasz swobodnie; 2× kucnięcie – sygnał z kosmosu.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "kosmos",
+    "czapka"
+   ],
+   "rarity": "epic",
+   "preview": "alien_helmet/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "rain_cloud",
+   "name": "Deszczowa chmurka",
+   "type": "hat",
+   "description": "Mała chmurka, która wszędzie leci nad tobą i pada z niej deszczyk. 2× kucnięcie – mini-burza (tylko efekt).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "pogoda",
+    "zabawne"
+   ],
+   "rarity": "rare",
+   "preview": "rain_cloud/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "sunglasses",
+   "name": "Okulary przeciwsłoneczne",
+   "type": "face",
+   "description": "Czarne okulary z fioletowymi szkłami i odblaskiem. 2× kucnięcie – błysk szpanu.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "moda",
+    "twarz"
+   ],
+   "rarity": "common",
+   "preview": "sunglasses/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "aviator_goggles",
+   "name": "Gogle lotnika",
+   "type": "face",
+   "description": "Mosiężne gogle na skórzanym pasku. Podwójny skok – niewielki wyskok w powietrze.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "lotnictwo",
+    "twarz"
+   ],
+   "rarity": "rare",
+   "preview": "aviator_goggles/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "ninja_mask",
+   "name": "Maska ninja",
+   "type": "face",
+   "description": "Czarna maska z czerwoną opaską i powiewającymi wstążkami. 3× kucnięcie – bomba dymna (niewidzialność 6 s).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "ninja",
+    "twarz"
+   ],
+   "rarity": "epic",
+   "preview": "ninja_mask/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "demon_wings",
+   "name": "Skrzydła demona",
+   "type": "wings",
+   "description": "Szkarłatne, błoniaste skrzydła z kościstymi palcami. Spadając szybujesz; podwójny skok – piekielny wzlot.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "demon",
+    "skrzydła"
+   ],
+   "rarity": "legendary",
+   "preview": "demon_wings/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "butterfly_wings",
+   "name": "Skrzydła motyla",
+   "type": "wings",
+   "description": "Opalizujące, fioletowo-turkusowe skrzydła motyla, które co chwilę trzepoczą. Bardzo łagodne szybowanie; podwójny skok – podskok.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "motyl",
+    "skrzydła"
+   ],
+   "rarity": "epic",
+   "preview": "butterfly_wings/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "jetpack",
+   "name": "Plecak odrzutowy",
+   "type": "back",
+   "description": "Dwa zbiorniki, dysze i migoczące płomienie. Podwójny skok – dopalacz w górę; w locie hamuje spadanie.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "technologia",
+    "latanie"
+   ],
+   "rarity": "legendary",
+   "preview": "jetpack/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "hero_cape",
+   "name": "Peleryna bohatera",
+   "type": "back",
+   "description": "Czerwona peleryna ze złotą gwiazdą i lamówką, falująca przy biegu. Start sprintu – bohaterska szybkość.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "bohater",
+    "peleryna"
+   ],
+   "rarity": "epic",
+   "preview": "hero_cape/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "fox_tail",
+   "name": "Lisi ogon",
+   "type": "tail",
+   "description": "Puszysty rudy ogon z białą końcówką, merdający przy chodzeniu. 2× kucnięcie – lisi skok.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "lis",
+    "ogon"
+   ],
+   "rarity": "rare",
+   "preview": "fox_tail/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "fire_aura",
+   "name": "Aura ognia",
+   "type": "aura",
+   "description": "Krąg migoczących płomieni wirujących wokół stóp. Świeci w ciemności; po trafieniu – krótka odporność na ogień.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "ogień",
+    "aura"
+   ],
+   "rarity": "legendary",
+   "preview": "fire_aura/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "frost_aura",
+   "name": "Aura mrozu",
+   "type": "aura",
+   "description": "Lodowe kryształy krążące wokół ciebie i padający śnieg. 2× kucnięcie – lodowy podmuch (efekt).",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "lód",
+    "aura"
+   ],
+   "rarity": "epic",
+   "preview": "frost_aura/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "heart_aura",
+   "name": "Aura serc",
+   "type": "aura",
+   "description": "Różowe serduszka krążące wokół głowy. Gdy stoisz chwilę w miejscu – powoli leczą.",
+   "author": "CraftPanel",
+   "version": "2.0.0",
+   "tags": [
+    "miłość",
+    "aura"
+   ],
+   "rarity": "rare",
+   "preview": "heart_aura/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
    "id": "angel_wings",
    "name": "Anielskie skrzydła",
    "type": "wings",
-   "description": "Białe skrzydła ze złotymi lotkami. Spadając szybujesz łagodnie; podwójny skok – wzlot.",
+   "description": "Białe, pierzaste skrzydła ze złotymi brzegami. Spadając szybujesz łagodnie; podwójny skok – wzlot.",
    "author": "CraftPanel",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "tags": [
     "latanie",
     "skrzydła"
@@ -95,9 +383,9 @@
    "id": "royal_crown",
    "name": "Królewska korona",
    "type": "hat",
-   "description": "Złota korona z rubinem i szafirami. Stała aura szczęścia, 2× kucnięcie – królewski blask.",
+   "description": "Złota korona z rubinami i szafirami. Stała aura szczęścia, 2× kucnięcie – królewski blask.",
    "author": "CraftPanel",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "tags": [
     "korona",
     "aura"
@@ -113,9 +401,9 @@
    "id": "adventure_backpack",
    "name": "Plecak podróżnika",
    "type": "back",
-   "description": "Skórzany plecak ze śpiworem. Przyspiesza kopanie, a przy sprincie dodaje szybkości.",
+   "description": "Skórzany plecak ze śpiworem i mosiężnymi klamrami. Przyspiesza kopanie, a przy sprincie dodaje szybkości.",
    "author": "CraftPanel",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "tags": [
     "podróż"
    ],
