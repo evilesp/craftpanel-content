@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "rozdzka_teleportacji",
+  "name": "<gradient:#c084fc:#60a5fa>Różdżka teleportacji</gradient>",
+  "description": "Skok w miejsce, na które patrzysz. Zwykły PPM – daleki skok, kucnięcie + PPM – krótki.",
+  "category": "magia",
+  "version": 1,
+  "author": "evilesp",
+  "material": "END_ROD",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: teleport na 12 bloków w kierunku wzroku.",
+    "<gray>Kucnij + PPM: krótki skok (5 bloków).",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Teleport",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Krótki skok",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Teleport",
+      "desc": "Teleport do 12 bloków w kierunku wzroku (przez powietrze, nie przez ściany)",
+      "trigger": "right_click",
+      "cooldown": 4,
+      "conditions": {
+        "sneaking": false
+      },
+      "cost": {
+        "hunger": 1
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "teleport_forward",
+          "distance": 12
+        }
+      ]
+    },
+    {
+      "name": "Krótki skok",
+      "desc": "Teleport na 5 bloków",
+      "trigger": "right_click",
+      "cooldown": 1.5,
+      "conditions": {
+        "sneaking": true
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "teleport_forward",
+          "distance": 5
+        }
+      ]
+    }
+  ]
+}

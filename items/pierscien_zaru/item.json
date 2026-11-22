@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "pierscien_zaru",
+  "name": "<gradient:#fb7185:#b91c1c>Pierścień żaru</gradient>",
+  "description": "Czerwony pierścień chroni przed ogniem i lawą. Trzymany w drugiej ręce.",
+  "category": "przetrwanie",
+  "version": 1,
+  "author": "evilesp",
+  "material": "BLAZE_POWDER",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>Trzymaj w drugiej ręce.",
+    "<gray>Odporność na ogień jest odświeżana co 2 s.",
+    "",
+    "<dark_gray>▸ <yellow>Pasywnie<gray>: <white>Odporność na ogień",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Odporność na ogień",
+      "desc": "Odporność na ogień, odświeżana co 2 s",
+      "trigger": "passive",
+      "slot": "offhand",
+      "interval": 2,
+      "actions": [
+        {
+          "type": "potion_effect",
+          "effect": "fire_resistance",
+          "seconds": 3,
+          "amplifier": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "luk_wybuchowy",
+  "name": "<gradient:#ffb020:#c81e1e>Łuk wybuchowy</gradient>",
+  "description": "Strzały wybuchają w miejscu trafienia. Ranią potwory, ale nie niszczą bloków ani nie krzywdzą graczy.",
+  "category": "walka",
+  "version": 1,
+  "author": "evilesp",
+  "material": "BOW",
+  "model_type": "handheld",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>Każda strzała wybucha przy trafieniu.",
+    "<gray>Wybuch nie niszczy terenu.",
+    "",
+    "<dark_gray>▸ <yellow>Trafienie pocisku<gray>: <white>Wybuch strzały",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Wybuch strzały",
+      "desc": "Wybuch o promieniu 3 bloków – tylko obrażenia, bez niszczenia bloków",
+      "trigger": "projectile_land",
+      "actions": [
+        {
+          "type": "explosion",
+          "radius": 3,
+          "amount": 8,
+          "knockback": 1.2
+        },
+        {
+          "type": "particle",
+          "particle": "explosion",
+          "count": 2,
+          "spread": 0.3,
+          "speed": 0.0,
+          "at": "hit"
+        },
+        {
+          "type": "sound",
+          "sound": "entity.generic.explode",
+          "volume": 0.7,
+          "pitch": 1.3,
+          "at": "hit"
+        }
+      ]
+    }
+  ]
+}

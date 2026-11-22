@@ -1,0 +1,535 @@
+{
+ "format": 1,
+ "id": "eyepatch",
+ "name": "Przepaska na oko",
+ "type": "face",
+ "description": "Skórzana przepaska z ściegiem. Zestaw: Pirat. 2x kucnięcie – nocne widzenie na 25 s.",
+ "author": "CraftPanel",
+ "version": "3.0.0",
+ "tags": [
+  "pirat",
+  "zestaw:pirat",
+  "twarz"
+ ],
+ "rarity": "common",
+ "icon": "minecraft:leather",
+ "fallbackItem": "minecraft:black_wool",
+ "free": false,
+ "scale": 1.0,
+ "textureSize": [
+  128,
+  128
+ ],
+ "attach": {
+  "anchor": "head",
+  "offset": [
+   0,
+   0,
+   0
+  ],
+  "hideForOwner": true
+ },
+ "bones": [
+  {
+   "id": "patch",
+   "parent": null,
+   "pivot": [
+    0,
+    27,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "elements": [
+    {
+     "from": [
+      -4.15,
+      27.6,
+      -4.15
+     ],
+     "to": [
+      4.15,
+      28.5,
+      -3.95
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        1,
+        89,
+        43,
+        93
+       ]
+      },
+      "south": {
+       "uv": [
+        44,
+        89,
+        86,
+        93
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        89,
+        1,
+        93
+       ]
+      },
+      "west": {
+       "uv": [
+        43,
+        89,
+        44,
+        93
+       ]
+      },
+      "up": {
+       "uv": [
+        1,
+        88,
+        43,
+        89
+       ]
+      },
+      "down": {
+       "uv": [
+        43,
+        88,
+        85,
+        89
+       ]
+      }
+     },
+     "fallback": "minecraft:black_wool"
+    },
+    {
+     "from": [
+      -4.15,
+      27.6,
+      3.95
+     ],
+     "to": [
+      4.15,
+      28.5,
+      4.15
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        1,
+        94,
+        43,
+        98
+       ]
+      },
+      "south": {
+       "uv": [
+        44,
+        94,
+        86,
+        98
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        94,
+        1,
+        98
+       ]
+      },
+      "west": {
+       "uv": [
+        43,
+        94,
+        44,
+        98
+       ]
+      },
+      "up": {
+       "uv": [
+        1,
+        93,
+        43,
+        94
+       ]
+      },
+      "down": {
+       "uv": [
+        43,
+        93,
+        85,
+        94
+       ]
+      }
+     },
+     "fallback": "minecraft:black_wool"
+    },
+    {
+     "from": [
+      -4.15,
+      27.6,
+      -3.95
+     ],
+     "to": [
+      -3.95,
+      28.5,
+      3.95
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        40,
+        40,
+        41,
+        44
+       ]
+      },
+      "south": {
+       "uv": [
+        81,
+        40,
+        82,
+        44
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        40,
+        40,
+        44
+       ]
+      },
+      "west": {
+       "uv": [
+        41,
+        40,
+        81,
+        44
+       ]
+      },
+      "up": {
+       "uv": [
+        40,
+        0,
+        41,
+        40
+       ]
+      },
+      "down": {
+       "uv": [
+        41,
+        0,
+        42,
+        40
+       ]
+      }
+     },
+     "fallback": "minecraft:black_wool"
+    },
+    {
+     "from": [
+      3.95,
+      27.6,
+      -3.95
+     ],
+     "to": [
+      4.15,
+      28.5,
+      3.95
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        40,
+        84,
+        41,
+        88
+       ]
+      },
+      "south": {
+       "uv": [
+        81,
+        84,
+        82,
+        88
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        84,
+        40,
+        88
+       ]
+      },
+      "west": {
+       "uv": [
+        41,
+        84,
+        81,
+        88
+       ]
+      },
+      "up": {
+       "uv": [
+        40,
+        44,
+        41,
+        84
+       ]
+      },
+      "down": {
+       "uv": [
+        41,
+        44,
+        42,
+        84
+       ]
+      }
+     },
+     "fallback": "minecraft:black_wool"
+    },
+    {
+     "from": [
+      0.5,
+      26.5,
+      -4.45
+     ],
+     "to": [
+      3.3,
+      29.0,
+      -3.95
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        84,
+        46,
+        98,
+        58
+       ]
+      },
+      "south": {
+       "uv": [
+        100,
+        46,
+        114,
+        58
+       ]
+      },
+      "east": {
+       "uv": [
+        82,
+        46,
+        84,
+        58
+       ]
+      },
+      "west": {
+       "uv": [
+        98,
+        46,
+        100,
+        58
+       ]
+      },
+      "up": {
+       "uv": [
+        84,
+        44,
+        98,
+        46
+       ]
+      },
+      "down": {
+       "uv": [
+        98,
+        44,
+        112,
+        46
+       ]
+      }
+     },
+     "fallback": "minecraft:black_concrete"
+    },
+    {
+     "from": [
+      -0.2,
+      28.3,
+      -4.35
+     ],
+     "to": [
+      0.8,
+      28.9,
+      -3.95
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        88,
+        95,
+        93,
+        98
+       ]
+      },
+      "south": {
+       "uv": [
+        95,
+        95,
+        100,
+        98
+       ]
+      },
+      "east": {
+       "uv": [
+        86,
+        95,
+        88,
+        98
+       ]
+      },
+      "west": {
+       "uv": [
+        93,
+        95,
+        95,
+        98
+       ]
+      },
+      "up": {
+       "uv": [
+        88,
+        93,
+        93,
+        95
+       ]
+      },
+      "down": {
+       "uv": [
+        93,
+        93,
+        98,
+        95
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       0.3,
+       28.6,
+       -4.1
+      ],
+      "axis": "z",
+      "angle": -22.5
+     }
+    },
+    {
+     "from": [
+      3.1,
+      28.3,
+      -4.35
+     ],
+     "to": [
+      4.2,
+      28.9,
+      -3.95
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        102,
+        95,
+        108,
+        98
+       ]
+      },
+      "south": {
+       "uv": [
+        110,
+        95,
+        116,
+        98
+       ]
+      },
+      "east": {
+       "uv": [
+        100,
+        95,
+        102,
+        98
+       ]
+      },
+      "west": {
+       "uv": [
+        108,
+        95,
+        110,
+        98
+       ]
+      },
+      "up": {
+       "uv": [
+        102,
+        93,
+        108,
+        95
+       ]
+      },
+      "down": {
+       "uv": [
+        108,
+        93,
+        114,
+        95
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       3.6,
+       28.6,
+       -4.1
+      ],
+      "axis": "z",
+      "angle": 22.5
+     }
+    }
+   ]
+  }
+ ],
+ "animations": {},
+ "powers": [
+  {
+   "id": "hawk_eye",
+   "name": "Piracki wzrok",
+   "trigger": "sneak_x2",
+   "effects": [
+    {
+     "type": "potion",
+     "effect": "night_vision",
+     "amplifier": 0,
+     "particles": false
+    },
+    {
+     "type": "particles",
+     "particle": "minecraft:glow",
+     "count": 6,
+     "spread": 0.3,
+     "speed": 0.0,
+     "dy": 1.7
+    }
+   ],
+   "window": 0.8,
+   "cooldown": 40,
+   "duration": 25,
+   "message": "&8Wyostrzasz wzrok jednego oka… (25 s)"
+  }
+ ]
+}

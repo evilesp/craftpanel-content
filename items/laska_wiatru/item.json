@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "laska_wiatru",
+  "name": "<gradient:#5eead4:#e0f2fe>Laska wiatru</gradient>",
+  "description": "Wypuszcza ładunek wiatru, który odpycha i unosi cele. Idealna do strącania wrogów z klifów.",
+  "category": "magia",
+  "version": 1,
+  "author": "evilesp",
+  "material": "BREEZE_ROD",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: wystrzel ładunek wiatru.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Podmuch",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Podmuch",
+      "desc": "Ładunek wiatru (odpycha przy trafieniu)",
+      "trigger": "right_click",
+      "cooldown": 3,
+      "cost": {
+        "hunger": 1
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "summon_projectile",
+          "projectile": "wind_charge",
+          "speed": 1.4,
+          "sound": "entity.breeze.shoot"
+        }
+      ]
+    }
+  ]
+}

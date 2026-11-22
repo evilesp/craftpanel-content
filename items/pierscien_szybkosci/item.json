@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "pierscien_szybkosci",
+  "name": "<gradient:#fde047:#facc15>Pierścień szybkości</gradient>",
+  "description": "Złoty pierścień w drugiej ręce. Daje krótką szybkość, dopóki go trzymasz.",
+  "category": "mobilność",
+  "version": 1,
+  "author": "evilesp",
+  "material": "GOLD_NUGGET",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>Trzymaj w drugiej ręce.",
+    "<gray>Szybkość I jest odświeżana co 2 s.",
+    "",
+    "<dark_gray>▸ <yellow>Pasywnie<gray>: <white>Szybkość",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Szybkość",
+      "desc": "Szybkość I, odświeżana co 2 s",
+      "trigger": "passive",
+      "slot": "offhand",
+      "interval": 2,
+      "actions": [
+        {
+          "type": "potion_effect",
+          "effect": "speed",
+          "seconds": 3,
+          "amplifier": 0
+        }
+      ]
+    }
+  ]
+}

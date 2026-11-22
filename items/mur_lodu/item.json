@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "mur_lodu",
+  "name": "<gradient:#bae6fd:#38bdf8>Mur lodu</gradient>",
+  "description": "Stawia przed Tobą lodową ścianę, która po kilkunastu sekundach znika bez śladu.",
+  "category": "magia",
+  "version": 1,
+  "author": "evilesp",
+  "material": "BLUE_ICE",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: lodowa ściana 5×3 przed Tobą.",
+    "<gray>Stawia tylko w puste miejsca i sama znika.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Mur",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Mur",
+      "desc": "Lodowa ściana (5×3, 12 s) w powietrze przed Tobą – znika sama",
+      "trigger": "right_click",
+      "cooldown": 10,
+      "cost": {
+        "hunger": 2
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "temp_blocks",
+          "block": "PACKED_ICE",
+          "width": 5,
+          "height": 3,
+          "distance": 3,
+          "seconds": 12
+        },
+        {
+          "type": "particle",
+          "particle": "snowflake",
+          "count": 20,
+          "spread": 0.5,
+          "speed": 0.05,
+          "at": "feet"
+        }
+      ]
+    }
+  ]
+}

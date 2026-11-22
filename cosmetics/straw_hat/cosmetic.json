@@ -1,0 +1,500 @@
+{
+ "format": 1,
+ "id": "straw_hat",
+ "name": "Słomkowy kapelusz",
+ "type": "hat",
+ "description": "Szerokoskrajny kapelusz plażowy z niebieską wstążką. Edycja sezonowa: lato. Lekki pośpiech i wakacyjny nastrój.",
+ "author": "CraftPanel",
+ "version": "3.0.0",
+ "tags": [
+  "lato",
+  "sezonowe",
+  "plaża"
+ ],
+ "rarity": "common",
+ "icon": "minecraft:wheat",
+ "fallbackItem": "minecraft:yellow_terracotta",
+ "free": false,
+ "scale": 1.0,
+ "textureSize": [
+  256,
+  256
+ ],
+ "attach": {
+  "anchor": "head",
+  "offset": [
+   0,
+   0,
+   0
+  ],
+  "hideForOwner": true
+ },
+ "bones": [
+  {
+   "id": "hat",
+   "parent": null,
+   "pivot": [
+    0,
+    30,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "elements": [
+    {
+     "from": [
+      -7.0,
+      29.5,
+      -7.0
+     ],
+     "to": [
+      7.0,
+      30.3,
+      7.0
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        56,
+        56,
+        112,
+        59
+       ]
+      },
+      "south": {
+       "uv": [
+        168,
+        56,
+        224,
+        59
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        56,
+        56,
+        59
+       ]
+      },
+      "west": {
+       "uv": [
+        112,
+        56,
+        168,
+        59
+       ]
+      },
+      "up": {
+       "uv": [
+        56,
+        0,
+        112,
+        56
+       ]
+      },
+      "down": {
+       "uv": [
+        112,
+        0,
+        168,
+        56
+       ]
+      }
+     },
+     "fallback": "minecraft:yellow_terracotta"
+    },
+    {
+     "from": [
+      -5.6,
+      30.3,
+      -5.6
+     ],
+     "to": [
+      5.6,
+      30.9,
+      5.6
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        45,
+        104,
+        90,
+        106
+       ]
+      },
+      "south": {
+       "uv": [
+        135,
+        104,
+        180,
+        106
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        104,
+        45,
+        106
+       ]
+      },
+      "west": {
+       "uv": [
+        90,
+        104,
+        135,
+        106
+       ]
+      },
+      "up": {
+       "uv": [
+        45,
+        59,
+        90,
+        104
+       ]
+      },
+      "down": {
+       "uv": [
+        90,
+        59,
+        135,
+        104
+       ]
+      }
+     }
+    },
+    {
+     "from": [
+      -4.3,
+      30.3,
+      -4.3
+     ],
+     "to": [
+      4.3,
+      32.0,
+      4.3
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        34,
+        182,
+        68,
+        189
+       ]
+      },
+      "south": {
+       "uv": [
+        102,
+        182,
+        136,
+        189
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        182,
+        34,
+        189
+       ]
+      },
+      "west": {
+       "uv": [
+        68,
+        182,
+        102,
+        189
+       ]
+      },
+      "up": {
+       "uv": [
+        34,
+        148,
+        68,
+        182
+       ]
+      },
+      "down": {
+       "uv": [
+        68,
+        148,
+        102,
+        182
+       ]
+      }
+     },
+     "fallback": "minecraft:light_blue_concrete"
+    },
+    {
+     "from": [
+      -4.1,
+      32.0,
+      -4.1
+     ],
+     "to": [
+      4.1,
+      34.2,
+      4.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        33,
+        139,
+        66,
+        148
+       ]
+      },
+      "south": {
+       "uv": [
+        99,
+        139,
+        132,
+        148
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        139,
+        33,
+        148
+       ]
+      },
+      "west": {
+       "uv": [
+        66,
+        139,
+        99,
+        148
+       ]
+      },
+      "up": {
+       "uv": [
+        33,
+        106,
+        66,
+        139
+       ]
+      },
+      "down": {
+       "uv": [
+        66,
+        106,
+        99,
+        139
+       ]
+      }
+     },
+     "fallback": "minecraft:yellow_terracotta"
+    },
+    {
+     "from": [
+      -3.2,
+      34.2,
+      -3.2
+     ],
+     "to": [
+      3.2,
+      34.9,
+      3.2
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        162,
+        174,
+        188,
+        177
+       ]
+      },
+      "south": {
+       "uv": [
+        214,
+        174,
+        240,
+        177
+       ]
+      },
+      "east": {
+       "uv": [
+        136,
+        174,
+        162,
+        177
+       ]
+      },
+      "west": {
+       "uv": [
+        188,
+        174,
+        214,
+        177
+       ]
+      },
+      "up": {
+       "uv": [
+        162,
+        148,
+        188,
+        174
+       ]
+      },
+      "down": {
+       "uv": [
+        188,
+        148,
+        214,
+        174
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "animations": {
+  "walk": {
+   "length": 0.6,
+   "loop": true,
+   "bones": {
+    "hat": {
+     "rotation": [
+      {
+       "t": 0.0,
+       "v": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.075,
+       "v": [
+        1.414,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.15,
+       "v": [
+        2.0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.225,
+       "v": [
+        1.414,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.3,
+       "v": [
+        0.0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.375,
+       "v": [
+        -1.414,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.45,
+       "v": [
+        -2.0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.525,
+       "v": [
+        -1.414,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.6,
+       "v": [
+        -0.0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "powers": [
+  {
+   "id": "holiday",
+   "name": "Wakacyjny nastrój",
+   "trigger": "passive",
+   "effects": [
+    {
+     "type": "particles",
+     "particle": "minecraft:note",
+     "count": 1,
+     "spread": 0.5,
+     "speed": 0.0,
+     "dy": 2.4
+    },
+    {
+     "type": "potion",
+     "effect": "haste",
+     "amplifier": 0,
+     "particles": false
+    }
+   ]
+  },
+  {
+   "id": "sunny",
+   "name": "Słoneczny zryw",
+   "trigger": "sneak_x2",
+   "effects": [
+    {
+     "type": "potion",
+     "effect": "speed",
+     "amplifier": 0,
+     "particles": false
+    },
+    {
+     "type": "particles",
+     "particle": "minecraft:end_rod",
+     "count": 10,
+     "spread": 0.5,
+     "speed": 0.0,
+     "dy": 2.0
+    },
+    {
+     "type": "sound",
+     "sound": "minecraft:entity.parrot.imitate.blaze",
+     "volume": 0.4,
+     "pitch": 1.4
+    }
+   ],
+   "window": 0.8,
+   "cooldown": 30,
+   "duration": 8
+  }
+ ]
+}

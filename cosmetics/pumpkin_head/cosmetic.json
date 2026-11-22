@@ -1,0 +1,522 @@
+{
+ "format": 1,
+ "id": "pumpkin_head",
+ "name": "Dyniogłowy",
+ "type": "hat",
+ "description": "Wydrążona dynia ze świecą w środku. Świeci w ciemności. Edycja sezonowa: Halloween.",
+ "author": "CraftPanel",
+ "version": "3.0.0",
+ "tags": [
+  "halloween",
+  "sezonowe"
+ ],
+ "rarity": "rare",
+ "icon": "minecraft:jack_o_lantern",
+ "fallbackItem": "minecraft:orange_concrete",
+ "free": false,
+ "scale": 1.0,
+ "textureSize": [
+  256,
+  128
+ ],
+ "attach": {
+  "anchor": "head",
+  "offset": [
+   0,
+   0,
+   0
+  ],
+  "hideForOwner": true
+ },
+ "bones": [
+  {
+   "id": "pumpkin",
+   "parent": null,
+   "pivot": [
+    0,
+    27,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "elements": [
+    {
+     "from": [
+      -5.0,
+      22.2,
+      -5.0
+     ],
+     "to": [
+      5.0,
+      31.2,
+      5.0
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        40,
+        40,
+        80,
+        76
+       ]
+      },
+      "south": {
+       "uv": [
+        120,
+        40,
+        160,
+        76
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        40,
+        40,
+        76
+       ]
+      },
+      "west": {
+       "uv": [
+        80,
+        40,
+        120,
+        76
+       ]
+      },
+      "up": {
+       "uv": [
+        40,
+        0,
+        80,
+        40
+       ]
+      },
+      "down": {
+       "uv": [
+        80,
+        0,
+        120,
+        40
+       ]
+      }
+     },
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -4.2,
+      31.2,
+      -4.2
+     ],
+     "to": [
+      4.2,
+      32.0,
+      4.2
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        34,
+        110,
+        68,
+        113
+       ]
+      },
+      "south": {
+       "uv": [
+        102,
+        110,
+        136,
+        113
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        110,
+        34,
+        113
+       ]
+      },
+      "west": {
+       "uv": [
+        68,
+        110,
+        102,
+        113
+       ]
+      },
+      "up": {
+       "uv": [
+        34,
+        76,
+        68,
+        110
+       ]
+      },
+      "down": {
+       "uv": [
+        68,
+        76,
+        102,
+        110
+       ]
+      }
+     },
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -1.0,
+      32.0,
+      -1.0
+     ],
+     "to": [
+      1.0,
+      34.0,
+      1.0
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        144,
+        84,
+        152,
+        92
+       ]
+      },
+      "south": {
+       "uv": [
+        160,
+        84,
+        168,
+        92
+       ]
+      },
+      "east": {
+       "uv": [
+        136,
+        84,
+        144,
+        92
+       ]
+      },
+      "west": {
+       "uv": [
+        152,
+        84,
+        160,
+        92
+       ]
+      },
+      "up": {
+       "uv": [
+        144,
+        76,
+        152,
+        84
+       ]
+      },
+      "down": {
+       "uv": [
+        152,
+        76,
+        160,
+        84
+       ]
+      }
+     },
+     "fallback": "minecraft:brown_wool"
+    },
+    {
+     "from": [
+      -0.2,
+      33.6,
+      -1.0
+     ],
+     "to": [
+      2.0,
+      35.0,
+      1.0
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        176,
+        84,
+        185,
+        90
+       ]
+      },
+      "south": {
+       "uv": [
+        193,
+        84,
+        202,
+        90
+       ]
+      },
+      "east": {
+       "uv": [
+        168,
+        84,
+        176,
+        90
+       ]
+      },
+      "west": {
+       "uv": [
+        185,
+        84,
+        193,
+        90
+       ]
+      },
+      "up": {
+       "uv": [
+        176,
+        76,
+        185,
+        84
+       ]
+      },
+      "down": {
+       "uv": [
+        185,
+        76,
+        194,
+        84
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       0,
+       33.6,
+       0
+      ],
+      "axis": "z",
+      "angle": -22.5
+     }
+    }
+   ]
+  }
+ ],
+ "animations": {
+  "idle": {
+   "length": 2.4,
+   "loop": true,
+   "bones": {
+    "pumpkin": {
+     "position": [
+      {
+       "t": 0.0,
+       "v": [
+        0,
+        0.0,
+        0
+       ]
+      },
+      {
+       "t": 0.3,
+       "v": [
+        0,
+        0.212,
+        0
+       ]
+      },
+      {
+       "t": 0.6,
+       "v": [
+        0,
+        0.3,
+        0
+       ]
+      },
+      {
+       "t": 0.9,
+       "v": [
+        0,
+        0.212,
+        0
+       ]
+      },
+      {
+       "t": 1.2,
+       "v": [
+        0,
+        0.0,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "v": [
+        0,
+        -0.212,
+        0
+       ]
+      },
+      {
+       "t": 1.8,
+       "v": [
+        0,
+        -0.3,
+        0
+       ]
+      },
+      {
+       "t": 2.1,
+       "v": [
+        0,
+        -0.212,
+        0
+       ]
+      },
+      {
+       "t": 2.4,
+       "v": [
+        0,
+        -0.0,
+        0
+       ]
+      }
+     ],
+     "rotation": [
+      {
+       "t": 0.0,
+       "v": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "t": 0.3,
+       "v": [
+        0,
+        0,
+        1.061
+       ]
+      },
+      {
+       "t": 0.6,
+       "v": [
+        0,
+        0,
+        1.5
+       ]
+      },
+      {
+       "t": 0.9,
+       "v": [
+        0,
+        0,
+        1.061
+       ]
+      },
+      {
+       "t": 1.2,
+       "v": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "t": 1.5,
+       "v": [
+        0,
+        0,
+        -1.061
+       ]
+      },
+      {
+       "t": 1.8,
+       "v": [
+        0,
+        0,
+        -1.5
+       ]
+      },
+      {
+       "t": 2.1,
+       "v": [
+        0,
+        0,
+        -1.061
+       ]
+      },
+      {
+       "t": 2.4,
+       "v": [
+        0,
+        0,
+        -0.0
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "powers": [
+  {
+   "id": "candle",
+   "name": "Świeca w środku",
+   "trigger": "passive",
+   "effects": [
+    {
+     "type": "glow",
+     "color": "#FF9A1F",
+     "light": 13,
+     "outline": false
+    },
+    {
+     "type": "particles",
+     "particle": "minecraft:flame",
+     "count": 1,
+     "spread": 0.3,
+     "speed": 0.0,
+     "dy": 2.1
+    }
+   ]
+  },
+  {
+   "id": "boo",
+   "name": "Buu!",
+   "trigger": "sneak_x3",
+   "effects": [
+    {
+     "type": "particles",
+     "particle": "minecraft:soul",
+     "count": 24,
+     "spread": 0.7,
+     "speed": 0.0,
+     "dy": 1.5
+    },
+    {
+     "type": "particles",
+     "particle": "minecraft:smoke",
+     "count": 12,
+     "spread": 0.5,
+     "speed": 0.0,
+     "dy": 2.0
+    },
+    {
+     "type": "sound",
+     "sound": "minecraft:entity.ghast.ambient",
+     "volume": 0.4,
+     "pitch": 1.6
+    }
+   ],
+   "window": 1.5,
+   "cooldown": 30,
+   "message": "&6Buu!"
+  }
+ ]
+}

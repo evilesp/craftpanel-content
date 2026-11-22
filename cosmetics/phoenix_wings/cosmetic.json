@@ -1,0 +1,1570 @@
+{
+ "format": 1,
+ "id": "phoenix_wings",
+ "name": "Skrzydła feniksa",
+ "type": "wings",
+ "description": "Płomienne pióra przechodzące z czerwieni w złoto. Świecą, dają lot ślizgowy; podwójny skok – wzlot; przy niskim zdrowiu – odrodzenie z popiołów.",
+ "author": "CraftPanel",
+ "version": "3.0.0",
+ "tags": [
+  "feniks",
+  "ogień",
+  "skrzydła"
+ ],
+ "rarity": "legendary",
+ "icon": "minecraft:blaze_rod",
+ "fallbackItem": "minecraft:orange_concrete",
+ "free": false,
+ "scale": 1.0,
+ "textureSize": [
+  256,
+  256
+ ],
+ "attach": {
+  "anchor": "body",
+  "offset": [
+   0,
+   0,
+   0
+  ],
+  "hideForOwner": false
+ },
+ "bones": [
+  {
+   "id": "wing_l",
+   "parent": null,
+   "pivot": [
+    1.6,
+    21.5,
+    2.6
+   ],
+   "rotation": [
+    0,
+    -24,
+    14
+   ],
+   "elements": [
+    {
+     "from": [
+      1.6,
+      19.8,
+      2.6
+     ],
+     "to": [
+      15.6,
+      23.2,
+      3.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2,
+        2,
+        58,
+        16
+       ]
+      },
+      "south": {
+       "uv": [
+        60,
+        2,
+        116,
+        16
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       1.6,
+       21.5,
+       2.85
+      ],
+      "axis": "z",
+      "angle": 45
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      1.6,
+      19.8,
+      2.6
+     ],
+     "to": [
+      17.1,
+      23.2,
+      3.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        118,
+        2,
+        180,
+        16
+       ]
+      },
+      "south": {
+       "uv": [
+        182,
+        2,
+        244,
+        16
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       1.6,
+       21.5,
+       2.85
+      ],
+      "axis": "z",
+      "angle": 22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      1.6,
+      19.8,
+      2.6
+     ],
+     "to": [
+      17.6,
+      23.2,
+      3.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2,
+        18,
+        66,
+        32
+       ]
+      },
+      "south": {
+       "uv": [
+        68,
+        18,
+        132,
+        32
+       ]
+      }
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      1.6,
+      19.8,
+      2.6
+     ],
+     "to": [
+      16.1,
+      23.2,
+      3.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        134,
+        18,
+        192,
+        32
+       ]
+      },
+      "south": {
+       "uv": [
+        194,
+        18,
+        252,
+        32
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       1.6,
+       21.5,
+       2.85
+      ],
+      "axis": "z",
+      "angle": -22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      1.6,
+      19.9,
+      2.6
+     ],
+     "to": [
+      13.6,
+      23.1,
+      3.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2,
+        66,
+        50,
+        79
+       ]
+      },
+      "south": {
+       "uv": [
+        52,
+        66,
+        100,
+        79
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       1.6,
+       21.5,
+       2.85
+      ],
+      "axis": "z",
+      "angle": -45
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      1.6,
+      20.0,
+      2.68
+     ],
+     "to": [
+      12.1,
+      23.0,
+      3.18
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2,
+        81,
+        44,
+        93
+       ]
+      },
+      "south": {
+       "uv": [
+        46,
+        81,
+        88,
+        93
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       1.6,
+       21.5,
+       2.93
+      ],
+      "axis": "z",
+      "angle": 45
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      1.6,
+      20.0,
+      2.68
+     ],
+     "to": [
+      13.1,
+      23.0,
+      3.18
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        90,
+        81,
+        136,
+        93
+       ]
+      },
+      "south": {
+       "uv": [
+        138,
+        81,
+        184,
+        93
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       1.6,
+       21.5,
+       2.93
+      ],
+      "axis": "z",
+      "angle": 22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      1.6,
+      20.0,
+      2.68
+     ],
+     "to": [
+      13.6,
+      23.0,
+      3.18
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2,
+        95,
+        50,
+        107
+       ]
+      },
+      "south": {
+       "uv": [
+        52,
+        95,
+        100,
+        107
+       ]
+      }
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      1.6,
+      20.0,
+      2.68
+     ],
+     "to": [
+      12.1,
+      23.0,
+      3.18
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        102,
+        95,
+        144,
+        107
+       ]
+      },
+      "south": {
+       "uv": [
+        146,
+        95,
+        188,
+        107
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       1.6,
+       21.5,
+       2.93
+      ],
+      "axis": "z",
+      "angle": -22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      1.6,
+      20.2,
+      2.76
+     ],
+     "to": [
+      8.1,
+      22.8,
+      3.26
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        190,
+        123,
+        216,
+        133
+       ]
+      },
+      "south": {
+       "uv": [
+        218,
+        123,
+        244,
+        133
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       1.6,
+       21.5,
+       3.0100000000000002
+      ],
+      "axis": "z",
+      "angle": 22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      1.6,
+      20.2,
+      2.76
+     ],
+     "to": [
+      8.6,
+      22.8,
+      3.26
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2,
+        137,
+        30,
+        147
+       ]
+      },
+      "south": {
+       "uv": [
+        32,
+        137,
+        60,
+        147
+       ]
+      }
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      1.6,
+      20.2,
+      2.76
+     ],
+     "to": [
+      7.6,
+      22.8,
+      3.26
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        62,
+        137,
+        86,
+        147
+       ]
+      },
+      "south": {
+       "uv": [
+        88,
+        137,
+        112,
+        147
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       1.6,
+       21.5,
+       3.0100000000000002
+      ],
+      "axis": "z",
+      "angle": -22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    }
+   ]
+  },
+  {
+   "id": "wing_r",
+   "parent": null,
+   "pivot": [
+    -1.6,
+    21.5,
+    2.6
+   ],
+   "rotation": [
+    0,
+    24,
+    -14
+   ],
+   "elements": [
+    {
+     "from": [
+      -15.6,
+      19.8,
+      2.6
+     ],
+     "to": [
+      -1.6,
+      23.2,
+      3.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2,
+        34,
+        58,
+        48
+       ]
+      },
+      "south": {
+       "uv": [
+        60,
+        34,
+        116,
+        48
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       -1.6,
+       21.5,
+       2.85
+      ],
+      "axis": "z",
+      "angle": -45
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -17.1,
+      19.8,
+      2.6
+     ],
+     "to": [
+      -1.6,
+      23.2,
+      3.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        118,
+        34,
+        180,
+        48
+       ]
+      },
+      "south": {
+       "uv": [
+        182,
+        34,
+        244,
+        48
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       -1.6,
+       21.5,
+       2.85
+      ],
+      "axis": "z",
+      "angle": -22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -17.6,
+      19.8,
+      2.6
+     ],
+     "to": [
+      -1.6,
+      23.2,
+      3.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2,
+        50,
+        66,
+        64
+       ]
+      },
+      "south": {
+       "uv": [
+        68,
+        50,
+        132,
+        64
+       ]
+      }
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -16.1,
+      19.8,
+      2.6
+     ],
+     "to": [
+      -1.6,
+      23.2,
+      3.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        134,
+        50,
+        192,
+        64
+       ]
+      },
+      "south": {
+       "uv": [
+        194,
+        50,
+        252,
+        64
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       -1.6,
+       21.5,
+       2.85
+      ],
+      "axis": "z",
+      "angle": 22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -13.6,
+      19.9,
+      2.6
+     ],
+     "to": [
+      -1.6,
+      23.1,
+      3.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        102,
+        66,
+        150,
+        79
+       ]
+      },
+      "south": {
+       "uv": [
+        152,
+        66,
+        200,
+        79
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       -1.6,
+       21.5,
+       2.85
+      ],
+      "axis": "z",
+      "angle": 45
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -12.1,
+      20.0,
+      2.68
+     ],
+     "to": [
+      -1.6,
+      23.0,
+      3.18
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2,
+        109,
+        44,
+        121
+       ]
+      },
+      "south": {
+       "uv": [
+        46,
+        109,
+        88,
+        121
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       -1.6,
+       21.5,
+       2.93
+      ],
+      "axis": "z",
+      "angle": -45
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -13.1,
+      20.0,
+      2.68
+     ],
+     "to": [
+      -1.6,
+      23.0,
+      3.18
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        90,
+        109,
+        136,
+        121
+       ]
+      },
+      "south": {
+       "uv": [
+        138,
+        109,
+        184,
+        121
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       -1.6,
+       21.5,
+       2.93
+      ],
+      "axis": "z",
+      "angle": -22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -13.6,
+      20.0,
+      2.68
+     ],
+     "to": [
+      -1.6,
+      23.0,
+      3.18
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2,
+        123,
+        50,
+        135
+       ]
+      },
+      "south": {
+       "uv": [
+        52,
+        123,
+        100,
+        135
+       ]
+      }
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -12.1,
+      20.0,
+      2.68
+     ],
+     "to": [
+      -1.6,
+      23.0,
+      3.18
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        102,
+        123,
+        144,
+        135
+       ]
+      },
+      "south": {
+       "uv": [
+        146,
+        123,
+        188,
+        135
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       -1.6,
+       21.5,
+       2.93
+      ],
+      "axis": "z",
+      "angle": 22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -8.1,
+      20.2,
+      2.76
+     ],
+     "to": [
+      -1.6,
+      22.8,
+      3.26
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        114,
+        137,
+        140,
+        147
+       ]
+      },
+      "south": {
+       "uv": [
+        142,
+        137,
+        168,
+        147
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       -1.6,
+       21.5,
+       3.0100000000000002
+      ],
+      "axis": "z",
+      "angle": -22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -8.6,
+      20.2,
+      2.76
+     ],
+     "to": [
+      -1.6,
+      22.8,
+      3.26
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        170,
+        137,
+        198,
+        147
+       ]
+      },
+      "south": {
+       "uv": [
+        200,
+        137,
+        228,
+        147
+       ]
+      }
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    },
+    {
+     "from": [
+      -7.6,
+      20.2,
+      2.76
+     ],
+     "to": [
+      -1.6,
+      22.8,
+      3.26
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2,
+        149,
+        26,
+        159
+       ]
+      },
+      "south": {
+       "uv": [
+        28,
+        149,
+        52,
+        159
+       ]
+      }
+     },
+     "rotation": {
+      "origin": [
+       -1.6,
+       21.5,
+       3.0100000000000002
+      ],
+      "axis": "z",
+      "angle": 22.5
+     },
+     "shade": false,
+     "fallback": "minecraft:orange_concrete"
+    }
+   ]
+  }
+ ],
+ "animations": {
+  "idle": {
+   "length": 2.4,
+   "loop": true,
+   "bones": {
+    "wing_l": {
+     "rotation": [
+      {
+       "t": 0.0,
+       "v": [
+        0,
+        0.0,
+        0
+       ]
+      },
+      {
+       "t": 0.3,
+       "v": [
+        0,
+        7.071,
+        0
+       ]
+      },
+      {
+       "t": 0.6,
+       "v": [
+        0,
+        10.0,
+        0
+       ]
+      },
+      {
+       "t": 0.9,
+       "v": [
+        0,
+        7.071,
+        0
+       ]
+      },
+      {
+       "t": 1.2,
+       "v": [
+        0,
+        0.0,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "v": [
+        0,
+        -7.071,
+        0
+       ]
+      },
+      {
+       "t": 1.8,
+       "v": [
+        0,
+        -10.0,
+        0
+       ]
+      },
+      {
+       "t": 2.1,
+       "v": [
+        0,
+        -7.071,
+        0
+       ]
+      },
+      {
+       "t": 2.4,
+       "v": [
+        0,
+        -0.0,
+        0
+       ]
+      }
+     ]
+    },
+    "wing_r": {
+     "rotation": [
+      {
+       "t": 0.0,
+       "v": [
+        0,
+        0.0,
+        0
+       ]
+      },
+      {
+       "t": 0.3,
+       "v": [
+        0,
+        -7.071,
+        0
+       ]
+      },
+      {
+       "t": 0.6,
+       "v": [
+        0,
+        -10.0,
+        0
+       ]
+      },
+      {
+       "t": 0.9,
+       "v": [
+        0,
+        -7.071,
+        0
+       ]
+      },
+      {
+       "t": 1.2,
+       "v": [
+        0,
+        -0.0,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "v": [
+        0,
+        7.071,
+        0
+       ]
+      },
+      {
+       "t": 1.8,
+       "v": [
+        0,
+        10.0,
+        0
+       ]
+      },
+      {
+       "t": 2.1,
+       "v": [
+        0,
+        7.071,
+        0
+       ]
+      },
+      {
+       "t": 2.4,
+       "v": [
+        0,
+        0.0,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "walk": {
+   "length": 1.0,
+   "loop": true,
+   "bones": {
+    "wing_l": {
+     "rotation": [
+      {
+       "t": 0.0,
+       "v": [
+        0,
+        -6.0,
+        0
+       ]
+      },
+      {
+       "t": 0.125,
+       "v": [
+        0,
+        3.899,
+        0
+       ]
+      },
+      {
+       "t": 0.25,
+       "v": [
+        0,
+        8.0,
+        0
+       ]
+      },
+      {
+       "t": 0.375,
+       "v": [
+        0,
+        3.899,
+        0
+       ]
+      },
+      {
+       "t": 0.5,
+       "v": [
+        0,
+        -6.0,
+        0
+       ]
+      },
+      {
+       "t": 0.625,
+       "v": [
+        0,
+        -15.899,
+        0
+       ]
+      },
+      {
+       "t": 0.75,
+       "v": [
+        0,
+        -20.0,
+        0
+       ]
+      },
+      {
+       "t": 0.875,
+       "v": [
+        0,
+        -15.899,
+        0
+       ]
+      },
+      {
+       "t": 1.0,
+       "v": [
+        0,
+        -6.0,
+        0
+       ]
+      }
+     ]
+    },
+    "wing_r": {
+     "rotation": [
+      {
+       "t": 0.0,
+       "v": [
+        0,
+        6.0,
+        0
+       ]
+      },
+      {
+       "t": 0.125,
+       "v": [
+        0,
+        -3.899,
+        0
+       ]
+      },
+      {
+       "t": 0.25,
+       "v": [
+        0,
+        -8.0,
+        0
+       ]
+      },
+      {
+       "t": 0.375,
+       "v": [
+        0,
+        -3.899,
+        0
+       ]
+      },
+      {
+       "t": 0.5,
+       "v": [
+        0,
+        6.0,
+        0
+       ]
+      },
+      {
+       "t": 0.625,
+       "v": [
+        0,
+        15.899,
+        0
+       ]
+      },
+      {
+       "t": 0.75,
+       "v": [
+        0,
+        20.0,
+        0
+       ]
+      },
+      {
+       "t": 0.875,
+       "v": [
+        0,
+        15.899,
+        0
+       ]
+      },
+      {
+       "t": 1.0,
+       "v": [
+        0,
+        6.0,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "glide": {
+   "length": 0.8,
+   "loop": true,
+   "bones": {
+    "wing_l": {
+     "rotation": [
+      {
+       "t": 0.0,
+       "v": [
+        0,
+        24,
+        10.0
+       ]
+      },
+      {
+       "t": 0.1,
+       "v": [
+        0,
+        24,
+        12.828
+       ]
+      },
+      {
+       "t": 0.2,
+       "v": [
+        0,
+        24,
+        14.0
+       ]
+      },
+      {
+       "t": 0.3,
+       "v": [
+        0,
+        24,
+        12.828
+       ]
+      },
+      {
+       "t": 0.4,
+       "v": [
+        0,
+        24,
+        10.0
+       ]
+      },
+      {
+       "t": 0.5,
+       "v": [
+        0,
+        24,
+        7.172
+       ]
+      },
+      {
+       "t": 0.6,
+       "v": [
+        0,
+        24,
+        6.0
+       ]
+      },
+      {
+       "t": 0.7,
+       "v": [
+        0,
+        24,
+        7.172
+       ]
+      },
+      {
+       "t": 0.8,
+       "v": [
+        0,
+        24,
+        10.0
+       ]
+      }
+     ]
+    },
+    "wing_r": {
+     "rotation": [
+      {
+       "t": 0.0,
+       "v": [
+        0,
+        -24,
+        -10.0
+       ]
+      },
+      {
+       "t": 0.1,
+       "v": [
+        0,
+        -24,
+        -12.828
+       ]
+      },
+      {
+       "t": 0.2,
+       "v": [
+        0,
+        -24,
+        -14.0
+       ]
+      },
+      {
+       "t": 0.3,
+       "v": [
+        0,
+        -24,
+        -12.828
+       ]
+      },
+      {
+       "t": 0.4,
+       "v": [
+        0,
+        -24,
+        -10.0
+       ]
+      },
+      {
+       "t": 0.5,
+       "v": [
+        0,
+        -24,
+        -7.172
+       ]
+      },
+      {
+       "t": 0.6,
+       "v": [
+        0,
+        -24,
+        -6.0
+       ]
+      },
+      {
+       "t": 0.7,
+       "v": [
+        0,
+        -24,
+        -7.172
+       ]
+      },
+      {
+       "t": 0.8,
+       "v": [
+        0,
+        -24,
+        -10.0
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "powers": [
+  {
+   "id": "glide",
+   "name": "Lot ślizgowy",
+   "trigger": "passive",
+   "effects": [
+    {
+     "type": "glide",
+     "fallSpeed": 0.12,
+     "particle": "minecraft:flame"
+    },
+    {
+     "type": "glow",
+     "color": "#FF8A2A",
+     "light": 12,
+     "outline": false
+    }
+   ]
+  },
+  {
+   "id": "blaze_up",
+   "name": "Ognisty wzlot",
+   "trigger": "jump_x2",
+   "effects": [
+    {
+     "type": "launch",
+     "power": 0.5,
+     "up": 1.0
+    },
+    {
+     "type": "particles",
+     "particle": "minecraft:flame",
+     "count": 30,
+     "spread": 0.6,
+     "speed": 0.0,
+     "dy": 0.8
+    },
+    {
+     "type": "particles",
+     "particle": "minecraft:lava",
+     "count": 6,
+     "spread": 0.4,
+     "speed": 0.0,
+     "dy": 0.5
+    },
+    {
+     "type": "sound",
+     "sound": "minecraft:entity.blaze.shoot",
+     "volume": 0.7,
+     "pitch": 1.2
+    }
+   ],
+   "window": 0.7,
+   "cooldown": 10
+  },
+  {
+   "id": "rebirth",
+   "name": "Odrodzenie",
+   "trigger": "on_low_health",
+   "effects": [
+    {
+     "type": "potion",
+     "effect": "regeneration",
+     "amplifier": 1,
+     "particles": false
+    },
+    {
+     "type": "potion",
+     "effect": "fire_resistance",
+     "amplifier": 0,
+     "particles": false
+    },
+    {
+     "type": "heal",
+     "amount": 6,
+     "every": 0
+    },
+    {
+     "type": "particles",
+     "particle": "minecraft:flame",
+     "count": 60,
+     "spread": 0.9,
+     "speed": 0.0,
+     "dy": 1.2
+    },
+    {
+     "type": "sound",
+     "sound": "minecraft:item.totem.use",
+     "volume": 0.4,
+     "pitch": 1.4
+    }
+   ],
+   "seconds": 5,
+   "cooldown": 240,
+   "duration": 8,
+   "message": "&6Odradzasz się z popiołów!"
+  }
+ ]
+}

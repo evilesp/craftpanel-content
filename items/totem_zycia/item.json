@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "totem_zycia",
+  "name": "<gradient:#34d399:#eab308>Totem życia</gradient>",
+  "description": "Trzymany w drugiej ręce. Gdy zdrowie spada nisko, ratuje Cię leczeniem i regeneracją.",
+  "category": "przetrwanie",
+  "version": 1,
+  "author": "evilesp",
+  "material": "TOTEM_OF_UNDYING",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>Trzymaj w drugiej ręce.",
+    "<gray>Działa, gdy zdrowie spadnie poniżej 4 ❤.",
+    "",
+    "<dark_gray>▸ <yellow>Gdy dostajesz obrażenia<gray>: <white>Ratunek",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Ratunek",
+      "desc": "Poniżej 4 ❤: leczenie 3 ❤ i regeneracja przez 6 s (co 90 s)",
+      "trigger": "damaged",
+      "slot": "offhand",
+      "cooldown": 90,
+      "conditions": {
+        "health_below": 8
+      },
+      "message": "<green>✚ Totem życia ratuje Cię!",
+      "actions": [
+        {
+          "type": "heal",
+          "amount": 6
+        },
+        {
+          "type": "potion_effect",
+          "effect": "regeneration",
+          "seconds": 6,
+          "amplifier": 1
+        },
+        {
+          "type": "particle",
+          "particle": "totem_of_undying",
+          "count": 40,
+          "spread": 0.5,
+          "speed": 0.2,
+          "at": "self",
+          "offset_y": 1
+        },
+        {
+          "type": "sound",
+          "sound": "item.totem.use",
+          "volume": 0.8,
+          "pitch": 1.0
+        }
+      ]
+    }
+  ]
+}

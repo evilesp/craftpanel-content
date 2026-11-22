@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "miecz_plomieni",
+  "name": "<gradient:#ff7a1a:#ff2d2d>Miecz płomieni</gradient>",
+  "description": "Ostrze, które podpala wrogów. Ognista fala wokół Ciebie pali wszystkich w pobliżu.",
+  "category": "walka",
+  "version": 1,
+  "author": "evilesp",
+  "material": "DIAMOND_SWORD",
+  "model_type": "handheld",
+  "glint": true,
+  "max_stack": 1,
+  "attributes": [
+    {
+      "attribute": "attack_damage",
+      "amount": 1,
+      "operation": "add_value",
+      "slot": "mainhand"
+    }
+  ],
+  "lore": [
+    "<gray>Trafiony wróg płonie przez kilka sekund.",
+    "<gray>PPM: ognista fala (obszar 4 bloki).",
+    "",
+    "<dark_gray>▸ <yellow>Uderzenie<gray>: <white>Płomień",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Ognista fala",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Płomień",
+      "desc": "Podpala trafionego potwora na 5 s",
+      "trigger": "hit_entity",
+      "actions": [
+        {
+          "type": "set_fire",
+          "target": "target",
+          "seconds": 5
+        },
+        {
+          "type": "particle",
+          "particle": "flame",
+          "count": 15,
+          "spread": 0.3,
+          "speed": 0.02,
+          "at": "target",
+          "offset_y": 1
+        },
+        {
+          "type": "sound",
+          "sound": "item.firecharge.use",
+          "volume": 0.6,
+          "pitch": 1.2,
+          "at": "target"
+        }
+      ]
+    },
+    {
+      "name": "Ognista fala",
+      "desc": "Rani i podpala potwory w promieniu 4 bloków (gracze bezpieczni)",
+      "trigger": "right_click",
+      "cooldown": 10,
+      "cost": {
+        "hunger": 2
+      },
+      "cancel": true,
+      "message": "<gold>🔥 Ognista fala!",
+      "actions": [
+        {
+          "type": "damage",
+          "target": "area",
+          "radius": 4,
+          "amount": 6,
+          "at": "self"
+        },
+        {
+          "type": "set_fire",
+          "target": "area",
+          "radius": 4,
+          "seconds": 6,
+          "at": "self"
+        },
+        {
+          "type": "particle",
+          "particle": "flame",
+          "count": 80,
+          "spread": 1.4,
+          "speed": 0.08,
+          "at": "eye"
+        },
+        {
+          "type": "sound",
+          "sound": "entity.blaze.shoot",
+          "volume": 0.9,
+          "pitch": 0.8
+        }
+      ]
+    }
+  ]
+}

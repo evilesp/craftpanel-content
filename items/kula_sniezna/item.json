@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "kula_sniezna",
+  "name": "<gradient:#e0f2fe:#7dd3fc>Kula śnieżna</gradient>",
+  "description": "Śnieżka, która rozpryskuje się w puch: trafia wszystko w małym obszarze.",
+  "category": "walka",
+  "version": 1,
+  "author": "evilesp",
+  "material": "SNOWBALL",
+  "model_type": "generated",
+  "max_stack": 16,
+  "lore": [
+    "<gray>PPM: rzuć śnieżką.",
+    "<gray>Po trafieniu rani potwory wokół.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Rzut",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Rzut",
+      "desc": "Śnieżka – po trafieniu niewielki wybuch puchu",
+      "trigger": "right_click",
+      "cooldown": 1.5,
+      "cost": {
+        "hunger": 1
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "summon_projectile",
+          "projectile": "snowball",
+          "speed": 1.6,
+          "trail": "snowflake",
+          "on_land": [
+            {
+              "type": "damage",
+              "target": "area",
+              "radius": 2.5,
+              "amount": 3,
+              "at": "hit"
+            },
+            {
+              "type": "particle",
+              "particle": "snowflake",
+              "count": 30,
+              "spread": 0.8,
+              "speed": 0.1,
+              "at": "hit"
+            },
+            {
+              "type": "sound",
+              "sound": "entity.snow_golem.death",
+              "volume": 0.6,
+              "pitch": 1.4,
+              "at": "hit"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

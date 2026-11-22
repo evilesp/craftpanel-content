@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "kompas_portali",
+  "name": "<gradient:#c4b5fd:#7c3aed>Kompas portali</gradient>",
+  "description": "Wskazuje najbliższy zrujnowany portal w pobliżu i pokazuje odległość oraz kierunek.",
+  "category": "podróż",
+  "version": 1,
+  "author": "evilesp",
+  "material": "COMPASS",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: namierz portal w promieniu 32 chunków.",
+    "<gray>Wynik widzisz na pasku akcji.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Namierz portal",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Namierz portal",
+      "desc": "Szuka najbliższego zrujnowanego portalu (promień 32 chunków)",
+      "trigger": "right_click",
+      "cooldown": 5,
+      "cancel": true,
+      "actions": [
+        {
+          "type": "locate_portal",
+          "structure": "ruined_portal",
+          "radius_chunks": 32
+        }
+      ]
+    }
+  ]
+}

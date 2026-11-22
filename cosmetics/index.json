@@ -415,6 +415,624 @@
    ]
   },
   {
+   "id": "ice_crown",
+   "name": "Korona lodu",
+   "type": "hat",
+   "description": "Korona z lodowych sopli i szafirowego klejnotu. Delikatnie świeci i prószy śniegiem; 2x kucnięcie – zamieć (efekt).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "lód",
+    "korona",
+    "zima"
+   ],
+   "rarity": "epic",
+   "preview": "ice_crown/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "knight_helm",
+   "name": "Hełm rycerza",
+   "type": "hat",
+   "description": "Stalowy hełm z wizjerem, złotym pasem i czerwonym pióropuszem. Zestaw: Rycerz. Gdy zdrowie spada – hartowanie (leczenie).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "rycerz",
+    "zestaw:rycerz"
+   ],
+   "rarity": "rare",
+   "preview": "knight_helm/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "top_hat",
+   "name": "Cylinder",
+   "type": "hat",
+   "description": "Elegancki cylinder z czerwoną wstęgą i złotą klamrą. Pasywnie daje szczęście; 2x kucnięcie – magiczna sztuczka (efekt).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "elegancja",
+    "magik"
+   ],
+   "rarity": "rare",
+   "preview": "top_hat/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "santa_hat",
+   "name": "Czapka Mikołaja",
+   "type": "hat",
+   "description": "Świąteczna czapka z puszystym pomponem. Sypie śniegiem; 2x kucnięcie – „Ho ho ho!”. Edycja sezonowa: święta.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "święta",
+    "sezonowe"
+   ],
+   "rarity": "rare",
+   "preview": "santa_hat/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "cat_ears",
+   "name": "Kocie uszy",
+   "type": "hat",
+   "description": "Opaska z miękkimi kocimi uszkami, które strzygą. Zestaw: Kotek (z ogonem). Pasywnie nocne widzenie; 2x kucnięcie – miau.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "kot",
+    "zestaw:kotek",
+    "zwierzę"
+   ],
+   "rarity": "common",
+   "preview": "cat_ears/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "bunny_ears",
+   "name": "Króliczek",
+   "type": "hat",
+   "description": "Długie, opadające uszka z różowym wnętrzem i miękką animacją. Pasywnie wyższe skoki; 2x kucnięcie – marchewkowy zryw.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "królik",
+    "wielkanoc",
+    "zwierzę"
+   ],
+   "rarity": "common",
+   "preview": "bunny_ears/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "anon_mask",
+   "name": "Maska anonima",
+   "type": "face",
+   "description": "Biała maska z cienkim uśmiechem i wąsem. 3x kucnięcie – anonimowość (niewidzialność 8 s).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "maska",
+    "hacker"
+   ],
+   "rarity": "epic",
+   "preview": "anon_mask/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "pirate_hat",
+   "name": "Kapelusz pirata",
+   "type": "hat",
+   "description": "Trójgraniasty kapelusz ze złotą lamówką i czaszką. Zestaw: Pirat. Pasywnie łaska delfina (szybsze pływanie).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "pirat",
+    "zestaw:pirat"
+   ],
+   "rarity": "rare",
+   "preview": "pirate_hat/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "eyepatch",
+   "name": "Przepaska na oko",
+   "type": "face",
+   "description": "Skórzana przepaska z ściegiem. Zestaw: Pirat. 2x kucnięcie – nocne widzenie na 25 s.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "pirat",
+    "zestaw:pirat",
+    "twarz"
+   ],
+   "rarity": "common",
+   "preview": "eyepatch/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "viking_helm",
+   "name": "Hełm wikinga",
+   "type": "hat",
+   "description": "Żelazny hełm z nosalem i zakręconymi rogami. Gdy oberwiesz – szał bojowy (pośpiech).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "wiking",
+    "zestaw:wiking"
+   ],
+   "rarity": "rare",
+   "preview": "viking_helm/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "astronaut_helmet",
+   "name": "Hełm kosmonauty",
+   "type": "hat",
+   "description": "Biały hełm ze złotym wizjerem, antenką i migającymi lampkami. Zestaw: Kosmonauta. Oddychanie pod wodą; podwójny skok – niska grawitacja.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "kosmos",
+    "zestaw:kosmonauta"
+   ],
+   "rarity": "epic",
+   "preview": "astronaut_helmet/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "pumpkin_head",
+   "name": "Dyniogłowy",
+   "type": "hat",
+   "description": "Wydrążona dynia ze świecą w środku. Świeci w ciemności. Edycja sezonowa: Halloween.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "halloween",
+    "sezonowe"
+   ],
+   "rarity": "rare",
+   "preview": "pumpkin_head/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "flower_crown",
+   "name": "Wianek z kwiatów",
+   "type": "hat",
+   "description": "Kolorowy wianek z polnych kwiatów. Edycja sezonowa: lato/wiosna. 2x kucnięcie – błogosławieństwo (leczenie).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "lato",
+    "sezonowe",
+    "kwiaty"
+   ],
+   "rarity": "rare",
+   "preview": "flower_crown/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "straw_hat",
+   "name": "Słomkowy kapelusz",
+   "type": "hat",
+   "description": "Szerokoskrajny kapelusz plażowy z niebieską wstążką. Edycja sezonowa: lato. Lekki pośpiech i wakacyjny nastrój.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "lato",
+    "sezonowe",
+    "plaża"
+   ],
+   "rarity": "common",
+   "preview": "straw_hat/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "unicorn_horn",
+   "name": "Róg jednorożca",
+   "type": "hat",
+   "description": "Spiralny, opalizujący róg z tęczową grzywką. Brokat w powietrzu; 2x kucnięcie – magiczny róg leczy.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "jednorożec",
+    "magia",
+    "tęcza"
+   ],
+   "rarity": "epic",
+   "preview": "unicorn_horn/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "phoenix_wings",
+   "name": "Skrzydła feniksa",
+   "type": "wings",
+   "description": "Płomienne pióra przechodzące z czerwieni w złoto. Świecą, dają lot ślizgowy; podwójny skok – wzlot; przy niskim zdrowiu – odrodzenie z popiołów.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "feniks",
+    "ogień",
+    "skrzydła"
+   ],
+   "rarity": "legendary",
+   "preview": "phoenix_wings/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "crystal_wings",
+   "name": "Skrzydła krystaliczne",
+   "type": "wings",
+   "description": "Lodowo-fioletowe, półprzezroczyste kryształowe pióra z odblaskami. Świecą; lot ślizgowy, podwójny skok – pryzmat.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "kryształ",
+    "skrzydła"
+   ],
+   "rarity": "epic",
+   "preview": "crystal_wings/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "cyber_wings",
+   "name": "Skrzydła cyber",
+   "type": "wings",
+   "description": "Metalowe panele z neonowym cyjanowym obrysem. Lot ślizgowy; podwójny skok – turbo; start sprintu – przeciążenie (szybkość).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "cyber",
+    "skrzydła",
+    "technika"
+   ],
+   "rarity": "epic",
+   "preview": "cyber_wings/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "bat_wings",
+   "name": "Skrzydła nietoperza",
+   "type": "wings",
+   "description": "Błoniaste skrzydła o szponiastych palcach. Pasywnie nocne widzenie i lot ślizgowy; podwójny skok – pisk i wzlot.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "nietoperz",
+    "skrzydła",
+    "halloween"
+   ],
+   "rarity": "rare",
+   "preview": "bat_wings/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "king_cloak",
+   "name": "Płaszcz króla",
+   "type": "back",
+   "description": "Purpurowy płaszcz z gronostajowym kołnierzem, złotą lamówką i herbem z koroną. 2x kucnięcie – królewski dekret (leczenie), start sprintu – fanfary.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "król",
+    "peleryna",
+    "zestaw:król"
+   ],
+   "rarity": "legendary",
+   "preview": "king_cloak/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "knight_cape",
+   "name": "Peleryna i tarcza rycerza",
+   "type": "back",
+   "description": "Szkarłatna peleryna z tarczą heraldyczną na plecach. Zestaw: Rycerz. Przy niskim zdrowiu – drugi oddech (leczenie).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "rycerz",
+    "zestaw:rycerz",
+    "peleryna"
+   ],
+   "rarity": "rare",
+   "preview": "knight_cape/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "astronaut_pack",
+   "name": "Plecak kosmonauty",
+   "type": "back",
+   "description": "Plecak podtrzymywania życia z dyszami i migającymi lampkami. Zestaw: Kosmonauta. Oddychanie pod wodą; podwójny skok – dysze (krótki wzlot + łagodne lądowanie).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "kosmos",
+    "zestaw:kosmonauta",
+    "plecak"
+   ],
+   "rarity": "epic",
+   "preview": "astronaut_pack/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "snowboard",
+   "name": "Deska snowboardowa",
+   "type": "back",
+   "description": "Deska z błyskawicą zarzucona na plecy. Zima: start sprintu – zjazd (szybkość), podwójny skok – trik w powietrzu.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "zima",
+    "sport",
+    "sezonowe"
+   ],
+   "rarity": "rare",
+   "preview": "snowboard/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "ninja_scarf",
+   "name": "Szal ninja",
+   "type": "back",
+   "description": "Czerwony szal z długimi, łopoczącymi końcami. Zestaw: Ninja (z maską). Start sprintu – cichy bieg; 2x kucnięcie – skok ninja.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "ninja",
+    "zestaw:ninja",
+    "szal"
+   ],
+   "rarity": "rare",
+   "preview": "ninja_scarf/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "devil_tail",
+   "name": "Diabelski ogon",
+   "type": "tail",
+   "description": "Ogon zakończony grotem. Zestaw: Diabeł (z rogami). Po trafieniu iskrzy; 2x kucnięcie – bicz piekieł (efekt).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "demon",
+    "zestaw:diabeł",
+    "ogon"
+   ],
+   "rarity": "rare",
+   "preview": "devil_tail/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "cat_tail",
+   "name": "Kocie ogon",
+   "type": "tail",
+   "description": "Wygięty kocie ogon z jasną końcówką. Zestaw: Kotek (z uszami). 2x kucnięcie – kocia zwinność (wyższe skoki).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "kot",
+    "zestaw:kotek",
+    "ogon"
+   ],
+   "rarity": "common",
+   "preview": "cat_tail/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "rainbow_aura",
+   "name": "Aura tęczy",
+   "type": "aura",
+   "description": "Siedmiobarwny łuk tęczy za plecami i wirujące kolorowe iskry u stóp. Świecące kolory; start sprintu – tęczowy pęd.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "tęcza",
+    "aura",
+    "kolory"
+   ],
+   "rarity": "epic",
+   "preview": "rainbow_aura/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "sakura_aura",
+   "name": "Płatki sakury",
+   "type": "aura",
+   "description": "Wirujące różowe płatki kwitnącej wiśni na trzech wysokościach. Spokój wiśni: bezruch 6 s – regeneracja.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "sakura",
+    "wiosna",
+    "sezonowe"
+   ],
+   "rarity": "rare",
+   "preview": "sakura_aura/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "lightning_aura",
+   "name": "Aura piorunów",
+   "type": "aura",
+   "description": "Trzaskające błyskawice wirujące wokół gracza (tylko efekt, bez obrażeń). Świeci; start sprintu – przypływ mocy.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "burza",
+    "elektryczność",
+    "aura"
+   ],
+   "rarity": "epic",
+   "preview": "lightning_aura/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "galaxy_aura",
+   "name": "Aura galaktyki",
+   "type": "aura",
+   "description": "Spiralna galaktyka pod stopami, orbitujące gwiazdy i pierścieniowa planeta. Świeci; 3x kucnięcie – supernowa (efekt).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "kosmos",
+    "galaktyka",
+    "aura"
+   ],
+   "rarity": "legendary",
+   "preview": "galaxy_aura/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "snowflake_aura",
+   "name": "Śnieżynki",
+   "type": "aura",
+   "description": "Kryształowe, sześcioramienne śnieżynki krążące wokół ciebie. Zimowa edycja sezonowa; 2x kucnięcie – mroźny oddech (efekt).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "zima",
+    "sezonowe",
+    "śnieg"
+   ],
+   "rarity": "rare",
+   "preview": "snowflake_aura/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "shadow_aura",
+   "name": "Aura cieni",
+   "type": "aura",
+   "description": "Czarno-fioletowe wstęgi cienia i czerwone oczy w mroku. Po trafieniu – ucieczka w cień (szybkość); 3x kucnięcie – rozpłynięcie (niewidzialność 6 s).",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "cień",
+    "mrok",
+    "aura"
+   ],
+   "rarity": "epic",
+   "preview": "shadow_aura/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
+   "id": "arcane_orb",
+   "name": "Kula arkanów",
+   "type": "aura",
+   "description": "Unosząca się przy ramieniu kula many z obracającymi się złotymi pierścieniami. Zestaw: Mag. Przy niskim zdrowiu – zaklęcie ochronne.",
+   "author": "CraftPanel",
+   "version": "3.0.0",
+   "tags": [
+    "magia",
+    "zestaw:mag",
+    "aura"
+   ],
+   "rarity": "epic",
+   "preview": "arcane_orb/preview.png",
+   "files": [
+    "cosmetic.json",
+    "texture.png"
+   ]
+  },
+  {
    "id": "dog_brown",
    "name": "Piesek",
    "type": "pet",

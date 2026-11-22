@@ -1,0 +1,396 @@
+{
+ "format": 1,
+ "id": "anon_mask",
+ "name": "Maska anonima",
+ "type": "face",
+ "description": "Biała maska z cienkim uśmiechem i wąsem. 3x kucnięcie – anonimowość (niewidzialność 8 s).",
+ "author": "CraftPanel",
+ "version": "3.0.0",
+ "tags": [
+  "maska",
+  "hacker"
+ ],
+ "rarity": "epic",
+ "icon": "minecraft:paper",
+ "fallbackItem": "minecraft:white_concrete",
+ "free": false,
+ "scale": 1.0,
+ "textureSize": [
+  256,
+  128
+ ],
+ "attach": {
+  "anchor": "head",
+  "offset": [
+   0,
+   0,
+   0
+  ],
+  "hideForOwner": true
+ },
+ "bones": [
+  {
+   "id": "mask",
+   "parent": null,
+   "pivot": [
+    0,
+    26,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "elements": [
+    {
+     "from": [
+      -3.95,
+      22.4,
+      -4.5
+     ],
+     "to": [
+      3.95,
+      30.0,
+      -3.95
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        167,
+        3,
+        207,
+        41
+       ]
+      },
+      "south": {
+       "uv": [
+        210,
+        3,
+        250,
+        41
+       ]
+      },
+      "east": {
+       "uv": [
+        164,
+        3,
+        167,
+        41
+       ]
+      },
+      "west": {
+       "uv": [
+        207,
+        3,
+        210,
+        41
+       ]
+      },
+      "up": {
+       "uv": [
+        167,
+        0,
+        207,
+        3
+       ]
+      },
+      "down": {
+       "uv": [
+        207,
+        0,
+        247,
+        3
+       ]
+      }
+     },
+     "fallback": "minecraft:white_concrete"
+    },
+    {
+     "from": [
+      -4.15,
+      26.4,
+      -4.15
+     ],
+     "to": [
+      4.15,
+      27.3,
+      -3.95
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        1,
+        46,
+        43,
+        51
+       ]
+      },
+      "south": {
+       "uv": [
+        44,
+        46,
+        86,
+        51
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        46,
+        1,
+        51
+       ]
+      },
+      "west": {
+       "uv": [
+        43,
+        46,
+        44,
+        51
+       ]
+      },
+      "up": {
+       "uv": [
+        1,
+        45,
+        43,
+        46
+       ]
+      },
+      "down": {
+       "uv": [
+        43,
+        45,
+        85,
+        46
+       ]
+      }
+     },
+     "fallback": false
+    },
+    {
+     "from": [
+      -4.15,
+      26.4,
+      3.95
+     ],
+     "to": [
+      4.15,
+      27.3,
+      4.15
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        87,
+        46,
+        129,
+        51
+       ]
+      },
+      "south": {
+       "uv": [
+        130,
+        46,
+        172,
+        51
+       ]
+      },
+      "east": {
+       "uv": [
+        86,
+        46,
+        87,
+        51
+       ]
+      },
+      "west": {
+       "uv": [
+        129,
+        46,
+        130,
+        51
+       ]
+      },
+      "up": {
+       "uv": [
+        87,
+        45,
+        129,
+        46
+       ]
+      },
+      "down": {
+       "uv": [
+        129,
+        45,
+        171,
+        46
+       ]
+      }
+     },
+     "fallback": false
+    },
+    {
+     "from": [
+      -4.15,
+      26.4,
+      -3.95
+     ],
+     "to": [
+      -3.95,
+      27.3,
+      3.95
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        40,
+        40,
+        41,
+        45
+       ]
+      },
+      "south": {
+       "uv": [
+        81,
+        40,
+        82,
+        45
+       ]
+      },
+      "east": {
+       "uv": [
+        0,
+        40,
+        40,
+        45
+       ]
+      },
+      "west": {
+       "uv": [
+        41,
+        40,
+        81,
+        45
+       ]
+      },
+      "up": {
+       "uv": [
+        40,
+        0,
+        41,
+        40
+       ]
+      },
+      "down": {
+       "uv": [
+        41,
+        0,
+        42,
+        40
+       ]
+      }
+     },
+     "fallback": false
+    },
+    {
+     "from": [
+      3.95,
+      26.4,
+      -3.95
+     ],
+     "to": [
+      4.15,
+      27.3,
+      3.95
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        122,
+        40,
+        123,
+        45
+       ]
+      },
+      "south": {
+       "uv": [
+        163,
+        40,
+        164,
+        45
+       ]
+      },
+      "east": {
+       "uv": [
+        82,
+        40,
+        122,
+        45
+       ]
+      },
+      "west": {
+       "uv": [
+        123,
+        40,
+        163,
+        45
+       ]
+      },
+      "up": {
+       "uv": [
+        122,
+        0,
+        123,
+        40
+       ]
+      },
+      "down": {
+       "uv": [
+        123,
+        0,
+        124,
+        40
+       ]
+      }
+     },
+     "fallback": false
+    }
+   ]
+  }
+ ],
+ "animations": {},
+ "powers": [
+  {
+   "id": "anonymous",
+   "name": "Anonimowość",
+   "trigger": "sneak_x3",
+   "effects": [
+    {
+     "type": "invisibility",
+     "mode": "full"
+    },
+    {
+     "type": "particles",
+     "particle": "minecraft:large_smoke",
+     "count": 24,
+     "spread": 0.5,
+     "speed": 0.0,
+     "dy": 1.3
+    },
+    {
+     "type": "sound",
+     "sound": "minecraft:entity.enderman.teleport",
+     "volume": 0.4,
+     "pitch": 1.4
+    }
+   ],
+   "window": 1.5,
+   "cooldown": 60,
+   "duration": 8,
+   "message": "&7Jesteśmy legionem… &8(8 s)"
+  }
+ ]
+}

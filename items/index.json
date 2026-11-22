@@ -288,6 +288,291 @@
         "PPM: Przywołanie"
       ],
       "size": 1719
+    },
+    {
+      "id": "miecz_plomieni",
+      "name": "Miecz płomieni",
+      "description": "Ostrze, które podpala wrogów. Ognista fala wokół Ciebie pali wszystkich w pobliżu.",
+      "category": "walka",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/miecz_plomieni/texture.png",
+      "material": "DIAMOND_SWORD",
+      "abilities": [
+        "Uderzenie: Płomień",
+        "PPM: Ognista fala"
+      ],
+      "size": 2692
+    },
+    {
+      "id": "luk_wybuchowy",
+      "name": "Łuk wybuchowy",
+      "description": "Strzały wybuchają w miejscu trafienia. Ranią potwory, ale nie niszczą bloków ani nie krzywdzą graczy.",
+      "category": "walka",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/luk_wybuchowy/texture.png",
+      "material": "BOW",
+      "abilities": [
+        "Trafienie pocisku: Wybuch strzały"
+      ],
+      "size": 1699
+    },
+    {
+      "id": "rozdzka_teleportacji",
+      "name": "Różdżka teleportacji",
+      "description": "Skok w miejsce, na które patrzysz. Zwykły PPM – daleki skok, kucnięcie + PPM – krótki.",
+      "category": "magia",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/rozdzka_teleportacji/texture.png",
+      "material": "END_ROD",
+      "abilities": [
+        "PPM: Teleport",
+        "PPM: Krótki skok"
+      ],
+      "size": 1728
+    },
+    {
+      "id": "hak_linowy",
+      "name": "Hak linowy",
+      "description": "Hak zaczepia się o ścianę lub stwora i ciągnie Cię ku niemu. Zwiedzanie jaskiń bez schodów.",
+      "category": "mobilność",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/hak_linowy/texture.png",
+      "material": "FISHING_ROD",
+      "abilities": [
+        "PPM: Hak"
+      ],
+      "size": 1466
+    },
+    {
+      "id": "buty_nieba",
+      "name": "Buty nieba",
+      "description": "Lekkie buty z lotnymi skrzydełkami: w powietrzu kucnij, by odbić się w górę. Upadki z wysoka nie bolą.",
+      "category": "mobilność",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/buty_nieba/texture.png",
+      "material": "LEATHER_BOOTS",
+      "abilities": [
+        "Kucnięcie: Podskok nieba",
+        "Gdy dostajesz obrażenia: Miękkie lądowanie"
+      ],
+      "size": 2362
+    },
+    {
+      "id": "kula_sniezna",
+      "name": "Kula śnieżna",
+      "description": "Śnieżka, która rozpryskuje się w puch: trafia wszystko w małym obszarze.",
+      "category": "walka",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/kula_sniezna/texture.png",
+      "material": "SNOWBALL",
+      "abilities": [
+        "PPM: Rzut"
+      ],
+      "size": 1754
+    },
+    {
+      "id": "miotla",
+      "name": "Miotła",
+      "description": "Stara miotła z bardzo dobrym wiatrem. Na chwilę pozwala latać.",
+      "category": "mobilność",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/miotla/texture.png",
+      "material": "STICK",
+      "abilities": [
+        "PPM: Lot na miotle"
+      ],
+      "size": 1262
+    },
+    {
+      "id": "kosa_zniwiarza",
+      "name": "Kosa żniwiarza",
+      "description": "Szeroki zamach rani wszystko przed Tobą, a PPM zbiera dojrzałe rośliny z pola.",
+      "category": "narzędzia",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/kosa_zniwiarza/texture.png",
+      "material": "IRON_HOE",
+      "abilities": [
+        "Uderzenie: Zamach",
+        "PPM: Żniwa"
+      ],
+      "size": 1768
+    },
+    {
+      "id": "totem_zycia",
+      "name": "Totem życia",
+      "description": "Trzymany w drugiej ręce. Gdy zdrowie spada nisko, ratuje Cię leczeniem i regeneracją.",
+      "category": "przetrwanie",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/totem_zycia/texture.png",
+      "material": "TOTEM_OF_UNDYING",
+      "abilities": [
+        "Gdy dostajesz obrażenia: Ratunek"
+      ],
+      "size": 1891
+    },
+    {
+      "id": "mur_lodu",
+      "name": "Mur lodu",
+      "description": "Stawia przed Tobą lodową ścianę, która po kilkunastu sekundach znika bez śladu.",
+      "category": "magia",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/mur_lodu/texture.png",
+      "material": "BLUE_ICE",
+      "abilities": [
+        "PPM: Mur"
+      ],
+      "size": 1515
+    },
+    {
+      "id": "rozdzka_leczenia",
+      "name": "Różdżka leczenia",
+      "description": "Zielony krąg leczy Ciebie i graczy w pobliżu. Wrogowie zostają nietknięci.",
+      "category": "przetrwanie",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/rozdzka_leczenia/texture.png",
+      "material": "AMETHYST_SHARD",
+      "abilities": [
+        "PPM: Krąg leczenia"
+      ],
+      "size": 1352
+    },
+    {
+      "id": "sztylet_cienia",
+      "name": "Sztylet cienia",
+      "description": "Cios z ukrycia zadaje dodatkowe obrażenia; kucnięcie + PPM rozpływa w cieniu na kilka sekund.",
+      "category": "walka",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/sztylet_cienia/texture.png",
+      "material": "NETHERITE_SWORD",
+      "abilities": [
+        "Uderzenie: Cios z ukrycia",
+        "PPM: Cień"
+      ],
+      "size": 2449
+    },
+    {
+      "id": "laska_wiatru",
+      "name": "Laska wiatru",
+      "description": "Wypuszcza ładunek wiatru, który odpycha i unosi cele. Idealna do strącania wrogów z klifów.",
+      "category": "magia",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/laska_wiatru/texture.png",
+      "material": "BREEZE_ROD",
+      "abilities": [
+        "PPM: Podmuch"
+      ],
+      "size": 1239
+    },
+    {
+      "id": "kula_magmy",
+      "name": "Kula magmy",
+      "description": "Rzucona kula magmy wybucha ogniem tam, gdzie upadnie. Ogień nie rozprzestrzenia się na bloki.",
+      "category": "walka",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/kula_magmy/texture.png",
+      "material": "MAGMA_CREAM",
+      "abilities": [
+        "PPM: Ognista kula"
+      ],
+      "size": 2023
+    },
+    {
+      "id": "pierscien_szybkosci",
+      "name": "Pierścień szybkości",
+      "description": "Złoty pierścień w drugiej ręce. Daje krótką szybkość, dopóki go trzymasz.",
+      "category": "mobilność",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/pierscien_szybkosci/texture.png",
+      "material": "GOLD_NUGGET",
+      "abilities": [
+        "Pasywnie: Szybkość"
+      ],
+      "size": 1270
+    },
+    {
+      "id": "pierscien_zaru",
+      "name": "Pierścień żaru",
+      "description": "Czerwony pierścień chroni przed ogniem i lawą. Trzymany w drugiej ręce.",
+      "category": "przetrwanie",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/pierscien_zaru/texture.png",
+      "material": "BLAZE_POWDER",
+      "abilities": [
+        "Pasywnie: Odporność na ogień"
+      ],
+      "size": 1302
+    },
+    {
+      "id": "kilof_zyly",
+      "name": "Kilof żyły",
+      "description": "Wykopuje całą żyłę rudy naraz – do 16 bloków połączonych ze sobą.",
+      "category": "narzędzia",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/kilof_zyly/texture.png",
+      "material": "DIAMOND_PICKAXE",
+      "abilities": [
+        "Ścinanie: Żyła"
+      ],
+      "size": 1490
+    },
+    {
+      "id": "zwoj_powrotu",
+      "name": "Zwój powrotu",
+      "description": "Magiczny zwój przenosi Cię do punktu startu (łóżka, a bez niego – spawnu świata).",
+      "category": "podróż",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/zwoj_powrotu/texture.png",
+      "material": "PAPER",
+      "abilities": [
+        "PPM: Powrót"
+      ],
+      "size": 1216
+    },
+    {
+      "id": "pioro_feniksa",
+      "name": "Pióro feniksa",
+      "description": "Pióro, które wyrzuca w górę i chroni przed ogniem. Płonące ślady znikają tuż za Tobą.",
+      "category": "mobilność",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/pioro_feniksa/texture.png",
+      "material": "FEATHER",
+      "abilities": [
+        "PPM: Lot feniksa"
+      ],
+      "size": 1730
+    },
+    {
+      "id": "kompas_portali",
+      "name": "Kompas portali",
+      "description": "Wskazuje najbliższy zrujnowany portal w pobliżu i pokazuje odległość oraz kierunek.",
+      "category": "podróż",
+      "version": 1,
+      "author": "evilesp",
+      "icon": "items/kompas_portali/texture.png",
+      "material": "COMPASS",
+      "abilities": [
+        "PPM: Namierz portal"
+      ],
+      "size": 1320
     }
   ]
 }

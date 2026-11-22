@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "hak_linowy",
+  "name": "<gradient:#d6d3d1:#78716c>Hak linowy</gradient>",
+  "description": "Hak zaczepia się o ścianę lub stwora i ciągnie Cię ku niemu. Zwiedzanie jaskiń bez schodów.",
+  "category": "mobilność",
+  "version": 1,
+  "author": "evilesp",
+  "material": "FISHING_ROD",
+  "model_type": "generated",
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: wystrzel hak (do 24 bloków).",
+    "<gray>Trafiony stwór zostaje przyciągnięty do Ciebie.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Hak",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Hak",
+      "desc": "Haczyk do 24 bloków: ciągnie gracza do bloku lub stwora do gracza",
+      "trigger": "right_click",
+      "cooldown": 1.5,
+      "cost": {
+        "durability": 1
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "grapple",
+          "range": 24,
+          "speed": 1.5
+        },
+        {
+          "type": "particle",
+          "particle": "crit",
+          "count": 10,
+          "spread": 0.2,
+          "speed": 0.1,
+          "at": "eye"
+        }
+      ]
+    }
+  ]
+}

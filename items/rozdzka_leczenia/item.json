@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "rozdzka_leczenia",
+  "name": "<gradient:#86efac:#f0fdf4>Różdżka leczenia</gradient>",
+  "description": "Zielony krąg leczy Ciebie i graczy w pobliżu. Wrogowie zostają nietknięci.",
+  "category": "przetrwanie",
+  "version": 1,
+  "author": "evilesp",
+  "material": "AMETHYST_SHARD",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: krąg leczenia (promień 6 bloków).",
+    "<gray>Leczy 2 ❤ i daje regenerację 5 s.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Krąg leczenia",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Krąg leczenia",
+      "desc": "Leczy graczy w promieniu 6 bloków (2 ❤ + regeneracja 5 s)",
+      "trigger": "right_click",
+      "cooldown": 20,
+      "cost": {
+        "hunger": 2
+      },
+      "cancel": true,
+      "message": "<green>✚ Krąg leczenia!",
+      "actions": [
+        {
+          "type": "heal_area",
+          "radius": 6,
+          "amount": 4,
+          "regeneration_seconds": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "buty_nieba",
+  "name": "<gradient:#7dd3fc:#e0f2fe>Buty nieba</gradient>",
+  "description": "Lekkie buty z lotnymi skrzydełkami: w powietrzu kucnij, by odbić się w górę. Upadki z wysoka nie bolą.",
+  "category": "mobilność",
+  "version": 1,
+  "author": "evilesp",
+  "material": "LEATHER_BOOTS",
+  "model_type": "generated",
+  "glint": true,
+  "unbreakable": true,
+  "hide": [
+    "attributes",
+    "unbreakable"
+  ],
+  "lore": [
+    "<gray>W powietrzu kucnij – podskok nieba.",
+    "<gray>Chronią przed obrażeniami od upadku.",
+    "",
+    "<dark_gray>▸ <yellow>Kucnięcie<gray>: <white>Podskok nieba",
+    "<dark_gray>▸ <yellow>Gdy dostajesz obrażenia<gray>: <white>Miękkie lądowanie",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Podskok nieba",
+      "desc": "W powietrzu: odbicie w górę i lekko do przodu",
+      "trigger": "sneak",
+      "slot": "armor",
+      "cooldown": 2.5,
+      "conditions": {
+        "in_air": true
+      },
+      "cost": {
+        "hunger": 1
+      },
+      "actions": [
+        {
+          "type": "velocity",
+          "up": 0.85,
+          "forward": 0.3,
+          "flat": true,
+          "mode": "set"
+        },
+        {
+          "type": "particle",
+          "particle": "cloud",
+          "count": 14,
+          "spread": 0.3,
+          "speed": 0.03,
+          "at": "feet"
+        },
+        {
+          "type": "sound",
+          "sound": "entity.bat.takeoff",
+          "volume": 0.7,
+          "pitch": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Miękkie lądowanie",
+      "desc": "Brak obrażeń od upadku",
+      "trigger": "damaged",
+      "slot": "armor",
+      "conditions": {
+        "damage_cause": [
+          "FALL"
+        ]
+      },
+      "actions": [
+        {
+          "type": "cancel_damage",
+          "percent": 100
+        },
+        {
+          "type": "particle",
+          "particle": "cloud",
+          "count": 10,
+          "spread": 0.3,
+          "speed": 0.02,
+          "at": "feet"
+        }
+      ]
+    }
+  ]
+}

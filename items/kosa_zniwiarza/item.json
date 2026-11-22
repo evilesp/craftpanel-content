@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "kosa_zniwiarza",
+  "name": "<gradient:#a3e635:#4d7c0f>Kosa żniwiarza</gradient>",
+  "description": "Szeroki zamach rani wszystko przed Tobą, a PPM zbiera dojrzałe rośliny z pola.",
+  "category": "narzędzia",
+  "version": 1,
+  "author": "evilesp",
+  "material": "IRON_HOE",
+  "model_type": "handheld",
+  "glint": false,
+  "max_stack": 1,
+  "lore": [
+    "<gray>Uderzenie: zamach w promieniu 3 bloków.",
+    "<gray>PPM: zbiór dojrzałych upraw (promień 3).",
+    "",
+    "<dark_gray>▸ <yellow>Uderzenie<gray>: <white>Zamach",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Żniwa",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Zamach",
+      "desc": "Zamach w promieniu 3 bloków wokół Ciebie",
+      "trigger": "hit_entity",
+      "actions": [
+        {
+          "type": "damage",
+          "target": "area",
+          "radius": 3,
+          "amount": 3,
+          "at": "self"
+        },
+        {
+          "type": "particle",
+          "particle": "sweep_attack",
+          "count": 1,
+          "spread": 0.2,
+          "speed": 0.0,
+          "at": "self",
+          "offset_y": 1
+        }
+      ]
+    },
+    {
+      "name": "Żniwa",
+      "desc": "Zbiera i sadzi od nowa dojrzałe uprawy w promieniu 3 bloków",
+      "trigger": "right_click",
+      "cooldown": 1,
+      "cancel": true,
+      "actions": [
+        {
+          "type": "harvest_crops",
+          "radius": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "id": "sztylet_cienia",
+  "name": "<gradient:#6b21a8:#1e1b4b>Sztylet cienia</gradient>",
+  "description": "Cios z ukrycia zadaje dodatkowe obrażenia; kucnięcie + PPM rozpływa w cieniu na kilka sekund.",
+  "category": "walka",
+  "version": 1,
+  "author": "evilesp",
+  "material": "NETHERITE_SWORD",
+  "model_type": "handheld",
+  "glint": true,
+  "max_stack": 1,
+  "hide": [
+    "attributes"
+  ],
+  "lore": [
+    "<gray>Kucnięty cios: dodatkowe obrażenia.",
+    "<gray>Kucnij + PPM: cień i szybki wypad.",
+    "",
+    "<dark_gray>▸ <yellow>Uderzenie<gray>: <white>Cios z ukrycia",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Cień",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Cios z ukrycia",
+      "desc": "Kucnięty cios zadaje +5 obrażeń",
+      "trigger": "hit_entity",
+      "conditions": {
+        "sneaking": true
+      },
+      "actions": [
+        {
+          "type": "damage",
+          "target": "target",
+          "amount": 5
+        },
+        {
+          "type": "particle",
+          "particle": "smoke",
+          "count": 12,
+          "spread": 0.3,
+          "speed": 0.02,
+          "at": "target",
+          "offset_y": 1
+        }
+      ]
+    },
+    {
+      "name": "Cień",
+      "desc": "Niewidzialność na 6 s i szybki wypad w przód",
+      "trigger": "right_click",
+      "cooldown": 14,
+      "conditions": {
+        "sneaking": true
+      },
+      "cost": {
+        "hunger": 2
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "potion_effect",
+          "effect": "invisibility",
+          "seconds": 6
+        },
+        {
+          "type": "velocity",
+          "forward": 1.2,
+          "up": 0.1,
+          "flat": true,
+          "mode": "set"
+        },
+        {
+          "type": "particle",
+          "particle": "large_smoke",
+          "count": 30,
+          "spread": 0.6,
+          "speed": 0.05,
+          "at": "feet"
+        },
+        {
+          "type": "sound",
+          "sound": "entity.enderman.teleport",
+          "volume": 0.6,
+          "pitch": 1.6
+        }
+      ]
+    }
+  ]
+}

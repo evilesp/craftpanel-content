@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "pioro_feniksa",
+  "name": "<gradient:#fdba74:#ef4444>Pióro feniksa</gradient>",
+  "description": "Pióro, które wyrzuca w górę i chroni przed ogniem. Płonące ślady znikają tuż za Tobą.",
+  "category": "mobilność",
+  "version": 1,
+  "author": "evilesp",
+  "material": "FEATHER",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: wyskok w górę.",
+    "<gray>Dodatkowo odporność na ogień na 5 s.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Lot feniksa",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Lot feniksa",
+      "desc": "Wyskok w górę i do przodu, odporność na ogień 5 s",
+      "trigger": "right_click",
+      "cooldown": 6,
+      "cost": {
+        "hunger": 2
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "velocity",
+          "up": 1.0,
+          "forward": 0.5,
+          "flat": true,
+          "mode": "set"
+        },
+        {
+          "type": "potion_effect",
+          "effect": "fire_resistance",
+          "seconds": 5,
+          "amplifier": 0
+        },
+        {
+          "type": "particle",
+          "particle": "flame",
+          "count": 40,
+          "spread": 0.5,
+          "speed": 0.05,
+          "at": "feet"
+        },
+        {
+          "type": "sound",
+          "sound": "entity.phantom.flap",
+          "volume": 0.8,
+          "pitch": 1.1
+        }
+      ]
+    }
+  ]
+}

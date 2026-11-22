@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "kilof_zyly",
+  "name": "<gradient:#67e8f9:#0e7490>Kilof żyły</gradient>",
+  "description": "Wykopuje całą żyłę rudy naraz – do 16 bloków połączonych ze sobą.",
+  "category": "narzędzia",
+  "version": 1,
+  "author": "evilesp",
+  "material": "DIAMOND_PICKAXE",
+  "model_type": "handheld",
+  "glint": false,
+  "max_stack": 1,
+  "lore": [
+    "<gray>Złamanie rudy wykopuje sąsiednie bloki tej samej rudy.",
+    "<gray>Koszt: 1 wytrzymałość za wykopanie żyły.",
+    "",
+    "<dark_gray>▸ <yellow>Ścinanie<gray>: <white>Żyła",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Żyła",
+      "desc": "Wykopuje połączone bloki rudy (do 16)",
+      "trigger": "block_break",
+      "conditions": {
+        "block_tag": "ores"
+      },
+      "cost": {
+        "durability": 1
+      },
+      "actions": [
+        {
+          "type": "vein_mine",
+          "max": 16
+        },
+        {
+          "type": "particle",
+          "particle": "crit",
+          "count": 12,
+          "spread": 0.5,
+          "speed": 0.1,
+          "at": "hit"
+        }
+      ]
+    }
+  ]
+}

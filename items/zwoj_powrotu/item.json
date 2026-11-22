@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "zwoj_powrotu",
+  "name": "<gradient:#e9d5ff:#a855f7>Zwój powrotu</gradient>",
+  "description": "Magiczny zwój przenosi Cię do punktu startu (łóżka, a bez niego – spawnu świata).",
+  "category": "podróż",
+  "version": 1,
+  "author": "evilesp",
+  "material": "PAPER",
+  "model_type": "generated",
+  "glint": true,
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: powrót do punktu startu.",
+    "<gray>Koszt: 1 poziom doświadczenia.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Powrót",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Powrót",
+      "desc": "Teleport do punktu startu (łóżko lub spawn świata)",
+      "trigger": "right_click",
+      "cooldown": 60,
+      "cost": {
+        "xp_levels": 1
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "recall",
+          "message": "<light_purple>Zwój przeniósł Cię do punktu startu."
+        }
+      ]
+    }
+  ]
+}

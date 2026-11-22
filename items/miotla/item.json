@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "miotla",
+  "name": "<gradient:#a16207:#facc15>Miotła</gradient>",
+  "description": "Stara miotła z bardzo dobrym wiatrem. Na chwilę pozwala latać.",
+  "category": "mobilność",
+  "version": 1,
+  "author": "evilesp",
+  "material": "STICK",
+  "model_type": "handheld",
+  "max_stack": 1,
+  "lore": [
+    "<gray>PPM: wzbij się na 25 sekund.",
+    "<gray>Lot kończy się sam; zawsze możesz spaść.",
+    "",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Lot na miotle",
+    "<dark_gray>CraftPanel · Itemy"
+  ],
+  "abilities": [
+    {
+      "name": "Lot na miotle",
+      "desc": "Lot przez 25 s (sterujesz jak w trybie lotu)",
+      "trigger": "right_click",
+      "cooldown": 30,
+      "cost": {
+        "hunger": 2
+      },
+      "cancel": true,
+      "message": "<yellow>🧹 Wzbijasz się w powietrze!",
+      "actions": [
+        {
+          "type": "broom",
+          "seconds": 25,
+          "speed": 0.08
+        }
+      ]
+    }
+  ]
+}
