@@ -35,6 +35,22 @@
           "strength": 1.0
         },
         {
+          "type": "particle",
+          "particle": "portal",
+          "count": 60,
+          "spread": 0.8,
+          "speed": 0.8,
+          "offset_y": 1
+        },
+        {
+          "type": "particle",
+          "particle": "reverse_portal",
+          "count": 30,
+          "spread": 1.2,
+          "speed": 0.2,
+          "offset_y": 1
+        },
+        {
           "type": "sound",
           "sound": "entity.enderman.teleport",
           "volume": 0.6,
@@ -56,6 +72,22 @@
           "type": "push_entities",
           "radius": 8,
           "strength": 1.4
+        },
+        {
+          "type": "particle",
+          "particle": "cloud",
+          "count": 40,
+          "spread": 1.0,
+          "speed": 0.25,
+          "offset_y": 1
+        },
+        {
+          "type": "particle",
+          "particle": "poof",
+          "count": 20,
+          "spread": 0.8,
+          "speed": 0.1,
+          "offset_y": 1
         },
         {
           "type": "sound",

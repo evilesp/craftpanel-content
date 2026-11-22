@@ -5,6 +5,7 @@ import json, os, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from sprites import S
+import sprites2  # noqa: F401 – przerysowane tekstury v2 (nadpisują sprites.py)
 
 ROOT = os.path.join(os.path.dirname(HERE), 'items')
 AUTHOR = 'evilesp'
@@ -31,11 +32,11 @@ ITEMS = []
 def item(id, name, material, category, desc, lore, abilities, **kw):
     ITEMS.append(dict(id=id, name=name, material=material, category=category, desc=desc, lore=lore, abilities=abilities, **kw))
 
-item('hydroklatka', '<gradient:#38bdf8:#2563eb>Hydroklatka</gradient>', 'WATER_BUCKET', 'przetrwanie',
-     'Wiaderko, które samo stawia wodę pod spadającym graczem i zaraz ją zbiera.',
+item('wiadro_ratunku', '<gradient:#38bdf8:#2563eb>Wiadro ratunku</gradient>', 'WATER_BUCKET', 'przetrwanie',
+     'Ratunkowe wiaderko: samo stawia wodę pod spadającym graczem i zaraz ją zbiera.',
      ['<gray>Trzymaj w ręce – gdy spadasz z wysokości,', '<gray>wiaderko stawia wodę tuż przed ziemią', '<gray>i zbiera ją po chwili.'],
-     [A('fall', 'Hydroklatka', 'Woda pod spadającym graczem (od 4 bloków upadku)', [{'type': 'place_water_clutch', 'reach': 3.5, 'duration': 2.5}],
-        slot='hands', cooldown=6, conditions={'fall_distance_min': 4, 'ground_within': 3.5}, message='<aqua>Hydroklatka zamortyzowała upadek!'),
+     [A('fall', 'Wiadro ratunku', 'Woda pod spadającym graczem (od 4 bloków upadku)', [{'type': 'place_water_clutch', 'reach': 3.5, 'duration': 2.5}, P('splash', 30, 0.5, 0.1, at='feet', offset_y=0.5), SND('item.bucket.empty', 1.0, 1.1)],
+        slot='hands', cooldown=6, conditions={'fall_distance_min': 4, 'ground_within': 3.5}, message='<aqua>💧 Wiadro ratunku zamortyzowało upadek!'),
       A('right_click', 'Zabezpieczenie', 'Wiaderko nie wylewa się samo', [], slot='hands', cancel=True)],
      glint=True, max_stack=1,
      recipe={'type': 'shaped', 'pattern': ['I I', 'IWI', ' I '], 'ingredients': {'I': 'IRON_INGOT', 'W': 'WATER_BUCKET'}})
@@ -52,22 +53,23 @@ item('buty_doskoki', '<gradient:#ff5a5a:#ffd23f>Buty doskoki</gradient>', 'IRON_
 item('laska_blyskawic', '<gradient:#fff25e:#f59e0b>Laska błyskawic</gradient>', 'BLAZE_ROD', 'magia',
      'Wskaż cel, a z nieba uderzy piorun. Rani potwory, nie podpala terenu.',
      ['<gray>PPM: piorun w miejsce, na które patrzysz.'],
-     [A('right_click', 'Piorun', 'Błyskawica w wskazanym miejscu (do 40 bloków)', [{'type': 'lightning', 'at': 'look', 'range': 40, 'radius': 3, 'amount': 10}],
+     [A('right_click', 'Piorun', 'Błyskawica w wskazanym miejscu (do 40 bloków)', [{'type': 'lightning', 'at': 'look', 'range': 40, 'radius': 3, 'amount': 10}, P('electric_spark', 25, 0.4, 0.3, at='look', range=40, offset_y=0.5), SND('item.trident.thunder', 0.5, 1.4, at='eye')],
         cooldown=8, cost={'hunger': 2}, cancel=True, message='<yellow>⚡ Piorun!')],
      glint=True, max_stack=1)
 
 item('kilof_rudoszukacz', '<gradient:#35e0ff:#a5f3fc>Kilof rudoszukacz</gradient>', 'IRON_PICKAXE', 'narzędzia',
-     'Kilof z kryształem, który podświetla pobliskie rudy – nawet przez ściany.',
-     ['<gray>PPM: skanuje rudy w promieniu 14 bloków', '<gray>i pokazuje je świecącymi iskrami (tylko Tobie).'],
-     [A('right_click', 'Skan rud', 'Podświetla rudy w promieniu 14 bloków na 8 s', [{'type': 'ore_scan', 'radius': 14, 'seconds': 8}],
-        cooldown=15, cost={'durability': 8}, cancel=True)],
+     'Kilof z kryształem: skanuje rudy w promieniu 24 bloków, podświetla je przez ściany i prowadzi do nich liniami (tylko Ty to widzisz).',
+     ['<gray>PPM: skan rud w promieniu 24 bloków – podświetla je', '<gray>(także przez ściany) i rysuje linie do najbliższych.', '<gray>Kucnięcie + PPM: zmiana trybu (wszystkie / diament / …).'],
+     [A('right_click', 'Skan rud', 'Skan rud w promieniu 24 bloków: obrysy przez ściany + linie do najbliższych', [{'type': 'ore_scan', 'radius': 24, 'seconds': 10, 'lines': 6, 'markers': 40}],
+        cooldown=12, cost={'durability': 6}, conditions={'sneaking': False}, cancel=True),
+      A('right_click', 'Tryb skanu', 'Kucnięcie + PPM przełącza filtr rudy', [{'type': 'ore_mode'}], conditions={'sneaking': True}, cancel=True)],
      model_type='handheld', enchants={'efficiency': 3, 'unbreaking': 2}, hide=['enchants'], max_stack=1)
 
 item('miecz_wampira', '<gradient:#e11d48:#7f1d1d>Miecz wampira</gradient>', 'IRON_SWORD', 'walka',
      'Każde trafienie leczy właściciela – żywi się krwią przeciwników.',
      ['<gray>Uderzenie: leczy 25% zadanych obrażeń.', '<gray>Zabójstwo: dodatkowe 2 ❤.'],
-     [A('hit_entity', 'Pragnienie krwi', 'Leczy 25% zadanych obrażeń', [{'type': 'lifesteal', 'percent': 25}]),
-      A('kill_entity', 'Uczta', 'Zabójstwo leczy 2 ❤', [{'type': 'heal', 'amount': 4}, P('crimson_spore', 20, 0.5, 0.05, at='self')])],
+     [A('hit_entity', 'Pragnienie krwi', 'Leczy 25% zadanych obrażeń', [{'type': 'lifesteal', 'percent': 25}, P('crimson_spore', 8, 0.3, 0.05, at='target', offset_y=1), SND('entity.player.attack.crit', 0.4, 0.6, at='target')]),
+      A('kill_entity', 'Uczta', 'Zabójstwo leczy 2 ❤', [{'type': 'heal', 'amount': 4}, P('crimson_spore', 30, 0.5, 0.05, at='self', offset_y=1), P('heart', 4, 0.4, 0.0, at='self', offset_y=1.8), SND('entity.wither.ambient', 0.3, 1.8)])],
      model_type='handheld', enchants={'sharpness': 2}, hide=['enchants'], max_stack=1,
      attributes=[{'attribute': 'attack_damage', 'amount': 2, 'operation': 'add_value', 'slot': 'mainhand'}])
 
@@ -79,19 +81,19 @@ item('luk_echa', '<gradient:#34d399:#0e7490>Łuk echa</gradient>', 'BOW', 'walka
      model_type='handheld', enchants={'power': 2, 'unbreaking': 2}, hide=['enchants'], max_stack=1)
 
 item('pierscien_niewidki', '<gradient:#c084fc:#7e22ce>Pierścień niewidki</gradient>', 'AMETHYST_SHARD', 'magia',
-     'Wystarczy go mieć w ekwipunku. Kucnij trzy razy z rzędu, a znikniesz na 25 sekund.',
-     ['<gray>Trzymany w ekwipunku. Kucnij 3× szybko,', '<gray>aby stać się niewidzialnym (25 s).'],
+     'Wystarczy go mieć w ekwipunku. Kucnij trzy razy z rzędu, a znikniesz na 25 sekund – razem ze zbroją i trzymanym przedmiotem.',
+     ['<gray>Trzymany w ekwipunku. Kucnij 3× szybko,', '<gray>aby stać się niewidzialnym (25 s).', '<gray>Znika też zbroja i przedmiot w ręku (dla innych).'],
      [A('sneak_x3', 'Zniknięcie', 'Niewidzialność na 25 s (koszt 3 sytości)', [{'type': 'potion_effect', 'effect': 'invisibility', 'seconds': 25, 'amplifier': 0},
-        P('portal', 30, 0.4, 0.3, offset_y=1), SND('entity.illusioner.cast_spell', 0.8, 1.3)],
+        P('portal', 40, 0.4, 0.3, offset_y=1), P('smoke', 20, 0.3, 0.02, offset_y=1), SND('entity.illusioner.cast_spell', 0.8, 1.3), SND('entity.enderman.teleport', 0.4, 1.8)],
         slot='inventory', cooldown=45, cost={'hunger': 3}, message='<dark_purple>Znikasz na 25 sekund…')],
      glint=True, max_stack=1)
 
 item('rekawica_grawitacji', '<gradient:#a78bfa:#4c1d95>Rękawica grawitacji</gradient>', 'LEATHER', 'magia',
      'PPM przyciąga pobliskie potwory i przedmioty (tylko moby), kucnięty PPM odpycha.',
      ['<gray>PPM: przyciąga potwory w promieniu 10 bloków.', '<gray>Kucnięty PPM: odpycha je.'],
-     [A('right_click', 'Przyciąganie', 'Przyciąga potwory w promieniu 10 bloków', [{'type': 'pull_entities', 'radius': 10, 'strength': 1.0}, SND('entity.enderman.teleport', 0.6, 0.6)],
+     [A('right_click', 'Przyciąganie', 'Przyciąga potwory w promieniu 10 bloków', [{'type': 'pull_entities', 'radius': 10, 'strength': 1.0}, P('portal', 60, 0.8, 0.8, offset_y=1), P('reverse_portal', 30, 1.2, 0.2, offset_y=1), SND('entity.enderman.teleport', 0.6, 0.6)],
         cooldown=6, conditions={'sneaking': False}, cancel=True),
-      A('right_click', 'Odpychanie', 'Kucnięty PPM odpycha potwory', [{'type': 'push_entities', 'radius': 8, 'strength': 1.4}, SND('entity.breeze.wind_burst', 0.7, 1.0)],
+      A('right_click', 'Odpychanie', 'Kucnięty PPM odpycha potwory', [{'type': 'push_entities', 'radius': 8, 'strength': 1.4}, P('cloud', 40, 1.0, 0.25, offset_y=1), P('poof', 20, 0.8, 0.1, offset_y=1), SND('entity.breeze.wind_burst', 0.7, 1.0)],
         cooldown=6, conditions={'sneaking': True}, cancel=True)],
      glint=True, max_stack=1)
 
@@ -108,7 +110,7 @@ item('plecak_odrzutowy', '<gradient:#fb923c:#dc2626>Plecak odrzutowy</gradient>'
 item('mlot_sejsmiczny', '<gradient:#9ca3af:#f59e0b>Młot sejsmiczny</gradient>', 'MACE', 'walka',
      'Uderz w ziemię: fala sejsmiczna podrzuca i rani pobliskie potwory (graczy omija).',
      ['<gray>PPM na ziemi: fala uderzeniowa w promieniu 6 bloków.'],
-     [A('right_click', 'Wstrząs', 'Fala 7 ❤ w promieniu 6 bloków, podrzuca potwory', [{'type': 'ground_slam', 'radius': 6, 'amount': 7, 'up': 0.65}],
+     [A('right_click', 'Wstrząs', 'Fala 7 ❤ w promieniu 6 bloków, podrzuca potwory', [{'type': 'ground_slam', 'radius': 6, 'amount': 7, 'up': 0.65}, P('explosion', 3, 2.0, 0.0, at='feet', offset_y=0.2), P('crit', 40, 2.5, 0.2, at='feet', offset_y=0.3), SND('entity.generic.explode', 0.7, 0.7), SND('block.anvil.land', 0.7, 0.6)],
         cooldown=8, cost={'durability': 4}, conditions={'on_ground': True}, cancel=True)],
      model_type='handheld', max_stack=1)
 
@@ -135,7 +137,7 @@ item('topor_drwala', '<gradient:#a16207:#65a30d>Topór drwala</gradient>', 'IRON
 item('puszka_nurka', '<gradient:#38bdf8:#0e7490>Puszka nurka</gradient>', 'HEART_OF_THE_SEA', 'przetrwanie',
      'Butla z powietrzem: pod wodą nie brakuje Ci tchu, dopóki trzymasz ją w dłoni.',
      ['<gray>Trzymana w ręku: uzupełnia powietrze pod wodą.'],
-     [A('passive', 'Oddychanie', 'Pod wodą stale uzupełnia powietrze', [{'type': 'restore_air'}, {'type': 'potion_effect', 'effect': 'water_breathing', 'seconds': 3}],
+     [A('passive', 'Oddychanie', 'Pod wodą stale uzupełnia powietrze', [{'type': 'restore_air'}, {'type': 'potion_effect', 'effect': 'water_breathing', 'seconds': 3}, P('bubble', 3, 0.3, 0.02, offset_y=1.6)],
         slot='hands', interval=0.5, conditions={'in_water': True})],
      max_stack=1)
 
@@ -144,7 +146,7 @@ item('rozdzka_lodu', '<gradient:#a5f3fc:#3b82f6>Różdżka lodu</gradient>', 'BR
      ['<gray>PPM: lodowy pocisk – obszarowe zamrożenie wrogów.'],
      [A('right_click', 'Lodowy pocisk', 'Mrozi i spowalnia potwory (promień 4) na 5 s',
         [{'type': 'summon_projectile', 'projectile': 'snowball', 'speed': 2.2, 'trail': 'snowflake', 'on_land': [{'type': 'freeze_area', 'radius': 4, 'seconds': 5, 'amount': 2}]}],
-        cooldown=3, cost={'hunger': 1}, cancel=True)],
+        cooldown=3, cost={'hunger': 1}, cancel=True, message='<aqua>❄ Lodowy pocisk!')],
      glint=True, max_stack=1)
 
 item('trojzab_burzy', '<gradient:#22d3ee:#fde047>Trójząb burzy</gradient>', 'TRIDENT', 'walka',
@@ -157,8 +159,8 @@ item('trojzab_burzy', '<gradient:#22d3ee:#fde047>Trójząb burzy</gradient>', 'T
 item('tarcza_odbijajaca', '<gradient:#7dd3fc:#e5e7eb>Tarcza odbijająca</gradient>', 'SHIELD', 'walka',
      'Zasłoń się tarczą, a strzały polecą z powrotem do strzelca.',
      ['<gray>Blokując, odbijasz pociski (strzały, kule).'],
-     [A('damaged', 'Odbicie', 'Pociski trafiające w blokującego wracają do nadawcy', [{'type': 'reflect_projectile'}],
-        slot='hands', cooldown=0.3, conditions={'projectile': True, 'blocking': True})],
+     [A('damaged', 'Odbicie', 'Pociski trafiające w blokującego wracają do nadawcy', [{'type': 'reflect_projectile'}, P('crit', 14, 0.3, 0.3, offset_y=1.2), P('end_rod', 6, 0.3, 0.1, offset_y=1.2), SND('item.shield.block', 0.8, 1.5)],
+        slot='hands', cooldown=0.3, conditions={'projectile': True, 'blocking': True}, message='<aqua>🛡 Odbito pocisk!')],
      glint=True, max_stack=1)
 
 item('koszyk_zbieracz', '<gradient:#d97706:#84cc16>Koszyk zbieracz</gradient>', 'ARMADILLO_SCUTE', 'pomocnicze',
@@ -176,7 +178,7 @@ item('buty_wodne', '<gradient:#38bdf8:#1d4ed8>Buty wodne</gradient>', 'LEATHER_B
 item('dzwonek_przywolania', '<gradient:#fde047:#d97706>Dzwonek przywołania</gradient>', 'GOLD_NUGGET', 'pomocnicze',
      'Jedno uderzenie dzwonka i wszystkie Twoje oswojone zwierzęta zjawiają się obok Ciebie.',
      ['<gray>PPM: teleportuje Twoich oswojonych pupili do Ciebie.', '<gray>Siedzące zwierzęta zostają na miejscu.'],
-     [A('right_click', 'Przywołanie', 'Teleportuje oswojone zwierzęta do właściciela', [{'type': 'summon_pets', 'max_distance': 256}],
+     [A('right_click', 'Przywołanie', 'Teleportuje oswojone zwierzęta do właściciela', [{'type': 'summon_pets', 'max_distance': 256}, P('note', 12, 0.6, 1.0, offset_y=1.6), SND('block.bell.use', 0.9, 1.4)],
         cooldown=30, cost={'hunger': 2}, cancel=True)],
      glint=True, max_stack=1)
 

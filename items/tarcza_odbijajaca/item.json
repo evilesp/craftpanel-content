@@ -27,9 +27,32 @@
         "projectile": true,
         "blocking": true
       },
+      "message": "<aqua>🛡 Odbito pocisk!",
       "actions": [
         {
           "type": "reflect_projectile"
+        },
+        {
+          "type": "particle",
+          "particle": "crit",
+          "count": 14,
+          "spread": 0.3,
+          "speed": 0.3,
+          "offset_y": 1.2
+        },
+        {
+          "type": "particle",
+          "particle": "end_rod",
+          "count": 6,
+          "spread": 0.3,
+          "speed": 0.1,
+          "offset_y": 1.2
+        },
+        {
+          "type": "sound",
+          "sound": "item.shield.block",
+          "volume": 0.8,
+          "pitch": 1.5
         }
       ]
     }

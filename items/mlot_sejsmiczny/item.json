@@ -34,6 +34,36 @@
           "radius": 6,
           "amount": 7,
           "up": 0.65
+        },
+        {
+          "type": "particle",
+          "particle": "explosion",
+          "count": 3,
+          "spread": 2.0,
+          "speed": 0.0,
+          "at": "feet",
+          "offset_y": 0.2
+        },
+        {
+          "type": "particle",
+          "particle": "crit",
+          "count": 40,
+          "spread": 2.5,
+          "speed": 0.2,
+          "at": "feet",
+          "offset_y": 0.3
+        },
+        {
+          "type": "sound",
+          "sound": "entity.generic.explode",
+          "volume": 0.7,
+          "pitch": 0.7
+        },
+        {
+          "type": "sound",
+          "sound": "block.anvil.land",
+          "volume": 0.7,
+          "pitch": 0.6
         }
       ]
     }

@@ -34,6 +34,23 @@
           "range": 40,
           "radius": 3,
           "amount": 10
+        },
+        {
+          "type": "particle",
+          "particle": "electric_spark",
+          "count": 25,
+          "spread": 0.4,
+          "speed": 0.3,
+          "at": "look",
+          "range": 40,
+          "offset_y": 0.5
+        },
+        {
+          "type": "sound",
+          "sound": "item.trident.thunder",
+          "volume": 0.5,
+          "pitch": 1.4,
+          "at": "eye"
         }
       ]
     }

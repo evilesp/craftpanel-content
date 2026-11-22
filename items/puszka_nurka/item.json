@@ -33,6 +33,14 @@
           "type": "potion_effect",
           "effect": "water_breathing",
           "seconds": 3
+        },
+        {
+          "type": "particle",
+          "particle": "bubble",
+          "count": 3,
+          "spread": 0.3,
+          "speed": 0.02,
+          "offset_y": 1.6
         }
       ]
     }

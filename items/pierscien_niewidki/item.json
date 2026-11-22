@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "pierscien_niewidki",
   "name": "<gradient:#c084fc:#7e22ce>Pierścień niewidki</gradient>",
-  "description": "Wystarczy go mieć w ekwipunku. Kucnij trzy razy z rzędu, a znikniesz na 25 sekund.",
+  "description": "Wystarczy go mieć w ekwipunku. Kucnij trzy razy z rzędu, a znikniesz na 25 sekund – razem ze zbroją i trzymanym przedmiotem.",
   "category": "magia",
   "version": 1,
   "author": "evilesp",
@@ -13,6 +13,7 @@
   "lore": [
     "<gray>Trzymany w ekwipunku. Kucnij 3× szybko,",
     "<gray>aby stać się niewidzialnym (25 s).",
+    "<gray>Znika też zbroja i przedmiot w ręku (dla innych).",
     "",
     "<dark_gray>▸ <yellow>Kucnij 3×<gray>: <white>Zniknięcie",
     "<dark_gray>CraftPanel · Itemy"
@@ -38,9 +39,17 @@
         {
           "type": "particle",
           "particle": "portal",
-          "count": 30,
+          "count": 40,
           "spread": 0.4,
           "speed": 0.3,
+          "offset_y": 1
+        },
+        {
+          "type": "particle",
+          "particle": "smoke",
+          "count": 20,
+          "spread": 0.3,
+          "speed": 0.02,
           "offset_y": 1
         },
         {
@@ -48,6 +57,12 @@
           "sound": "entity.illusioner.cast_spell",
           "volume": 0.8,
           "pitch": 1.3
+        },
+        {
+          "type": "sound",
+          "sound": "entity.enderman.teleport",
+          "volume": 0.4,
+          "pitch": 1.8
         }
       ]
     }

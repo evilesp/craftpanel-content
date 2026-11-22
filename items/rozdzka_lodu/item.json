@@ -26,6 +26,7 @@
         "hunger": 1
       },
       "cancel": true,
+      "message": "<aqua>❄ Lodowy pocisk!",
       "actions": [
         {
           "type": "summon_projectile",

@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "kilof_rudoszukacz",
   "name": "<gradient:#35e0ff:#a5f3fc>Kilof rudoszukacz</gradient>",
-  "description": "Kilof z kryształem, który podświetla pobliskie rudy – nawet przez ściany.",
+  "description": "Kilof z kryształem: skanuje rudy w promieniu 24 bloków, podświetla je przez ściany i prowadzi do nich liniami (tylko Ty to widzisz).",
   "category": "narzędzia",
   "version": 1,
   "author": "evilesp",
@@ -17,27 +17,48 @@
     "enchants"
   ],
   "lore": [
-    "<gray>PPM: skanuje rudy w promieniu 14 bloków",
-    "<gray>i pokazuje je świecącymi iskrami (tylko Tobie).",
+    "<gray>PPM: skan rud w promieniu 24 bloków – podświetla je",
+    "<gray>(także przez ściany) i rysuje linie do najbliższych.",
+    "<gray>Kucnięcie + PPM: zmiana trybu (wszystkie / diament / …).",
     "",
     "<dark_gray>▸ <yellow>PPM<gray>: <white>Skan rud",
+    "<dark_gray>▸ <yellow>PPM<gray>: <white>Tryb skanu",
     "<dark_gray>CraftPanel · Itemy"
   ],
   "abilities": [
     {
       "name": "Skan rud",
-      "desc": "Podświetla rudy w promieniu 14 bloków na 8 s",
+      "desc": "Skan rud w promieniu 24 bloków: obrysy przez ściany + linie do najbliższych",
       "trigger": "right_click",
-      "cooldown": 15,
+      "cooldown": 12,
+      "conditions": {
+        "sneaking": false
+      },
       "cost": {
-        "durability": 8
+        "durability": 6
       },
       "cancel": true,
       "actions": [
         {
           "type": "ore_scan",
-          "radius": 14,
-          "seconds": 8
+          "radius": 24,
+          "seconds": 10,
+          "lines": 6,
+          "markers": 40
+        }
+      ]
+    },
+    {
+      "name": "Tryb skanu",
+      "desc": "Kucnięcie + PPM przełącza filtr rudy",
+      "trigger": "right_click",
+      "conditions": {
+        "sneaking": true
+      },
+      "cancel": true,
+      "actions": [
+        {
+          "type": "ore_mode"
         }
       ]
     }

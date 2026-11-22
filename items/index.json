@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "updated": "2026-11-21",
+  "updated": "2026-11-22",
   "items": [
     {
-      "id": "hydroklatka",
-      "name": "Hydroklatka",
-      "description": "Wiaderko, które samo stawia wodę pod spadającym graczem i zaraz ją zbiera.",
+      "id": "wiadro_ratunku",
+      "name": "Wiadro ratunku",
+      "description": "Ratunkowe wiaderko: samo stawia wodę pod spadającym graczem i zaraz ją zbiera.",
       "category": "przetrwanie",
       "version": 1,
       "author": "evilesp",
-      "icon": "items/hydroklatka/texture.png",
+      "icon": "items/wiadro_ratunku/texture.png",
       "material": "WATER_BUCKET",
       "abilities": [
-        "Spadek: Hydroklatka"
+        "Spadek: Wiadro ratunku"
       ],
-      "size": 1830
+      "size": 2236
     },
     {
       "id": "buty_doskoki",
@@ -43,21 +43,22 @@
       "abilities": [
         "PPM: Piorun"
       ],
-      "size": 1309
+      "size": 1707
     },
     {
       "id": "kilof_rudoszukacz",
       "name": "Kilof rudoszukacz",
-      "description": "Kilof z kryształem, który podświetla pobliskie rudy – nawet przez ściany.",
+      "description": "Kilof z kryształem: skanuje rudy w promieniu 24 bloków, podświetla je przez ściany i prowadzi do nich liniami (tylko Ty to widzisz).",
       "category": "narzędzia",
       "version": 1,
       "author": "evilesp",
       "icon": "items/kilof_rudoszukacz/texture.png",
       "material": "IRON_PICKAXE",
       "abilities": [
-        "PPM: Skan rud"
+        "PPM: Skan rud",
+        "PPM: Tryb skanu"
       ],
-      "size": 1382
+      "size": 2013
     },
     {
       "id": "miecz_wampira",
@@ -72,7 +73,7 @@
         "Uderzenie: Pragnienie krwi",
         "Zabójstwo: Uczta"
       ],
-      "size": 1877
+      "size": 2591
     },
     {
       "id": "luk_echa",
@@ -87,12 +88,12 @@
         "Strzał: Echo",
         "Trafienie pocisku: Fala echa"
       ],
-      "size": 2033
+      "size": 2090
     },
     {
       "id": "pierscien_niewidki",
       "name": "Pierścień niewidki",
-      "description": "Wystarczy go mieć w ekwipunku. Kucnij trzy razy z rzędu, a znikniesz na 25 sekund.",
+      "description": "Wystarczy go mieć w ekwipunku. Kucnij trzy razy z rzędu, a znikniesz na 25 sekund – razem ze zbroją i trzymanym przedmiotem.",
       "category": "magia",
       "version": 1,
       "author": "evilesp",
@@ -101,7 +102,7 @@
       "abilities": [
         "Kucnij 3×: Zniknięcie"
       ],
-      "size": 1740
+      "size": 2172
     },
     {
       "id": "rekawica_grawitacji",
@@ -116,7 +117,7 @@
         "PPM: Przyciąganie",
         "PPM: Odpychanie"
       ],
-      "size": 2133
+      "size": 2815
     },
     {
       "id": "plecak_odrzutowy",
@@ -131,7 +132,7 @@
         "F: Zryw",
         "Gdy dostajesz obrażenia: Amortyzacja"
       ],
-      "size": 2626
+      "size": 2658
     },
     {
       "id": "mlot_sejsmiczny",
@@ -145,7 +146,7 @@
       "abilities": [
         "PPM: Wstrząs"
       ],
-      "size": 1312
+      "size": 1998
     },
     {
       "id": "kompas_smierci",
@@ -173,7 +174,7 @@
       "abilities": [
         "Pasywnie: Duchowy blask"
       ],
-      "size": 1543
+      "size": 1552
     },
     {
       "id": "topor_drwala",
@@ -187,7 +188,7 @@
       "abilities": [
         "Ścinanie: Drwal"
       ],
-      "size": 1387
+      "size": 1394
     },
     {
       "id": "puszka_nurka",
@@ -201,7 +202,7 @@
       "abilities": [
         "Pasywnie: Oddychanie"
       ],
-      "size": 1378
+      "size": 1559
     },
     {
       "id": "rozdzka_lodu",
@@ -215,7 +216,7 @@
       "abilities": [
         "PPM: Lodowy pocisk"
       ],
-      "size": 1381
+      "size": 1426
     },
     {
       "id": "trojzab_burzy",
@@ -230,7 +231,7 @@
         "Uderzenie: Gromowładny cios",
         "Trafienie pocisku: Gromowy rzut"
       ],
-      "size": 1617
+      "size": 1581
     },
     {
       "id": "tarcza_odbijajaca",
@@ -244,7 +245,7 @@
       "abilities": [
         "Gdy dostajesz obrażenia: Odbicie"
       ],
-      "size": 1244
+      "size": 1735
     },
     {
       "id": "koszyk_zbieracz",
@@ -286,7 +287,7 @@
       "abilities": [
         "PPM: Przywołanie"
       ],
-      "size": 1407
+      "size": 1719
     }
   ]
 }

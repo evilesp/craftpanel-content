@@ -31,6 +31,20 @@
         {
           "type": "summon_pets",
           "max_distance": 256
+        },
+        {
+          "type": "particle",
+          "particle": "note",
+          "count": 12,
+          "spread": 0.6,
+          "speed": 1.0,
+          "offset_y": 1.6
+        },
+        {
+          "type": "sound",
+          "sound": "block.bell.use",
+          "volume": 0.9,
+          "pitch": 1.4
         }
       ]
     }
