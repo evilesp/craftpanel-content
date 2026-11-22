@@ -1,0 +1,1535 @@
+{
+  "format": 1,
+  "name": "trail",
+  "handlers": [
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "if",
+                    "branches": [
+                      {
+                        "cond": {
+                          "op": "logic",
+                          "f": {
+                            "OP": "AND"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "GT"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "length",
+                                  "a": {
+                                    "VALUE": {
+                                      "op": "ctx_args"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              }
+                            },
+                            "B": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "EQ"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "textcase",
+                                  "f": {
+                                    "CASE": "LOWERCASE"
+                                  },
+                                  "a": {
+                                    "TEXT": {
+                                      "op": "ctx_arg",
+                                      "a": {
+                                        "N": {
+                                          "op": "lit",
+                                          "v": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": "off"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "body": [
+                          {
+                            "op": "call",
+                            "name": "off",
+                            "args": [
+                              {
+                                "op": "ctx_player"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "call",
+                        "name": "menu",
+                        "args": [
+                          {
+                            "op": "ctx_player"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "trail"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "if",
+                    "branches": [
+                      {
+                        "cond": {
+                          "op": "logic",
+                          "f": {
+                            "OP": "AND"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "GT"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "length",
+                                  "a": {
+                                    "VALUE": {
+                                      "op": "ctx_args"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              }
+                            },
+                            "B": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "EQ"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "textcase",
+                                  "f": {
+                                    "CASE": "LOWERCASE"
+                                  },
+                                  "a": {
+                                    "TEXT": {
+                                      "op": "ctx_arg",
+                                      "a": {
+                                        "N": {
+                                          "op": "lit",
+                                          "v": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": "off"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "body": [
+                          {
+                            "op": "call",
+                            "name": "off",
+                            "args": [
+                              {
+                                "op": "ctx_player"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "call",
+                        "name": "menu",
+                        "args": [
+                          {
+                            "op": "ctx_player"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "slad"
+      }
+    },
+    {
+      "op": "ev_timer",
+      "s": {
+        "DO": [
+          {
+            "op": "call",
+            "name": "tick",
+            "args": []
+          }
+        ]
+      },
+      "f": {
+        "SECS": 1
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "tick",
+      "params": [
+        "x"
+      ],
+      "body": [
+        {
+          "op": "foreach",
+          "f": {
+            "VAR": "x"
+          },
+          "a": {
+            "LIST": {
+              "op": "pl_online"
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "if",
+                "branches": [
+                  {
+                    "cond": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "NEQ"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "db_pget",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "x"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "trail"
+                            },
+                            "DEFAULT": {
+                              "op": "lit",
+                              "v": ""
+                            }
+                          }
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": ""
+                        }
+                      }
+                    },
+                    "body": [
+                      {
+                        "op": "fx_particle",
+                        "a": {
+                          "PARTICLE": {
+                            "op": "db_pget",
+                            "a": {
+                              "P": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "x"
+                                }
+                              },
+                              "KEY": {
+                                "op": "lit",
+                                "v": "trail"
+                              },
+                              "DEFAULT": {
+                                "op": "lit",
+                                "v": ""
+                              }
+                            }
+                          },
+                          "LOC": {
+                            "op": "pl_loc",
+                            "a": {
+                              "P": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "x"
+                                }
+                              }
+                            }
+                          },
+                          "COUNT": {
+                            "op": "lit",
+                            "v": 3
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "off",
+      "params": [
+        "p"
+      ],
+      "body": [
+        {
+          "op": "db_pset",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "trail"
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": ""
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&a✔ &f"
+                },
+                {
+                  "op": "lit",
+                  "v": "Ślad ruchu wyłączony."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "params": [
+        "p",
+        "cur"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "cur"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_pget",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "trail"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "gui_open",
+          "a": {
+            "TITLE": {
+              "op": "lit",
+              "v": "&8&l✦ &0Ślady ruchu"
+            },
+            "ROWS": {
+              "op": "lit",
+              "v": 3
+            },
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "gui_set",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 5
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "BOOK"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&e&lTwój ślad"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&7Aktualnie: &f"
+                              },
+                              {
+                                "op": "ternary",
+                                "a": {
+                                  "IF": {
+                                    "op": "compare",
+                                    "f": {
+                                      "OP": "EQ"
+                                    },
+                                    "a": {
+                                      "A": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "cur"
+                                        }
+                                      },
+                                      "B": {
+                                        "op": "lit",
+                                        "v": ""
+                                      }
+                                    }
+                                  },
+                                  "THEN": {
+                                    "op": "lit",
+                                    "v": "brak"
+                                  },
+                                  "ELSE": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "cur"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": ""
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "&7Kliknij efekt, aby go założyć."
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 10
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "BLAZE_POWDER"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&6&lPłomienie"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Kliknij, aby założyć"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "&8Widoczny podczas ruchu"
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "db_pset",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "trail"
+                        },
+                        "VALUE": {
+                          "op": "lit",
+                          "v": "flame"
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&a✔ &f"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Ślad ustawiony: "
+                            },
+                            {
+                              "op": "lit",
+                              "v": "&6&lPłomienie"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 11
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "ROSE_BUSH"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&c&lSerca"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Kliknij, aby założyć"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "&8Widoczny podczas ruchu"
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "db_pset",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "trail"
+                        },
+                        "VALUE": {
+                          "op": "lit",
+                          "v": "heart"
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&a✔ &f"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Ślad ustawiony: "
+                            },
+                            {
+                              "op": "lit",
+                              "v": "&c&lSerca"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 12
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "NOTE_BLOCK"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&d&lNuty"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Kliknij, aby założyć"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "&8Widoczny podczas ruchu"
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "db_pset",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "trail"
+                        },
+                        "VALUE": {
+                          "op": "lit",
+                          "v": "note"
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&a✔ &f"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Ślad ustawiony: "
+                            },
+                            {
+                              "op": "lit",
+                              "v": "&d&lNuty"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 13
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "SOUL_LANTERN"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&b&lDusze"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Kliknij, aby założyć"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "&8Widoczny podczas ruchu"
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "db_pset",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "trail"
+                        },
+                        "VALUE": {
+                          "op": "lit",
+                          "v": "soul"
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&a✔ &f"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Ślad ustawiony: "
+                            },
+                            {
+                              "op": "lit",
+                              "v": "&b&lDusze"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 14
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "ENDER_EYE"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&5&lPortal"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Kliknij, aby założyć"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "&8Widoczny podczas ruchu"
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "db_pset",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "trail"
+                        },
+                        "VALUE": {
+                          "op": "lit",
+                          "v": "portal"
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&a✔ &f"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Ślad ustawiony: "
+                            },
+                            {
+                              "op": "lit",
+                              "v": "&5&lPortal"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 15
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "SNOWBALL"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&f&lPłatki śniegu"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Kliknij, aby założyć"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "&8Widoczny podczas ruchu"
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "db_pset",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "trail"
+                        },
+                        "VALUE": {
+                          "op": "lit",
+                          "v": "snowflake"
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&a✔ &f"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Ślad ustawiony: "
+                            },
+                            {
+                              "op": "lit",
+                              "v": "&f&lPłatki śniegu"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 16
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "EMERALD"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&a&lZielone iskry"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Kliknij, aby założyć"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "&8Widoczny podczas ruchu"
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "db_pset",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "trail"
+                        },
+                        "VALUE": {
+                          "op": "lit",
+                          "v": "happy_villager"
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&a✔ &f"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Ślad ustawiony: "
+                            },
+                            {
+                              "op": "lit",
+                              "v": "&a&lZielone iskry"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 17
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "ENCHANTING_TABLE"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&d&lRuny"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Kliknij, aby założyć"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "&8Widoczny podczas ruchu"
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "db_pset",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "trail"
+                        },
+                        "VALUE": {
+                          "op": "lit",
+                          "v": "enchant"
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&a✔ &f"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Ślad ustawiony: "
+                            },
+                            {
+                              "op": "lit",
+                              "v": "&d&lRuny"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 22
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "BARRIER"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&c&lWyłącz ślad"
+                      },
+                      "LORE": {
+                        "op": "lit",
+                        "v": "&7Usuń efekt ruchu"
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "db_pset",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "trail"
+                        },
+                        "VALUE": {
+                          "op": "lit",
+                          "v": ""
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&a✔ &f"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Ślad ruchu wyłączony."
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 27
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "BARRIER"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&cZamknij"
+                      },
+                      "LORE": {
+                        "op": "lit",
+                        "v": ""
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_fill",
+                "a": {
+                  "MAT": {
+                    "op": "lit",
+                    "v": "BLACK_STAINED_GLASS_PANE"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "trail",
+    "title": "Ślady ruchu /trail (cząsteczki)",
+    "version": "1.0.0",
+    "craftbridge": "1.0.0",
+    "commands": [
+      "/trail",
+      "/slad"
+    ]
+  }
+}

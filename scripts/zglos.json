@@ -1,0 +1,1444 @@
+{
+  "format": 1,
+  "name": "zglos",
+  "handlers": [
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "if",
+                    "branches": [
+                      {
+                        "cond": {
+                          "op": "compare",
+                          "f": {
+                            "OP": "GTE"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "length",
+                              "a": {
+                                "VALUE": {
+                                  "op": "ctx_args"
+                                }
+                              }
+                            },
+                            "B": {
+                              "op": "lit",
+                              "v": 2
+                            }
+                          }
+                        },
+                        "body": [
+                          {
+                            "op": "call",
+                            "name": "direct",
+                            "args": [
+                              {
+                                "op": "ctx_player"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "call",
+                        "name": "menu",
+                        "args": [
+                          {
+                            "op": "ctx_player"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "zglos"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "if",
+                    "branches": [
+                      {
+                        "cond": {
+                          "op": "compare",
+                          "f": {
+                            "OP": "GTE"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "length",
+                              "a": {
+                                "VALUE": {
+                                  "op": "ctx_args"
+                                }
+                              }
+                            },
+                            "B": {
+                              "op": "lit",
+                              "v": 2
+                            }
+                          }
+                        },
+                        "body": [
+                          {
+                            "op": "call",
+                            "name": "direct",
+                            "args": [
+                              {
+                                "op": "ctx_player"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "call",
+                        "name": "menu",
+                        "args": [
+                          {
+                            "op": "ctx_player"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "zgloszenie"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "slotAt",
+      "params": [
+        "i",
+        "n",
+        "row",
+        "cnt"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "row"
+          },
+          "a": {
+            "VALUE": {
+              "op": "round",
+              "f": {
+                "OP": "ROUNDDOWN"
+              },
+              "a": {
+                "NUM": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "DIVIDE"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "i"
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 7
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "cnt"
+          },
+          "a": {
+            "VALUE": {
+              "op": "arith",
+              "f": {
+                "OP": "MINUS"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "n"
+                  }
+                },
+                "B": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "MULTIPLY"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "row"
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 7
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "cnt"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ternary",
+              "a": {
+                "IF": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "GT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "cnt"
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 7
+                    }
+                  }
+                },
+                "THEN": {
+                  "op": "lit",
+                  "v": 7
+                },
+                "ELSE": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "cnt"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ret": {
+        "op": "arith",
+        "f": {
+          "OP": "ADD"
+        },
+        "a": {
+          "A": {
+            "op": "arith",
+            "f": {
+              "OP": "ADD"
+            },
+            "a": {
+              "A": {
+                "op": "arith",
+                "f": {
+                  "OP": "ADD"
+                },
+                "a": {
+                  "A": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "ADD"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "lit",
+                        "v": 10
+                      },
+                      "B": {
+                        "op": "arith",
+                        "f": {
+                          "OP": "MULTIPLY"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "lit",
+                            "v": 9
+                          },
+                          "B": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "row"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 1
+                  }
+                }
+              },
+              "B": {
+                "op": "round",
+                "f": {
+                  "OP": "ROUNDDOWN"
+                },
+                "a": {
+                  "NUM": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "DIVIDE"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "arith",
+                        "f": {
+                          "OP": "MINUS"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "lit",
+                            "v": 7
+                          },
+                          "B": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "cnt"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": 2
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "B": {
+            "op": "arith",
+            "f": {
+              "OP": "MOD"
+            },
+            "a": {
+              "A": {
+                "op": "var_get",
+                "f": {
+                  "VAR": "i"
+                }
+              },
+              "B": {
+                "op": "lit",
+                "v": 7
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "direct",
+      "params": [
+        "p"
+      ],
+      "body": [
+        {
+          "op": "pl_cmd",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "CMD": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "report "
+                },
+                {
+                  "op": "ctx_arg",
+                  "a": {
+                    "N": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " "
+                },
+                {
+                  "op": "tx_join_list",
+                  "a": {
+                    "LIST": {
+                      "op": "ls_slice",
+                      "a": {
+                        "LIST": {
+                          "op": "ctx_args"
+                        },
+                        "FROM": {
+                          "op": "lit",
+                          "v": 2
+                        },
+                        "TO": {
+                          "op": "lit",
+                          "v": 9999
+                        }
+                      }
+                    },
+                    "SEP": {
+                      "op": "lit",
+                      "v": " "
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "params": [
+        "p",
+        "l",
+        "n",
+        "i",
+        "nm",
+        "rows"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "l"
+          },
+          "a": {
+            "VALUE": {
+              "op": "list",
+              "items": []
+            }
+          }
+        },
+        {
+          "op": "foreach",
+          "f": {
+            "VAR": "nm"
+          },
+          "a": {
+            "LIST": {
+              "op": "pl_online"
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "if",
+                "branches": [
+                  {
+                    "cond": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "NEQ"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "pl_uuid",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "nm"
+                              }
+                            }
+                          }
+                        },
+                        "B": {
+                          "op": "pl_uuid",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "p"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "body": [
+                      {
+                        "op": "ls_add",
+                        "a": {
+                          "LIST": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "l"
+                            }
+                          },
+                          "ITEM": {
+                            "op": "pl_name",
+                            "a": {
+                              "P": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "nm"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "n"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ternary",
+              "a": {
+                "IF": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "GT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "length",
+                      "a": {
+                        "VALUE": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "l"
+                          }
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 28
+                    }
+                  }
+                },
+                "THEN": {
+                  "op": "lit",
+                  "v": 28
+                },
+                "ELSE": {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "l"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "n"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie ma innych graczy online do zgłoszenia."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "n"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "rows"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ternary",
+              "a": {
+                "IF": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "LT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "lit",
+                      "v": 6
+                    },
+                    "B": {
+                      "op": "arith",
+                      "f": {
+                        "OP": "ADD"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "lit",
+                          "v": 2
+                        },
+                        "B": {
+                          "op": "ternary",
+                          "a": {
+                            "IF": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "GT"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "lit",
+                                  "v": 1
+                                },
+                                "B": {
+                                  "op": "round",
+                                  "f": {
+                                    "OP": "ROUNDDOWN"
+                                  },
+                                  "a": {
+                                    "NUM": {
+                                      "op": "arith",
+                                      "f": {
+                                        "OP": "DIVIDE"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "arith",
+                                          "f": {
+                                            "OP": "ADD"
+                                          },
+                                          "a": {
+                                            "A": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "n"
+                                              }
+                                            },
+                                            "B": {
+                                              "op": "lit",
+                                              "v": 6
+                                            }
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "lit",
+                                          "v": 7
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "THEN": {
+                              "op": "lit",
+                              "v": 1
+                            },
+                            "ELSE": {
+                              "op": "round",
+                              "f": {
+                                "OP": "ROUNDDOWN"
+                              },
+                              "a": {
+                                "NUM": {
+                                  "op": "arith",
+                                  "f": {
+                                    "OP": "DIVIDE"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "arith",
+                                      "f": {
+                                        "OP": "ADD"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "n"
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "lit",
+                                          "v": 6
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "op": "lit",
+                                      "v": 7
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "THEN": {
+                  "op": "lit",
+                  "v": 6
+                },
+                "ELSE": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "ADD"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "lit",
+                      "v": 2
+                    },
+                    "B": {
+                      "op": "ternary",
+                      "a": {
+                        "IF": {
+                          "op": "compare",
+                          "f": {
+                            "OP": "GT"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "lit",
+                              "v": 1
+                            },
+                            "B": {
+                              "op": "round",
+                              "f": {
+                                "OP": "ROUNDDOWN"
+                              },
+                              "a": {
+                                "NUM": {
+                                  "op": "arith",
+                                  "f": {
+                                    "OP": "DIVIDE"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "arith",
+                                      "f": {
+                                        "OP": "ADD"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "n"
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "lit",
+                                          "v": 6
+                                        }
+                                      }
+                                    },
+                                    "B": {
+                                      "op": "lit",
+                                      "v": 7
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "THEN": {
+                          "op": "lit",
+                          "v": 1
+                        },
+                        "ELSE": {
+                          "op": "round",
+                          "f": {
+                            "OP": "ROUNDDOWN"
+                          },
+                          "a": {
+                            "NUM": {
+                              "op": "arith",
+                              "f": {
+                                "OP": "DIVIDE"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "arith",
+                                  "f": {
+                                    "OP": "ADD"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "n"
+                                      }
+                                    },
+                                    "B": {
+                                      "op": "lit",
+                                      "v": 6
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": 7
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "gui_open",
+          "a": {
+            "TITLE": {
+              "op": "lit",
+              "v": "&8&l✦ &0Zgłoś gracza"
+            },
+            "ROWS": {
+              "op": "var_get",
+              "f": {
+                "VAR": "rows"
+              }
+            },
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "if",
+                "branches": [
+                  {
+                    "cond": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "LTE"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "lit",
+                          "v": 0
+                        },
+                        "B": {
+                          "op": "arith",
+                          "f": {
+                            "OP": "MINUS"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "n"
+                              }
+                            },
+                            "B": {
+                              "op": "lit",
+                              "v": 1
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "body": [
+                      {
+                        "op": "for",
+                        "f": {
+                          "VAR": "i"
+                        },
+                        "a": {
+                          "FROM": {
+                            "op": "lit",
+                            "v": 0
+                          },
+                          "TO": {
+                            "op": "arith",
+                            "f": {
+                              "OP": "MINUS"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "n"
+                                }
+                              },
+                              "B": {
+                                "op": "lit",
+                                "v": 1
+                              }
+                            }
+                          },
+                          "BY": {
+                            "op": "lit",
+                            "v": 1
+                          }
+                        },
+                        "s": {
+                          "DO": [
+                            {
+                              "op": "var_set",
+                              "f": {
+                                "VAR": "nm"
+                              },
+                              "a": {
+                                "VALUE": {
+                                  "op": "list_get",
+                                  "f": {
+                                    "MODE": "GET",
+                                    "WHERE": "FROM_START"
+                                  },
+                                  "a": {
+                                    "VALUE": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "l"
+                                      }
+                                    },
+                                    "AT": {
+                                      "op": "arith",
+                                      "f": {
+                                        "OP": "ADD"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "i"
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "lit",
+                                          "v": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "op": "gui_button",
+                              "a": {
+                                "SLOT": {
+                                  "op": "call",
+                                  "name": "slotAt",
+                                  "args": [
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "i"
+                                      }
+                                    },
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "n"
+                                      }
+                                    }
+                                  ]
+                                },
+                                "ITEM": {
+                                  "op": "it_set_lore",
+                                  "a": {
+                                    "ITEM": {
+                                      "op": "it_set_name",
+                                      "a": {
+                                        "ITEM": {
+                                          "op": "it_skull",
+                                          "a": {
+                                            "NAME": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "nm"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "NAME": {
+                                          "op": "join",
+                                          "items": [
+                                            {
+                                              "op": "lit",
+                                              "v": "&c&l"
+                                            },
+                                            {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "nm"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    },
+                                    "LORE": {
+                                      "op": "join",
+                                      "items": [
+                                        {
+                                          "op": "lit",
+                                          "v": "&7Kliknij, aby zgłosić"
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "|"
+                                        },
+                                        {
+                                          "op": "lit",
+                                          "v": "&8Powód napiszesz na czacie."
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "s": {
+                                "DO": [
+                                  {
+                                    "op": "gui_close",
+                                    "a": {
+                                      "P": {
+                                        "op": "ctx_player"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "op": "call",
+                                    "name": "askReason",
+                                    "args": [
+                                      {
+                                        "op": "ctx_player"
+                                      },
+                                      {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "nm"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "ADD"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "arith",
+                        "f": {
+                          "OP": "MULTIPLY"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "arith",
+                            "f": {
+                              "OP": "MINUS"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "rows"
+                                }
+                              },
+                              "B": {
+                                "op": "lit",
+                                "v": 1
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": 9
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": 9
+                      }
+                    }
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "BARRIER"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&cZamknij"
+                      },
+                      "LORE": {
+                        "op": "lit",
+                        "v": ""
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_fill",
+                "a": {
+                  "MAT": {
+                    "op": "lit",
+                    "v": "BLACK_STAINED_GLASS_PANE"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "askReason",
+      "params": [
+        "p",
+        "nm"
+      ],
+      "body": [
+        {
+          "op": "pl_ask_chat",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "QUESTION": {
+              "op": "lit",
+              "v": "Napisz powód zgłoszenia na czacie (albo „anuluj”):"
+            },
+            "SECS": {
+              "op": "lit",
+              "v": 30
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "if",
+                "branches": [
+                  {
+                    "cond": {
+                      "op": "compare",
+                      "f": {
+                        "OP": "EQ"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "textcase",
+                          "f": {
+                            "CASE": "LOWERCASE"
+                          },
+                          "a": {
+                            "TEXT": {
+                              "op": "ctx_answer"
+                            }
+                          }
+                        },
+                        "B": {
+                          "op": "lit",
+                          "v": "anuluj"
+                        }
+                      }
+                    },
+                    "body": [
+                      {
+                        "op": "pl_msg",
+                        "a": {
+                          "P": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "p"
+                            }
+                          },
+                          "TEXT": {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&b» &7"
+                              },
+                              {
+                                "op": "lit",
+                                "v": "Zgłoszenie anulowane."
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "pl_cmd",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      },
+                      "CMD": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "report "
+                          },
+                          {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "nm"
+                            }
+                          },
+                          {
+                            "op": "lit",
+                            "v": " "
+                          },
+                          {
+                            "op": "ctx_answer"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "FAIL": [
+              {
+                "op": "pl_msg",
+                "a": {
+                  "P": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "p"
+                    }
+                  },
+                  "TEXT": {
+                    "op": "join",
+                    "items": [
+                      {
+                        "op": "lit",
+                        "v": "&b» &7"
+                      },
+                      {
+                        "op": "lit",
+                        "v": "Czas minął – zgłoszenie nie zostało wysłane."
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "zglos",
+    "title": "Zgłoszenie gracza – menu /zglos",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": [
+      "/zglos",
+      "/zgloszenie"
+    ]
+  }
+}

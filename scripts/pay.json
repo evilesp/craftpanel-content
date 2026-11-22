@@ -1,0 +1,2325 @@
+{
+  "format": 1,
+  "name": "pay",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "MIN_PAY"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 1
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "CONFIRM_FROM"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 10000
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdPay",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "pay"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdPay",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "zaplac"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdPay",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "przelej"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdBal",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "bal"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdBal",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "money"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdBal",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "saldo"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmdBal",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "portfel"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "cmdPay",
+      "params": [
+        "p",
+        "name",
+        "u",
+        "amt"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LT"
+                },
+                "a": {
+                  "A": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "ctx_args"
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 2
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Użycie: &e/pay <gracz> <kwota>"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Twoje saldo: "
+                        },
+                        {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&e"
+                            },
+                            {
+                              "op": "tx_format_number",
+                              "a": {
+                                "NUM": {
+                                  "op": "eco_balance",
+                                  "a": {
+                                    "P": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "p"
+                                      }
+                                    }
+                                  }
+                                },
+                                "DECIMALS": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              },
+                              "f": {
+                                "SEP": "SPACE"
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": " &6monet"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "LT"
+              },
+              "a": {
+                "A": {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "ctx_args"
+                    }
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 2
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "name"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ctx_arg",
+              "a": {
+                "N": {
+                  "op": "lit",
+                  "v": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "u"
+          },
+          "a": {
+            "VALUE": {
+              "op": "offline_uuid",
+              "a": {
+                "NAME": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "name"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "u"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": ""
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie znam gracza &f"
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "name"
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7 (musi być kiedyś na serwerze)."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "u"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "u"
+                    }
+                  },
+                  "B": {
+                    "op": "pl_uuid",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie możesz płacić samemu sobie."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "u"
+                  }
+                },
+                "B": {
+                  "op": "pl_uuid",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "not",
+                "a": {
+                  "BOOL": {
+                    "op": "tx_regex_match",
+                    "a": {
+                      "TEXT": {
+                        "op": "ctx_arg",
+                        "a": {
+                          "N": {
+                            "op": "lit",
+                            "v": 2
+                          }
+                        }
+                      },
+                      "PATTERN": {
+                        "op": "lit",
+                        "v": "^[0-9]{1,9}$"
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Kwota musi być liczbą całkowitą, np. &e/pay "
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "name"
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": " 250"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "not",
+              "a": {
+                "BOOL": {
+                  "op": "tx_regex_match",
+                  "a": {
+                    "TEXT": {
+                      "op": "ctx_arg",
+                      "a": {
+                        "N": {
+                          "op": "lit",
+                          "v": 2
+                        }
+                      }
+                    },
+                    "PATTERN": {
+                      "op": "lit",
+                      "v": "^[0-9]{1,9}$"
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "amt"
+          },
+          "a": {
+            "VALUE": {
+              "op": "tx_number",
+              "a": {
+                "TEXT": {
+                  "op": "ctx_arg",
+                  "a": {
+                    "N": {
+                      "op": "lit",
+                      "v": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LT"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "amt"
+                    }
+                  },
+                  "B": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "MIN_PAY"
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Minimalny przelew to "
+                        },
+                        {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&e"
+                            },
+                            {
+                              "op": "tx_format_number",
+                              "a": {
+                                "NUM": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "MIN_PAY"
+                                  }
+                                },
+                                "DECIMALS": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              },
+                              "f": {
+                                "SEP": "SPACE"
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": " &6monet"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "LT"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "amt"
+                  }
+                },
+                "B": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "MIN_PAY"
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "not",
+                "a": {
+                  "BOOL": {
+                    "op": "eco_has",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      },
+                      "AMOUNT": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "amt"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Masz za mało monet. Saldo: "
+                        },
+                        {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&e"
+                            },
+                            {
+                              "op": "tx_format_number",
+                              "a": {
+                                "NUM": {
+                                  "op": "eco_balance",
+                                  "a": {
+                                    "P": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "p"
+                                      }
+                                    }
+                                  }
+                                },
+                                "DECIMALS": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              },
+                              "f": {
+                                "SEP": "SPACE"
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": " &6monet"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "not",
+              "a": {
+                "BOOL": {
+                  "op": "eco_has",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "AMOUNT": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "amt"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "GTE"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "amt"
+                    }
+                  },
+                  "B": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "CONFIRM_FROM"
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "call",
+                  "name": "confirm",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "u"
+                      }
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "name"
+                      }
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "amt"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "call",
+              "name": "doPay",
+              "args": [
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "u"
+                  }
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "name"
+                  }
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "amt"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "confirm",
+      "params": [
+        "p",
+        "u",
+        "name",
+        "amt"
+      ],
+      "body": [
+        {
+          "op": "gui_open",
+          "a": {
+            "TITLE": {
+              "op": "lit",
+              "v": "&8&l✦ &0Potwierdź przelew"
+            },
+            "ROWS": {
+              "op": "lit",
+              "v": 3
+            },
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "gui_set",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 14
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "PLAYER_HEAD"
+                      },
+                      "NAME": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&f"
+                          },
+                          {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "name"
+                            }
+                          }
+                        ]
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&7Kwota: "
+                              },
+                              {
+                                "op": "join",
+                                "items": [
+                                  {
+                                    "op": "lit",
+                                    "v": "&e"
+                                  },
+                                  {
+                                    "op": "tx_format_number",
+                                    "a": {
+                                      "NUM": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "amt"
+                                        }
+                                      },
+                                      "DECIMALS": {
+                                        "op": "lit",
+                                        "v": 0
+                                      }
+                                    },
+                                    "f": {
+                                      "SEP": "SPACE"
+                                    }
+                                  },
+                                  {
+                                    "op": "lit",
+                                    "v": " &6monet"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": "&8Duży przelew wymaga potwierdzenia."
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 12
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "LIME_CONCRETE"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&a&lPotwierdzam"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&7Wyślij "
+                              },
+                              {
+                                "op": "join",
+                                "items": [
+                                  {
+                                    "op": "lit",
+                                    "v": "&e"
+                                  },
+                                  {
+                                    "op": "tx_format_number",
+                                    "a": {
+                                      "NUM": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "amt"
+                                        }
+                                      },
+                                      "DECIMALS": {
+                                        "op": "lit",
+                                        "v": 0
+                                      }
+                                    },
+                                    "f": {
+                                      "SEP": "SPACE"
+                                    }
+                                  },
+                                  {
+                                    "op": "lit",
+                                    "v": " &6monet"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "lit",
+                                "v": " &7do &f"
+                              },
+                              {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "name"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "TRUE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "call",
+                      "name": "doPay",
+                      "args": [
+                        {
+                          "op": "ctx_player"
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "u"
+                          }
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "name"
+                          }
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "amt"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 16
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "RED_CONCRETE"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&c&lAnuluj"
+                      },
+                      "LORE": {
+                        "op": "lit",
+                        "v": ""
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&b» &7"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Przelew anulowany."
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_fill",
+                "a": {
+                  "MAT": {
+                    "op": "lit",
+                    "v": "BLACK_STAINED_GLASS_PANE"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "doPay",
+      "params": [
+        "p",
+        "u",
+        "name",
+        "amt",
+        "r"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "eco_pay",
+                "a": {
+                  "FROM": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "p"
+                    }
+                  },
+                  "TO": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "u"
+                    }
+                  },
+                  "AMOUNT": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "amt"
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&a✔ &f"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Wysłano "
+                        },
+                        {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&e"
+                            },
+                            {
+                              "op": "tx_format_number",
+                              "a": {
+                                "NUM": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "amt"
+                                  }
+                                },
+                                "DECIMALS": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              },
+                              "f": {
+                                "SEP": "SPACE"
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": " &6monet"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&f do &e"
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "name"
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&f. Saldo: "
+                        },
+                        {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&e"
+                            },
+                            {
+                              "op": "tx_format_number",
+                              "a": {
+                                "NUM": {
+                                  "op": "eco_balance",
+                                  "a": {
+                                    "P": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "p"
+                                      }
+                                    }
+                                  }
+                                },
+                                "DECIMALS": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              },
+                              "f": {
+                                "SEP": "SPACE"
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": " &6monet"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "op": "pl_sound",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "SOUND": {
+                      "op": "lit",
+                      "v": "entity.experience_orb.pickup"
+                    },
+                    "PITCH": {
+                      "op": "lit",
+                      "v": 1.4
+                    }
+                  }
+                },
+                {
+                  "op": "var_set",
+                  "f": {
+                    "VAR": "r"
+                  },
+                  "a": {
+                    "VALUE": {
+                      "op": "pl_by_uuid",
+                      "a": {
+                        "UUID": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "u"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "if",
+                  "branches": [
+                    {
+                      "cond": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "NEQ"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "r"
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": null
+                          }
+                        }
+                      },
+                      "body": [
+                        {
+                          "op": "pl_msg",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "r"
+                              }
+                            },
+                            "TEXT": {
+                              "op": "join",
+                              "items": [
+                                {
+                                  "op": "lit",
+                                  "v": "&a+ &fOtrzymano "
+                                },
+                                {
+                                  "op": "join",
+                                  "items": [
+                                    {
+                                      "op": "lit",
+                                      "v": "&e"
+                                    },
+                                    {
+                                      "op": "tx_format_number",
+                                      "a": {
+                                        "NUM": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "amt"
+                                          }
+                                        },
+                                        "DECIMALS": {
+                                          "op": "lit",
+                                          "v": 0
+                                        }
+                                      },
+                                      "f": {
+                                        "SEP": "SPACE"
+                                      }
+                                    },
+                                    {
+                                      "op": "lit",
+                                      "v": " &6monet"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "op": "lit",
+                                  "v": "&f od &e"
+                                },
+                                {
+                                  "op": "pl_name",
+                                  "a": {
+                                    "P": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "p"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "op": "pl_sound",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "r"
+                              }
+                            },
+                            "SOUND": {
+                              "op": "lit",
+                              "v": "entity.player.levelup"
+                            },
+                            "PITCH": {
+                              "op": "lit",
+                              "v": 1.6
+                            }
+                          }
+                        },
+                        {
+                          "op": "pl_actionbar",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "r"
+                              }
+                            },
+                            "TEXT": {
+                              "op": "join",
+                              "items": [
+                                {
+                                  "op": "lit",
+                                  "v": "&a+"
+                                },
+                                {
+                                  "op": "tx_format_number",
+                                  "a": {
+                                    "NUM": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "amt"
+                                      }
+                                    },
+                                    "DECIMALS": {
+                                      "op": "lit",
+                                      "v": 0
+                                    }
+                                  },
+                                  "f": {
+                                    "SEP": "SPACE"
+                                  }
+                                },
+                                {
+                                  "op": "lit",
+                                  "v": " monet &7od "
+                                },
+                                {
+                                  "op": "pl_name",
+                                  "a": {
+                                    "P": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "p"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "pl_msg",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "TEXT": {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "lit",
+                      "v": "&c✖ &7"
+                    },
+                    {
+                      "op": "lit",
+                      "v": "Przelew się nie powiódł (za mało monet?)."
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cmdBal",
+      "params": [
+        "p",
+        "t",
+        "u",
+        "top",
+        "i",
+        "rank",
+        "row",
+        "tn"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "ctx_args"
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "var_set",
+                  "f": {
+                    "VAR": "top"
+                  },
+                  "a": {
+                    "VALUE": {
+                      "op": "eco_top",
+                      "a": {
+                        "COUNT": {
+                          "op": "lit",
+                          "v": 100
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "var_set",
+                  "f": {
+                    "VAR": "rank"
+                  },
+                  "a": {
+                    "VALUE": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  }
+                },
+                {
+                  "op": "if",
+                  "branches": [
+                    {
+                      "cond": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "LTE"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "lit",
+                            "v": 1
+                          },
+                          "B": {
+                            "op": "length",
+                            "a": {
+                              "VALUE": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "top"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "body": [
+                        {
+                          "op": "for",
+                          "f": {
+                            "VAR": "i"
+                          },
+                          "a": {
+                            "FROM": {
+                              "op": "lit",
+                              "v": 1
+                            },
+                            "TO": {
+                              "op": "length",
+                              "a": {
+                                "VALUE": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "top"
+                                  }
+                                }
+                              }
+                            },
+                            "BY": {
+                              "op": "lit",
+                              "v": 1
+                            }
+                          },
+                          "s": {
+                            "DO": [
+                              {
+                                "op": "if",
+                                "branches": [
+                                  {
+                                    "cond": {
+                                      "op": "compare",
+                                      "f": {
+                                        "OP": "EQ"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "map_get",
+                                          "a": {
+                                            "MAP": {
+                                              "op": "list_get",
+                                              "f": {
+                                                "MODE": "GET",
+                                                "WHERE": "FROM_START"
+                                              },
+                                              "a": {
+                                                "VALUE": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "top"
+                                                  }
+                                                },
+                                                "AT": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "i"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "KEY": {
+                                              "op": "lit",
+                                              "v": "uuid"
+                                            },
+                                            "DEFAULT": {
+                                              "op": "lit",
+                                              "v": ""
+                                            }
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "pl_uuid",
+                                          "a": {
+                                            "P": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "p"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "body": [
+                                      {
+                                        "op": "var_set",
+                                        "f": {
+                                          "VAR": "rank"
+                                        },
+                                        "a": {
+                                          "VALUE": {
+                                            "op": "var_get",
+                                            "f": {
+                                              "VAR": "i"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Saldo: "
+                        },
+                        {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&e"
+                            },
+                            {
+                              "op": "tx_format_number",
+                              "a": {
+                                "NUM": {
+                                  "op": "eco_balance",
+                                  "a": {
+                                    "P": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "p"
+                                      }
+                                    }
+                                  }
+                                },
+                                "DECIMALS": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              },
+                              "f": {
+                                "SEP": "SPACE"
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": " &6monet"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "ternary",
+                          "a": {
+                            "IF": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "GT"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "rank"
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              }
+                            },
+                            "THEN": {
+                              "op": "join",
+                              "items": [
+                                {
+                                  "op": "lit",
+                                  "v": " &8(&7miejsce &f#"
+                                },
+                                {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "rank"
+                                  }
+                                },
+                                {
+                                  "op": "lit",
+                                  "v": "&8)"
+                                }
+                              ]
+                            },
+                            "ELSE": {
+                              "op": "lit",
+                              "v": ""
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "var_set",
+              "f": {
+                "VAR": "tn"
+              },
+              "a": {
+                "VALUE": {
+                  "op": "ctx_arg",
+                  "a": {
+                    "N": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "op": "var_set",
+              "f": {
+                "VAR": "u"
+              },
+              "a": {
+                "VALUE": {
+                  "op": "offline_uuid",
+                  "a": {
+                    "NAME": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "tn"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "op": "if",
+              "branches": [
+                {
+                  "cond": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "EQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "u"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    }
+                  },
+                  "body": [
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&c✖ &7"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Nie znam gracza &f"
+                            },
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "tn"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&f"
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "tn"
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7 ma "
+                        },
+                        {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&e"
+                            },
+                            {
+                              "op": "tx_format_number",
+                              "a": {
+                                "NUM": {
+                                  "op": "eco_balance_uuid",
+                                  "a": {
+                                    "UUID": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "u"
+                                      }
+                                    }
+                                  }
+                                },
+                                "DECIMALS": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              },
+                              "f": {
+                                "SEP": "SPACE"
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": " &6monet"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "pay",
+    "title": "Przelewy /pay i saldo /bal",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": [
+      "/pay",
+      "/zaplac",
+      "/przelej",
+      "/bal",
+      "/money",
+      "/saldo",
+      "/portfel"
+    ]
+  }
+}

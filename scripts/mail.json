@@ -1,0 +1,1546 @@
+{
+  "format": 1,
+  "name": "mail",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "MAX_MAIL"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 30
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmd",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "mail"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "cmd",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "poczta"
+      }
+    },
+    {
+      "op": "ev_join",
+      "s": {
+        "DO": [
+          {
+            "op": "tm_after",
+            "a": {
+              "SECS": {
+                "op": "lit",
+                "v": 5
+              }
+            },
+            "s": {
+              "DO": [
+                {
+                  "op": "call",
+                  "name": "notify",
+                  "args": [
+                    {
+                      "op": "ctx_player"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "key",
+      "params": [
+        "u"
+      ],
+      "body": [],
+      "ret": {
+        "op": "join",
+        "items": [
+          {
+            "op": "lit",
+            "v": "mail."
+          },
+          {
+            "op": "var_get",
+            "f": {
+              "VAR": "u"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "notify",
+      "params": [
+        "p",
+        "n"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "n"
+          },
+          "a": {
+            "VALUE": {
+              "op": "length",
+              "a": {
+                "VALUE": {
+                  "op": "db_get",
+                  "a": {
+                    "KEY": {
+                      "op": "call",
+                      "name": "key",
+                      "args": [
+                        {
+                          "op": "pl_uuid",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "p"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "DEFAULT": {
+                      "op": "list",
+                      "items": []
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "GT"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "n"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Masz &e"
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "n"
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": " &7nieprzeczytanych wiadomości. Wpisz &e/mail&7, aby je odebrać."
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "op": "pl_sound",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "SOUND": {
+                      "op": "lit",
+                      "v": "entity.item.pickup"
+                    },
+                    "PITCH": {
+                      "op": "lit",
+                      "v": 1.2
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cmd",
+      "params": [
+        "p",
+        "sb"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "sb"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ternary",
+              "a": {
+                "IF": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "GT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "length",
+                      "a": {
+                        "VALUE": {
+                          "op": "ctx_args"
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  }
+                },
+                "THEN": {
+                  "op": "textcase",
+                  "f": {
+                    "CASE": "LOWERCASE"
+                  },
+                  "a": {
+                    "TEXT": {
+                      "op": "ctx_arg",
+                      "a": {
+                        "N": {
+                          "op": "lit",
+                          "v": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "ELSE": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "logic",
+                "f": {
+                  "OP": "OR"
+                },
+                "a": {
+                  "A": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "EQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "sb"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": "wyslij"
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "EQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "sb"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": "send"
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "call",
+                  "name": "send",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "branches": [
+                {
+                  "cond": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "EQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "sb"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": "wyczysc"
+                      }
+                    }
+                  },
+                  "body": [
+                    {
+                      "op": "db_delete",
+                      "a": {
+                        "KEY": {
+                          "op": "call",
+                          "name": "key",
+                          "args": [
+                            {
+                              "op": "pl_uuid",
+                              "a": {
+                                "P": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "p"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&a✔ &f"
+                            },
+                            {
+                              "op": "lit",
+                              "v": "Skrzynka wyczyszczona."
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "op": "call",
+                  "name": "read",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "send",
+      "params": [
+        "p",
+        "u",
+        "name",
+        "l",
+        "m",
+        "txt",
+        "o"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LT"
+                },
+                "a": {
+                  "A": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "ctx_args"
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 3
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Użycie: &e/mail wyslij <gracz> <tekst>"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "LT"
+              },
+              "a": {
+                "A": {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "ctx_args"
+                    }
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 3
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "name"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ctx_arg",
+              "a": {
+                "N": {
+                  "op": "lit",
+                  "v": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "u"
+          },
+          "a": {
+            "VALUE": {
+              "op": "offline_uuid",
+              "a": {
+                "NAME": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "name"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "u"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": ""
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie znam gracza &f"
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "name"
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7 (musi być kiedyś na serwerze)."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "u"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": ""
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "u"
+                    }
+                  },
+                  "B": {
+                    "op": "pl_uuid",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Nie wyślesz poczty do samego siebie."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "u"
+                  }
+                },
+                "B": {
+                  "op": "pl_uuid",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "txt"
+          },
+          "a": {
+            "VALUE": {
+              "op": "tx_strip_color",
+              "a": {
+                "TEXT": {
+                  "op": "tx_join_list",
+                  "a": {
+                    "LIST": {
+                      "op": "ls_slice",
+                      "a": {
+                        "LIST": {
+                          "op": "ctx_args"
+                        },
+                        "FROM": {
+                          "op": "lit",
+                          "v": 3
+                        },
+                        "TO": {
+                          "op": "lit",
+                          "v": 9999
+                        }
+                      }
+                    },
+                    "SEP": {
+                      "op": "lit",
+                      "v": " "
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "l"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_get",
+              "a": {
+                "KEY": {
+                  "op": "call",
+                  "name": "key",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "u"
+                      }
+                    }
+                  ]
+                },
+                "DEFAULT": {
+                  "op": "list",
+                  "items": []
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "GTE"
+                },
+                "a": {
+                  "A": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "l"
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "MAX_MAIL"
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Skrzynka tego gracza jest pełna."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "GTE"
+              },
+              "a": {
+                "A": {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "l"
+                      }
+                    }
+                  }
+                },
+                "B": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "MAX_MAIL"
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "m"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_new"
+            }
+          }
+        },
+        {
+          "op": "map_set",
+          "a": {
+            "MAP": {
+              "op": "var_get",
+              "f": {
+                "VAR": "m"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "from"
+            },
+            "VALUE": {
+              "op": "pl_name",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "map_set",
+          "a": {
+            "MAP": {
+              "op": "var_get",
+              "f": {
+                "VAR": "m"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "t"
+            },
+            "VALUE": {
+              "op": "tm_now"
+            }
+          }
+        },
+        {
+          "op": "map_set",
+          "a": {
+            "MAP": {
+              "op": "var_get",
+              "f": {
+                "VAR": "m"
+              }
+            },
+            "KEY": {
+              "op": "lit",
+              "v": "text"
+            },
+            "VALUE": {
+              "op": "var_get",
+              "f": {
+                "VAR": "txt"
+              }
+            }
+          }
+        },
+        {
+          "op": "ls_add",
+          "a": {
+            "LIST": {
+              "op": "var_get",
+              "f": {
+                "VAR": "l"
+              }
+            },
+            "ITEM": {
+              "op": "var_get",
+              "f": {
+                "VAR": "m"
+              }
+            }
+          }
+        },
+        {
+          "op": "db_set",
+          "a": {
+            "KEY": {
+              "op": "call",
+              "name": "key",
+              "args": [
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "u"
+                  }
+                }
+              ]
+            },
+            "VALUE": {
+              "op": "var_get",
+              "f": {
+                "VAR": "l"
+              }
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&a✔ &f"
+                },
+                {
+                  "op": "lit",
+                  "v": "Wysłano wiadomość do &e"
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "name"
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": "&f."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "o"
+          },
+          "a": {
+            "VALUE": {
+              "op": "pl_by_uuid",
+              "a": {
+                "UUID": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "u"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "NEQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "o"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": null
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "o"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&b✉ &7Nowa poczta od &f"
+                        },
+                        {
+                          "op": "pl_name",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "p"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7 – &e/mail"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "op": "pl_sound",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "o"
+                      }
+                    },
+                    "SOUND": {
+                      "op": "lit",
+                      "v": "entity.item.pickup"
+                    },
+                    "PITCH": {
+                      "op": "lit",
+                      "v": 1.4
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "read",
+      "params": [
+        "p",
+        "l",
+        "mm"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "l"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_get",
+              "a": {
+                "KEY": {
+                  "op": "call",
+                  "name": "key",
+                  "args": [
+                    {
+                      "op": "pl_uuid",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "DEFAULT": {
+                  "op": "list",
+                  "items": []
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "EQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "l"
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&b» &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Twoja skrzynka jest pusta."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "l"
+                      }
+                    }
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&8&m      &6 ✉ Poczta ("
+                },
+                {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "l"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": ") &8&m      "
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "foreach",
+          "f": {
+            "VAR": "mm"
+          },
+          "a": {
+            "LIST": {
+              "op": "var_get",
+              "f": {
+                "VAR": "l"
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "pl_msg",
+                "a": {
+                  "P": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "p"
+                    }
+                  },
+                  "TEXT": {
+                    "op": "join",
+                    "items": [
+                      {
+                        "op": "lit",
+                        "v": "&8• &e"
+                      },
+                      {
+                        "op": "map_get",
+                        "a": {
+                          "MAP": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "mm"
+                            }
+                          },
+                          "KEY": {
+                            "op": "lit",
+                            "v": "from"
+                          },
+                          "DEFAULT": {
+                            "op": "lit",
+                            "v": "?"
+                          }
+                        }
+                      },
+                      {
+                        "op": "lit",
+                        "v": " &8(&7"
+                      },
+                      {
+                        "op": "tm_since_text",
+                        "a": {
+                          "TIME": {
+                            "op": "map_get",
+                            "a": {
+                              "MAP": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "mm"
+                                }
+                              },
+                              "KEY": {
+                                "op": "lit",
+                                "v": "t"
+                              },
+                              "DEFAULT": {
+                                "op": "lit",
+                                "v": 0
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "op": "lit",
+                        "v": "&8): &f"
+                      },
+                      {
+                        "op": "map_get",
+                        "a": {
+                          "MAP": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "mm"
+                            }
+                          },
+                          "KEY": {
+                            "op": "lit",
+                            "v": "text"
+                          },
+                          "DEFAULT": {
+                            "op": "lit",
+                            "v": ""
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "db_delete",
+          "a": {
+            "KEY": {
+              "op": "call",
+              "name": "key",
+              "args": [
+                {
+                  "op": "pl_uuid",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "pl_sound",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "SOUND": {
+              "op": "lit",
+              "v": "entity.item.pickup"
+            },
+            "PITCH": {
+              "op": "lit",
+              "v": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "mail",
+    "title": "Poczta /mail (wiadomości dla offline graczy)",
+    "version": "1.0.0",
+    "craftbridge": "1.1.0",
+    "commands": [
+      "/mail",
+      "/poczta"
+    ]
+  }
+}

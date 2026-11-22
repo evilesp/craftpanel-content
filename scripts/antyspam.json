@@ -1,0 +1,1119 @@
+{
+  "format": 1,
+  "name": "antyspam",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "GAP_MS"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 1200
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "MAX_WARN"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 4
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "MUTE_SECS"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 60
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "LINKS"
+            },
+            "a": {
+              "VALUE": {
+                "op": "list",
+                "items": [
+                  {
+                    "op": "lit",
+                    "v": "http"
+                  },
+                  {
+                    "op": "lit",
+                    "v": "www."
+                  },
+                  {
+                    "op": "lit",
+                    "v": ".com"
+                  },
+                  {
+                    "op": "lit",
+                    "v": ".net"
+                  },
+                  {
+                    "op": "lit",
+                    "v": ".pl"
+                  },
+                  {
+                    "op": "lit",
+                    "v": ".gg/"
+                  },
+                  {
+                    "op": "lit",
+                    "v": ".org"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_chat",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "logic",
+                      "f": {
+                        "OP": "OR"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "pl_is_op",
+                          "a": {
+                            "P": {
+                              "op": "ctx_player"
+                            }
+                          }
+                        },
+                        "B": {
+                          "op": "pl_perm",
+                          "a": {
+                            "P": {
+                              "op": "ctx_player"
+                            },
+                            "PERM": {
+                              "op": "lit",
+                              "v": "craftpanel.admin"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "call",
+                    "name": "check",
+                    "args": [
+                      {
+                        "op": "ctx_player"
+                      },
+                      {
+                        "op": "ctx_message"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "hasLink",
+      "params": [
+        "m",
+        "lm",
+        "w"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "lm"
+          },
+          "a": {
+            "VALUE": {
+              "op": "textcase",
+              "f": {
+                "CASE": "LOWERCASE"
+              },
+              "a": {
+                "TEXT": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "m"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "foreach",
+          "f": {
+            "VAR": "w"
+          },
+          "a": {
+            "LIST": {
+              "op": "var_get",
+              "f": {
+                "VAR": "LINKS"
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "ifreturn",
+                "a": {
+                  "CONDITION": {
+                    "op": "tx_contains",
+                    "a": {
+                      "TEXT": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "lm"
+                        }
+                      },
+                      "FIND": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "w"
+                        }
+                      }
+                    }
+                  },
+                  "VALUE": {
+                    "op": "lit",
+                    "v": true
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "ret": {
+        "op": "lit",
+        "v": false
+      }
+    },
+    {
+      "name": "reason",
+      "params": [
+        "p",
+        "m",
+        "last"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "last"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_pget",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "sp_last"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "LT"
+              },
+              "a": {
+                "A": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "MINUS"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "tm_now"
+                    },
+                    "B": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "last"
+                      }
+                    }
+                  }
+                },
+                "B": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "GAP_MS"
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": "Pisz trochę wolniej."
+            }
+          }
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "EQ"
+              },
+              "a": {
+                "A": {
+                  "op": "textcase",
+                  "f": {
+                    "CASE": "LOWERCASE"
+                  },
+                  "a": {
+                    "TEXT": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "m"
+                      }
+                    }
+                  }
+                },
+                "B": {
+                  "op": "db_pget",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "KEY": {
+                      "op": "lit",
+                      "v": "sp_msg"
+                    },
+                    "DEFAULT": {
+                      "op": "lit",
+                      "v": ""
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": "Nie powtarzaj tej samej wiadomości."
+            }
+          }
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "call",
+              "name": "hasLink",
+              "args": [
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "m"
+                  }
+                }
+              ]
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": "Linki na czacie są zablokowane."
+            }
+          }
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "logic",
+              "f": {
+                "OP": "AND"
+              },
+              "a": {
+                "A": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "GTE"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "length",
+                      "a": {
+                        "VALUE": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "m"
+                          }
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 8
+                    }
+                  }
+                },
+                "B": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "EQ"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "textcase",
+                      "f": {
+                        "CASE": "UPPERCASE"
+                      },
+                      "a": {
+                        "TEXT": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "m"
+                          }
+                        }
+                      }
+                    },
+                    "B": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "m"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": "Nie pisz samymi WIELKIMI literami."
+            }
+          }
+        }
+      ],
+      "ret": {
+        "op": "lit",
+        "v": ""
+      }
+    },
+    {
+      "name": "check",
+      "params": [
+        "p",
+        "m",
+        "now",
+        "mute",
+        "why",
+        "n"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "now"
+          },
+          "a": {
+            "VALUE": {
+              "op": "tm_now"
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "mute"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_pget",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                },
+                "KEY": {
+                  "op": "lit",
+                  "v": "sp_mute"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "GT"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "mute"
+                    }
+                  },
+                  "B": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "now"
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "ctx_cancel"
+                },
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Czat wyciszony jeszcze &e"
+                        },
+                        {
+                          "op": "tm_duration_text",
+                          "a": {
+                            "MS": {
+                              "op": "arith",
+                              "f": {
+                                "OP": "MINUS"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "mute"
+                                  }
+                                },
+                                "B": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "now"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7 – spam."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "var_set",
+              "f": {
+                "VAR": "why"
+              },
+              "a": {
+                "VALUE": {
+                  "op": "call",
+                  "name": "reason",
+                  "args": [
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "m"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "op": "if",
+              "branches": [
+                {
+                  "cond": {
+                    "op": "compare",
+                    "f": {
+                      "OP": "NEQ"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "why"
+                        }
+                      },
+                      "B": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    }
+                  },
+                  "body": [
+                    {
+                      "op": "ctx_cancel"
+                    },
+                    {
+                      "op": "db_pset",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        "KEY": {
+                          "op": "lit",
+                          "v": "sp_warn"
+                        },
+                        "VALUE": {
+                          "op": "arith",
+                          "f": {
+                            "OP": "ADD"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "db_pget",
+                              "a": {
+                                "P": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "p"
+                                  }
+                                },
+                                "KEY": {
+                                  "op": "lit",
+                                  "v": "sp_warn"
+                                },
+                                "DEFAULT": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              }
+                            },
+                            "B": {
+                              "op": "lit",
+                              "v": 1
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_msg",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&c✖ &7"
+                            },
+                            {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "why"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "op": "pl_sound",
+                      "a": {
+                        "P": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "p"
+                          }
+                        },
+                        "SOUND": {
+                          "op": "lit",
+                          "v": "block.note_block.bass"
+                        },
+                        "PITCH": {
+                          "op": "lit",
+                          "v": 0.8
+                        }
+                      }
+                    },
+                    {
+                      "op": "if",
+                      "branches": [
+                        {
+                          "cond": {
+                            "op": "compare",
+                            "f": {
+                              "OP": "GTE"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "db_pget",
+                                "a": {
+                                  "P": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "p"
+                                    }
+                                  },
+                                  "KEY": {
+                                    "op": "lit",
+                                    "v": "sp_warn"
+                                  },
+                                  "DEFAULT": {
+                                    "op": "lit",
+                                    "v": 0
+                                  }
+                                }
+                              },
+                              "B": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "MAX_WARN"
+                                }
+                              }
+                            }
+                          },
+                          "body": [
+                            {
+                              "op": "db_pset",
+                              "a": {
+                                "P": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "p"
+                                  }
+                                },
+                                "KEY": {
+                                  "op": "lit",
+                                  "v": "sp_mute"
+                                },
+                                "VALUE": {
+                                  "op": "arith",
+                                  "f": {
+                                    "OP": "ADD"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "now"
+                                      }
+                                    },
+                                    "B": {
+                                      "op": "arith",
+                                      "f": {
+                                        "OP": "MULTIPLY"
+                                      },
+                                      "a": {
+                                        "A": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "MUTE_SECS"
+                                          }
+                                        },
+                                        "B": {
+                                          "op": "lit",
+                                          "v": 1000
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "op": "db_pset",
+                              "a": {
+                                "P": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "p"
+                                  }
+                                },
+                                "KEY": {
+                                  "op": "lit",
+                                  "v": "sp_warn"
+                                },
+                                "VALUE": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              }
+                            },
+                            {
+                              "op": "pl_msg",
+                              "a": {
+                                "P": {
+                                  "op": "var_get",
+                                  "f": {
+                                    "VAR": "p"
+                                  }
+                                },
+                                "TEXT": {
+                                  "op": "join",
+                                  "items": [
+                                    {
+                                      "op": "lit",
+                                      "v": "&c✖ &7"
+                                    },
+                                    {
+                                      "op": "lit",
+                                      "v": "Dostajesz &cwyciszenie &7na &e"
+                                    },
+                                    {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "MUTE_SECS"
+                                      }
+                                    },
+                                    {
+                                      "op": "lit",
+                                      "v": " s&7."
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "op": "foreach",
+                              "f": {
+                                "VAR": "n"
+                              },
+                              "a": {
+                                "LIST": {
+                                  "op": "pl_online"
+                                }
+                              },
+                              "s": {
+                                "DO": [
+                                  {
+                                    "op": "if",
+                                    "branches": [
+                                      {
+                                        "cond": {
+                                          "op": "logic",
+                                          "f": {
+                                            "OP": "OR"
+                                          },
+                                          "a": {
+                                            "A": {
+                                              "op": "pl_is_op",
+                                              "a": {
+                                                "P": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "n"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "B": {
+                                              "op": "pl_perm",
+                                              "a": {
+                                                "P": {
+                                                  "op": "var_get",
+                                                  "f": {
+                                                    "VAR": "n"
+                                                  }
+                                                },
+                                                "PERM": {
+                                                  "op": "lit",
+                                                  "v": "craftpanel.admin"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "body": [
+                                          {
+                                            "op": "pl_msg",
+                                            "a": {
+                                              "P": {
+                                                "op": "var_get",
+                                                "f": {
+                                                  "VAR": "n"
+                                                }
+                                              },
+                                              "TEXT": {
+                                                "op": "join",
+                                                "items": [
+                                                  {
+                                                    "op": "lit",
+                                                    "v": "&b» &7"
+                                                  },
+                                                  {
+                                                    "op": "lit",
+                                                    "v": "&7[AntySpam] &f"
+                                                  },
+                                                  {
+                                                    "op": "pl_name",
+                                                    "a": {
+                                                      "P": {
+                                                        "op": "var_get",
+                                                        "f": {
+                                                          "VAR": "p"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  {
+                                                    "op": "lit",
+                                                    "v": "&7 wyciszony na &e"
+                                                  },
+                                                  {
+                                                    "op": "var_get",
+                                                    "f": {
+                                                      "VAR": "MUTE_SECS"
+                                                    }
+                                                  },
+                                                  {
+                                                    "op": "lit",
+                                                    "v": " s &7(spam)."
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "op": "if",
+                  "branches": [
+                    {
+                      "cond": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "GT"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "arith",
+                            "f": {
+                              "OP": "MINUS"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "now"
+                                }
+                              },
+                              "B": {
+                                "op": "db_pget",
+                                "a": {
+                                  "P": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "p"
+                                    }
+                                  },
+                                  "KEY": {
+                                    "op": "lit",
+                                    "v": "sp_last"
+                                  },
+                                  "DEFAULT": {
+                                    "op": "lit",
+                                    "v": 0
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": 15000
+                          }
+                        }
+                      },
+                      "body": [
+                        {
+                          "op": "db_pset",
+                          "a": {
+                            "P": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "p"
+                              }
+                            },
+                            "KEY": {
+                              "op": "lit",
+                              "v": "sp_warn"
+                            },
+                            "VALUE": {
+                              "op": "lit",
+                              "v": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "db_pset",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "KEY": {
+                      "op": "lit",
+                      "v": "sp_last"
+                    },
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "now"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "db_pset",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "KEY": {
+                      "op": "lit",
+                      "v": "sp_msg"
+                    },
+                    "VALUE": {
+                      "op": "textcase",
+                      "f": {
+                        "CASE": "LOWERCASE"
+                      },
+                      "a": {
+                        "TEXT": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "m"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "antyspam",
+    "title": "Anty-spam czatu",
+    "version": "1.0.0",
+    "craftbridge": "1.0.0",
+    "commands": []
+  }
+}

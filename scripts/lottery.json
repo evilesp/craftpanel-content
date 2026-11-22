@@ -1,0 +1,3453 @@
+{
+  "format": 1,
+  "name": "lottery",
+  "handlers": [
+    {
+      "op": "ev_load",
+      "s": {
+        "DO": [
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "TICKET"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 100
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "MAX_TICKETS"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 50
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "EVERY_MIN"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 30
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "FEE"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 10
+              }
+            }
+          },
+          {
+            "op": "var_set",
+            "f": {
+              "VAR": "MIN_PLAYERS"
+            },
+            "a": {
+              "VALUE": {
+                "op": "lit",
+                "v": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "if",
+                    "branches": [
+                      {
+                        "cond": {
+                          "op": "logic",
+                          "f": {
+                            "OP": "AND"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "GT"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "length",
+                                  "a": {
+                                    "VALUE": {
+                                      "op": "ctx_args"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": 1
+                                }
+                              }
+                            },
+                            "B": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "EQ"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "textcase",
+                                  "f": {
+                                    "CASE": "LOWERCASE"
+                                  },
+                                  "a": {
+                                    "TEXT": {
+                                      "op": "ctx_arg",
+                                      "a": {
+                                        "N": {
+                                          "op": "lit",
+                                          "v": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": "buy"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "body": [
+                          {
+                            "op": "call",
+                            "name": "buy",
+                            "args": [
+                              {
+                                "op": "ctx_player"
+                              },
+                              {
+                                "op": "call",
+                                "name": "parse",
+                                "args": [
+                                  {
+                                    "op": "ctx_arg",
+                                    "a": {
+                                      "N": {
+                                        "op": "lit",
+                                        "v": 2
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "call",
+                        "name": "menu",
+                        "args": [
+                          {
+                            "op": "ctx_player"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "lottery"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "if",
+                    "branches": [
+                      {
+                        "cond": {
+                          "op": "logic",
+                          "f": {
+                            "OP": "AND"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "GT"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "length",
+                                  "a": {
+                                    "VALUE": {
+                                      "op": "ctx_args"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": 1
+                                }
+                              }
+                            },
+                            "B": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "EQ"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "textcase",
+                                  "f": {
+                                    "CASE": "LOWERCASE"
+                                  },
+                                  "a": {
+                                    "TEXT": {
+                                      "op": "ctx_arg",
+                                      "a": {
+                                        "N": {
+                                          "op": "lit",
+                                          "v": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": "buy"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "body": [
+                          {
+                            "op": "call",
+                            "name": "buy",
+                            "args": [
+                              {
+                                "op": "ctx_player"
+                              },
+                              {
+                                "op": "call",
+                                "name": "parse",
+                                "args": [
+                                  {
+                                    "op": "ctx_arg",
+                                    "a": {
+                                      "N": {
+                                        "op": "lit",
+                                        "v": 2
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "call",
+                        "name": "menu",
+                        "args": [
+                          {
+                            "op": "ctx_player"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "loteria"
+      }
+    },
+    {
+      "op": "ev_command",
+      "s": {
+        "DO": [
+          {
+            "op": "if",
+            "branches": [
+              {
+                "cond": {
+                  "op": "not",
+                  "a": {
+                    "BOOL": {
+                      "op": "ctx_console"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "op": "if",
+                    "branches": [
+                      {
+                        "cond": {
+                          "op": "logic",
+                          "f": {
+                            "OP": "AND"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "GT"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "length",
+                                  "a": {
+                                    "VALUE": {
+                                      "op": "ctx_args"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": 1
+                                }
+                              }
+                            },
+                            "B": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "EQ"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "textcase",
+                                  "f": {
+                                    "CASE": "LOWERCASE"
+                                  },
+                                  "a": {
+                                    "TEXT": {
+                                      "op": "ctx_arg",
+                                      "a": {
+                                        "N": {
+                                          "op": "lit",
+                                          "v": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "op": "lit",
+                                  "v": "buy"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "body": [
+                          {
+                            "op": "call",
+                            "name": "buy",
+                            "args": [
+                              {
+                                "op": "ctx_player"
+                              },
+                              {
+                                "op": "call",
+                                "name": "parse",
+                                "args": [
+                                  {
+                                    "op": "ctx_arg",
+                                    "a": {
+                                      "N": {
+                                        "op": "lit",
+                                        "v": 2
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "call",
+                        "name": "menu",
+                        "args": [
+                          {
+                            "op": "ctx_player"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "f": {
+        "NAME": "los"
+      }
+    },
+    {
+      "op": "ev_timer",
+      "s": {
+        "DO": [
+          {
+            "op": "call",
+            "name": "tick",
+            "args": []
+          }
+        ]
+      },
+      "f": {
+        "SECS": 5
+      }
+    }
+  ],
+  "functions": [
+    {
+      "name": "parse",
+      "params": [
+        "t"
+      ],
+      "body": [],
+      "ret": {
+        "op": "ternary",
+        "a": {
+          "IF": {
+            "op": "tx_regex_match",
+            "a": {
+              "TEXT": {
+                "op": "var_get",
+                "f": {
+                  "VAR": "t"
+                }
+              },
+              "PATTERN": {
+                "op": "lit",
+                "v": "^[0-9]{1,9}$"
+              }
+            }
+          },
+          "THEN": {
+            "op": "tx_number",
+            "a": {
+              "TEXT": {
+                "op": "var_get",
+                "f": {
+                  "VAR": "t"
+                }
+              }
+            }
+          },
+          "ELSE": {
+            "op": "lit",
+            "v": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "nextAt",
+      "params": [
+        "n"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "n"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_get",
+              "a": {
+                "KEY": {
+                  "op": "lit",
+                  "v": "lot.next"
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LT"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "n"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 1
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "var_set",
+                  "f": {
+                    "VAR": "n"
+                  },
+                  "a": {
+                    "VALUE": {
+                      "op": "arith",
+                      "f": {
+                        "OP": "ADD"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "tm_now"
+                        },
+                        "B": {
+                          "op": "arith",
+                          "f": {
+                            "OP": "MULTIPLY"
+                          },
+                          "a": {
+                            "A": {
+                              "op": "var_get",
+                              "f": {
+                                "VAR": "EVERY_MIN"
+                              }
+                            },
+                            "B": {
+                              "op": "lit",
+                              "v": 60000
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "db_set",
+                  "a": {
+                    "KEY": {
+                      "op": "lit",
+                      "v": "lot.next"
+                    },
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "n"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": {
+        "op": "var_get",
+        "f": {
+          "VAR": "n"
+        }
+      }
+    },
+    {
+      "name": "total",
+      "params": [
+        "t",
+        "ks",
+        "k",
+        "s"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "t"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_get",
+              "a": {
+                "KEY": {
+                  "op": "lit",
+                  "v": "lot.t"
+                },
+                "DEFAULT": {
+                  "op": "map_new"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "ks"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_keys",
+              "a": {
+                "MAP": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "t"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "s"
+          },
+          "a": {
+            "VALUE": {
+              "op": "lit",
+              "v": 0
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LTE"
+                },
+                "a": {
+                  "A": {
+                    "op": "lit",
+                    "v": 1
+                  },
+                  "B": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "ks"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "for",
+                  "f": {
+                    "VAR": "k"
+                  },
+                  "a": {
+                    "FROM": {
+                      "op": "lit",
+                      "v": 1
+                    },
+                    "TO": {
+                      "op": "length",
+                      "a": {
+                        "VALUE": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "ks"
+                          }
+                        }
+                      }
+                    },
+                    "BY": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  },
+                  "s": {
+                    "DO": [
+                      {
+                        "op": "var_set",
+                        "f": {
+                          "VAR": "s"
+                        },
+                        "a": {
+                          "VALUE": {
+                            "op": "arith",
+                            "f": {
+                              "OP": "ADD"
+                            },
+                            "a": {
+                              "A": {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "s"
+                                }
+                              },
+                              "B": {
+                                "op": "map_get",
+                                "a": {
+                                  "MAP": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "t"
+                                    }
+                                  },
+                                  "KEY": {
+                                    "op": "list_get",
+                                    "f": {
+                                      "MODE": "GET",
+                                      "WHERE": "FROM_START"
+                                    },
+                                    "a": {
+                                      "VALUE": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "ks"
+                                        }
+                                      },
+                                      "AT": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "k"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "DEFAULT": {
+                                    "op": "lit",
+                                    "v": 0
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": {
+        "op": "var_get",
+        "f": {
+          "VAR": "s"
+        }
+      }
+    },
+    {
+      "name": "pool",
+      "params": [],
+      "body": [],
+      "ret": {
+        "op": "arith",
+        "f": {
+          "OP": "ADD"
+        },
+        "a": {
+          "A": {
+            "op": "db_get",
+            "a": {
+              "KEY": {
+                "op": "lit",
+                "v": "lot.carry"
+              },
+              "DEFAULT": {
+                "op": "lit",
+                "v": 0
+              }
+            }
+          },
+          "B": {
+            "op": "round",
+            "f": {
+              "OP": "ROUNDDOWN"
+            },
+            "a": {
+              "NUM": {
+                "op": "arith",
+                "f": {
+                  "OP": "DIVIDE"
+                },
+                "a": {
+                  "A": {
+                    "op": "arith",
+                    "f": {
+                      "OP": "MULTIPLY"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "arith",
+                        "f": {
+                          "OP": "MULTIPLY"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "call",
+                            "name": "total",
+                            "args": []
+                          },
+                          "B": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "TICKET"
+                            }
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "arith",
+                        "f": {
+                          "OP": "MINUS"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "lit",
+                            "v": 100
+                          },
+                          "B": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "FEE"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 100
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "buy",
+      "params": [
+        "p",
+        "n",
+        "t",
+        "have",
+        "k"
+      ],
+      "body": [
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LT"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "n"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 1
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Podaj liczbę biletów: &e/lottery buy <ilość>"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "LT"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "n"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 1
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "t"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_get",
+              "a": {
+                "KEY": {
+                  "op": "lit",
+                  "v": "lot.t"
+                },
+                "DEFAULT": {
+                  "op": "map_new"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "k"
+          },
+          "a": {
+            "VALUE": {
+              "op": "pl_uuid",
+              "a": {
+                "P": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "have"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_get",
+              "a": {
+                "MAP": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "t"
+                  }
+                },
+                "KEY": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "k"
+                  }
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "n"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ternary",
+              "a": {
+                "IF": {
+                  "op": "compare",
+                  "f": {
+                    "OP": "LT"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "n"
+                      }
+                    },
+                    "B": {
+                      "op": "arith",
+                      "f": {
+                        "OP": "MINUS"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "MAX_TICKETS"
+                          }
+                        },
+                        "B": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "have"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "THEN": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "n"
+                  }
+                },
+                "ELSE": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "MINUS"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "MAX_TICKETS"
+                      }
+                    },
+                    "B": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "have"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LT"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "n"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 1
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Masz już maksymalną liczbę biletów ("
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "MAX_TICKETS"
+                          }
+                        },
+                        {
+                          "op": "lit",
+                          "v": ")."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "LT"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "n"
+                  }
+                },
+                "B": {
+                  "op": "lit",
+                  "v": 1
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "not",
+                "a": {
+                  "BOOL": {
+                    "op": "eco_has",
+                    "a": {
+                      "P": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "p"
+                        }
+                      },
+                      "AMOUNT": {
+                        "op": "arith",
+                        "f": {
+                          "OP": "MULTIPLY"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "n"
+                            }
+                          },
+                          "B": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "TICKET"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_msg",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&c✖ &7"
+                        },
+                        {
+                          "op": "lit",
+                          "v": "Potrzebujesz "
+                        },
+                        {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&e"
+                            },
+                            {
+                              "op": "tx_format_number",
+                              "a": {
+                                "NUM": {
+                                  "op": "arith",
+                                  "f": {
+                                    "OP": "MULTIPLY"
+                                  },
+                                  "a": {
+                                    "A": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "n"
+                                      }
+                                    },
+                                    "B": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "TICKET"
+                                      }
+                                    }
+                                  }
+                                },
+                                "DECIMALS": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              },
+                              "f": {
+                                "SEP": "SPACE"
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": " &6monet"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7, masz "
+                        },
+                        {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&e"
+                            },
+                            {
+                              "op": "tx_format_number",
+                              "a": {
+                                "NUM": {
+                                  "op": "eco_balance",
+                                  "a": {
+                                    "P": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "p"
+                                      }
+                                    }
+                                  }
+                                },
+                                "DECIMALS": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              },
+                              "f": {
+                                "SEP": "SPACE"
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": " &6monet"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "not",
+              "a": {
+                "BOOL": {
+                  "op": "eco_has",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    },
+                    "AMOUNT": {
+                      "op": "arith",
+                      "f": {
+                        "OP": "MULTIPLY"
+                      },
+                      "a": {
+                        "A": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "n"
+                          }
+                        },
+                        "B": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "TICKET"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "eco_take",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "AMOUNT": {
+              "op": "arith",
+              "f": {
+                "OP": "MULTIPLY"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "n"
+                  }
+                },
+                "B": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "TICKET"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "map_set",
+          "a": {
+            "MAP": {
+              "op": "var_get",
+              "f": {
+                "VAR": "t"
+              }
+            },
+            "KEY": {
+              "op": "var_get",
+              "f": {
+                "VAR": "k"
+              }
+            },
+            "VALUE": {
+              "op": "arith",
+              "f": {
+                "OP": "ADD"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "have"
+                  }
+                },
+                "B": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "n"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "db_set",
+          "a": {
+            "KEY": {
+              "op": "lit",
+              "v": "lot.t"
+            },
+            "VALUE": {
+              "op": "var_get",
+              "f": {
+                "VAR": "t"
+              }
+            }
+          }
+        },
+        {
+          "op": "pl_msg",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&a✔ &f"
+                },
+                {
+                  "op": "lit",
+                  "v": "Kupiono &e"
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "n"
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": "&f bilet(ów). Pula: "
+                },
+                {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "lit",
+                      "v": "&e"
+                    },
+                    {
+                      "op": "tx_format_number",
+                      "a": {
+                        "NUM": {
+                          "op": "call",
+                          "name": "pool",
+                          "args": []
+                        },
+                        "DECIMALS": {
+                          "op": "lit",
+                          "v": 0
+                        }
+                      },
+                      "f": {
+                        "SEP": "SPACE"
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": " &6monet"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "pl_sound",
+          "a": {
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            },
+            "SOUND": {
+              "op": "lit",
+              "v": "entity.experience_orb.pickup"
+            },
+            "PITCH": {
+              "op": "lit",
+              "v": 1.2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "params": [
+        "p",
+        "mine",
+        "left"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "mine"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_get",
+              "a": {
+                "MAP": {
+                  "op": "db_get",
+                  "a": {
+                    "KEY": {
+                      "op": "lit",
+                      "v": "lot.t"
+                    },
+                    "DEFAULT": {
+                      "op": "map_new"
+                    }
+                  }
+                },
+                "KEY": {
+                  "op": "pl_uuid",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "p"
+                      }
+                    }
+                  }
+                },
+                "DEFAULT": {
+                  "op": "lit",
+                  "v": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "left"
+          },
+          "a": {
+            "VALUE": {
+              "op": "arith",
+              "f": {
+                "OP": "MINUS"
+              },
+              "a": {
+                "A": {
+                  "op": "call",
+                  "name": "nextAt",
+                  "args": []
+                },
+                "B": {
+                  "op": "tm_now"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "gui_open",
+          "a": {
+            "TITLE": {
+              "op": "lit",
+              "v": "&8&l✦ &0Loteria"
+            },
+            "ROWS": {
+              "op": "lit",
+              "v": 3
+            },
+            "P": {
+              "op": "var_get",
+              "f": {
+                "VAR": "p"
+              }
+            }
+          },
+          "s": {
+            "DO": [
+              {
+                "op": "gui_set",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 4
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "GOLD_BLOCK"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&6&lPula loterii"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&e"
+                              },
+                              {
+                                "op": "tx_format_number",
+                                "a": {
+                                  "NUM": {
+                                    "op": "call",
+                                    "name": "pool",
+                                    "args": []
+                                  },
+                                  "DECIMALS": {
+                                    "op": "lit",
+                                    "v": 0
+                                  }
+                                },
+                                "f": {
+                                  "SEP": "SPACE"
+                                }
+                              },
+                              {
+                                "op": "lit",
+                                "v": " &6monet"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": ""
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&7Bilet: "
+                              },
+                              {
+                                "op": "join",
+                                "items": [
+                                  {
+                                    "op": "lit",
+                                    "v": "&e"
+                                  },
+                                  {
+                                    "op": "tx_format_number",
+                                    "a": {
+                                      "NUM": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "TICKET"
+                                        }
+                                      },
+                                      "DECIMALS": {
+                                        "op": "lit",
+                                        "v": 0
+                                      }
+                                    },
+                                    "f": {
+                                      "SEP": "SPACE"
+                                    }
+                                  },
+                                  {
+                                    "op": "lit",
+                                    "v": " &6monet"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&7Wszystkich biletów: &f"
+                              },
+                              {
+                                "op": "call",
+                                "name": "total",
+                                "args": []
+                              }
+                            ]
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&7Twoje bilety: &a"
+                              },
+                              {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "mine"
+                                }
+                              },
+                              {
+                                "op": "lit",
+                                "v": "&7/"
+                              },
+                              {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "MAX_TICKETS"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "lit",
+                            "v": ""
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&7Losowanie za: &f"
+                              },
+                              {
+                                "op": "tm_duration_text",
+                                "a": {
+                                  "MS": {
+                                    "op": "ternary",
+                                    "a": {
+                                      "IF": {
+                                        "op": "compare",
+                                        "f": {
+                                          "OP": "GT"
+                                        },
+                                        "a": {
+                                          "A": {
+                                            "op": "lit",
+                                            "v": 0
+                                          },
+                                          "B": {
+                                            "op": "var_get",
+                                            "f": {
+                                              "VAR": "left"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "THEN": {
+                                        "op": "lit",
+                                        "v": 0
+                                      },
+                                      "ELSE": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "left"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "op": "lit",
+                            "v": "|"
+                          },
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&8Prowizja "
+                              },
+                              {
+                                "op": "var_get",
+                                "f": {
+                                  "VAR": "FEE"
+                                }
+                              },
+                              {
+                                "op": "lit",
+                                "v": "%"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "TRUE"
+                    }
+                  }
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 11
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "PAPER"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&a&l+1 bilet"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Koszt: "
+                          },
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&e"
+                              },
+                              {
+                                "op": "tx_format_number",
+                                "a": {
+                                  "NUM": {
+                                    "op": "var_get",
+                                    "f": {
+                                      "VAR": "TICKET"
+                                    }
+                                  },
+                                  "DECIMALS": {
+                                    "op": "lit",
+                                    "v": 0
+                                  }
+                                },
+                                "f": {
+                                  "SEP": "SPACE"
+                                }
+                              },
+                              {
+                                "op": "lit",
+                                "v": " &6monet"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "call",
+                      "name": "buy",
+                      "args": [
+                        {
+                          "op": "ctx_player"
+                        },
+                        {
+                          "op": "lit",
+                          "v": 1
+                        }
+                      ]
+                    },
+                    {
+                      "op": "call",
+                      "name": "menu",
+                      "args": [
+                        {
+                          "op": "ctx_player"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 12
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "PAPER"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&a&l+5 biletów"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Koszt: "
+                          },
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&e"
+                              },
+                              {
+                                "op": "tx_format_number",
+                                "a": {
+                                  "NUM": {
+                                    "op": "arith",
+                                    "f": {
+                                      "OP": "MULTIPLY"
+                                    },
+                                    "a": {
+                                      "A": {
+                                        "op": "lit",
+                                        "v": 5
+                                      },
+                                      "B": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "TICKET"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "DECIMALS": {
+                                    "op": "lit",
+                                    "v": 0
+                                  }
+                                },
+                                "f": {
+                                  "SEP": "SPACE"
+                                }
+                              },
+                              {
+                                "op": "lit",
+                                "v": " &6monet"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 5
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "call",
+                      "name": "buy",
+                      "args": [
+                        {
+                          "op": "ctx_player"
+                        },
+                        {
+                          "op": "lit",
+                          "v": 5
+                        }
+                      ]
+                    },
+                    {
+                      "op": "call",
+                      "name": "menu",
+                      "args": [
+                        {
+                          "op": "ctx_player"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 14
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "PAPER"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&a&l+10 biletów"
+                      },
+                      "LORE": {
+                        "op": "join",
+                        "items": [
+                          {
+                            "op": "lit",
+                            "v": "&7Koszt: "
+                          },
+                          {
+                            "op": "join",
+                            "items": [
+                              {
+                                "op": "lit",
+                                "v": "&e"
+                              },
+                              {
+                                "op": "tx_format_number",
+                                "a": {
+                                  "NUM": {
+                                    "op": "arith",
+                                    "f": {
+                                      "OP": "MULTIPLY"
+                                    },
+                                    "a": {
+                                      "A": {
+                                        "op": "lit",
+                                        "v": 10
+                                      },
+                                      "B": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "TICKET"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "DECIMALS": {
+                                    "op": "lit",
+                                    "v": 0
+                                  }
+                                },
+                                "f": {
+                                  "SEP": "SPACE"
+                                }
+                              },
+                              {
+                                "op": "lit",
+                                "v": " &6monet"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 10
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "call",
+                      "name": "buy",
+                      "args": [
+                        {
+                          "op": "ctx_player"
+                        },
+                        {
+                          "op": "lit",
+                          "v": 10
+                        }
+                      ]
+                    },
+                    {
+                      "op": "call",
+                      "name": "menu",
+                      "args": [
+                        {
+                          "op": "ctx_player"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 15
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "PAPER"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&a&lMaksimum"
+                      },
+                      "LORE": {
+                        "op": "lit",
+                        "v": "&7Dokup do limitu"
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "TRUE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "call",
+                      "name": "buy",
+                      "args": [
+                        {
+                          "op": "ctx_player"
+                        },
+                        {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "MAX_TICKETS"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "op": "call",
+                      "name": "menu",
+                      "args": [
+                        {
+                          "op": "ctx_player"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_button",
+                "a": {
+                  "SLOT": {
+                    "op": "lit",
+                    "v": 27
+                  },
+                  "ITEM": {
+                    "op": "it_make",
+                    "a": {
+                      "MAT": {
+                        "op": "lit",
+                        "v": "BARRIER"
+                      },
+                      "NAME": {
+                        "op": "lit",
+                        "v": "&cZamknij"
+                      },
+                      "LORE": {
+                        "op": "lit",
+                        "v": ""
+                      },
+                      "AMOUNT": {
+                        "op": "lit",
+                        "v": 1
+                      },
+                      "TAG": {
+                        "op": "lit",
+                        "v": ""
+                      }
+                    },
+                    "f": {
+                      "GLOW": "FALSE"
+                    }
+                  }
+                },
+                "s": {
+                  "DO": [
+                    {
+                      "op": "gui_close",
+                      "a": {
+                        "P": {
+                          "op": "ctx_player"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "gui_fill",
+                "a": {
+                  "MAT": {
+                    "op": "lit",
+                    "v": "BLACK_STAINED_GLASS_PANE"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "tick",
+      "params": [
+        "next",
+        "left",
+        "x"
+      ],
+      "body": [
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "next"
+          },
+          "a": {
+            "VALUE": {
+              "op": "call",
+              "name": "nextAt",
+              "args": []
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "left"
+          },
+          "a": {
+            "VALUE": {
+              "op": "arith",
+              "f": {
+                "OP": "MINUS"
+              },
+              "a": {
+                "A": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "next"
+                  }
+                },
+                "B": {
+                  "op": "tm_now"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LTE"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "left"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": 0
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "call",
+                  "name": "draw",
+                  "args": []
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "branches": [
+                {
+                  "cond": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "AND"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "LTE"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "left"
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": 60000
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "NEQ"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "db_get",
+                            "a": {
+                              "KEY": {
+                                "op": "lit",
+                                "v": "lot.w60"
+                              },
+                              "DEFAULT": {
+                                "op": "lit",
+                                "v": 0
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "next"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body": [
+                    {
+                      "op": "db_set",
+                      "a": {
+                        "KEY": {
+                          "op": "lit",
+                          "v": "lot.w60"
+                        },
+                        "VALUE": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "next"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "ch_broadcast",
+                      "a": {
+                        "TEXT": {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&6✦ &eLoteria: &7losowanie za &f60 s &7– pula "
+                            },
+                            {
+                              "op": "join",
+                              "items": [
+                                {
+                                  "op": "lit",
+                                  "v": "&e"
+                                },
+                                {
+                                  "op": "tx_format_number",
+                                  "a": {
+                                    "NUM": {
+                                      "op": "call",
+                                      "name": "pool",
+                                      "args": []
+                                    },
+                                    "DECIMALS": {
+                                      "op": "lit",
+                                      "v": 0
+                                    }
+                                  },
+                                  "f": {
+                                    "SEP": "SPACE"
+                                  }
+                                },
+                                {
+                                  "op": "lit",
+                                  "v": " &6monet"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "lit",
+                              "v": "&7! &f/lottery"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "if",
+              "branches": [
+                {
+                  "cond": {
+                    "op": "logic",
+                    "f": {
+                      "OP": "AND"
+                    },
+                    "a": {
+                      "A": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "LTE"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "left"
+                            }
+                          },
+                          "B": {
+                            "op": "lit",
+                            "v": 10000
+                          }
+                        }
+                      },
+                      "B": {
+                        "op": "compare",
+                        "f": {
+                          "OP": "NEQ"
+                        },
+                        "a": {
+                          "A": {
+                            "op": "db_get",
+                            "a": {
+                              "KEY": {
+                                "op": "lit",
+                                "v": "lot.w10"
+                              },
+                              "DEFAULT": {
+                                "op": "lit",
+                                "v": 0
+                              }
+                            }
+                          },
+                          "B": {
+                            "op": "var_get",
+                            "f": {
+                              "VAR": "next"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body": [
+                    {
+                      "op": "db_set",
+                      "a": {
+                        "KEY": {
+                          "op": "lit",
+                          "v": "lot.w10"
+                        },
+                        "VALUE": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "next"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "op": "ch_broadcast",
+                      "a": {
+                        "TEXT": {
+                          "op": "lit",
+                          "v": "&6✦ &eLoteria: &7losowanie za &f10 s&7!"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "draw",
+      "params": [
+        "t",
+        "ks",
+        "k",
+        "j",
+        "bag",
+        "win",
+        "pr",
+        "o",
+        "wn"
+      ],
+      "body": [
+        {
+          "op": "db_set",
+          "a": {
+            "KEY": {
+              "op": "lit",
+              "v": "lot.next"
+            },
+            "VALUE": {
+              "op": "arith",
+              "f": {
+                "OP": "ADD"
+              },
+              "a": {
+                "A": {
+                  "op": "tm_now"
+                },
+                "B": {
+                  "op": "arith",
+                  "f": {
+                    "OP": "MULTIPLY"
+                  },
+                  "a": {
+                    "A": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "EVERY_MIN"
+                      }
+                    },
+                    "B": {
+                      "op": "lit",
+                      "v": 60000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "t"
+          },
+          "a": {
+            "VALUE": {
+              "op": "db_get",
+              "a": {
+                "KEY": {
+                  "op": "lit",
+                  "v": "lot.t"
+                },
+                "DEFAULT": {
+                  "op": "map_new"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "ks"
+          },
+          "a": {
+            "VALUE": {
+              "op": "map_keys",
+              "a": {
+                "MAP": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "t"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LT"
+                },
+                "a": {
+                  "A": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "ks"
+                        }
+                      }
+                    }
+                  },
+                  "B": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "MIN_PLAYERS"
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "ch_broadcast",
+                  "a": {
+                    "TEXT": {
+                      "op": "join",
+                      "items": [
+                        {
+                          "op": "lit",
+                          "v": "&6✦ &eLoteria: &7za mało uczestników – pula "
+                        },
+                        {
+                          "op": "join",
+                          "items": [
+                            {
+                              "op": "lit",
+                              "v": "&e"
+                            },
+                            {
+                              "op": "tx_format_number",
+                              "a": {
+                                "NUM": {
+                                  "op": "call",
+                                  "name": "pool",
+                                  "args": []
+                                },
+                                "DECIMALS": {
+                                  "op": "lit",
+                                  "v": 0
+                                }
+                              },
+                              "f": {
+                                "SEP": "SPACE"
+                              }
+                            },
+                            {
+                              "op": "lit",
+                              "v": " &6monet"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "lit",
+                          "v": "&7 przechodzi dalej."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ifreturn",
+          "a": {
+            "CONDITION": {
+              "op": "compare",
+              "f": {
+                "OP": "LT"
+              },
+              "a": {
+                "A": {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "ks"
+                      }
+                    }
+                  }
+                },
+                "B": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "MIN_PLAYERS"
+                  }
+                }
+              }
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": null
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "bag"
+          },
+          "a": {
+            "VALUE": {
+              "op": "list",
+              "items": []
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "LTE"
+                },
+                "a": {
+                  "A": {
+                    "op": "lit",
+                    "v": 1
+                  },
+                  "B": {
+                    "op": "length",
+                    "a": {
+                      "VALUE": {
+                        "op": "var_get",
+                        "f": {
+                          "VAR": "ks"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "for",
+                  "f": {
+                    "VAR": "k"
+                  },
+                  "a": {
+                    "FROM": {
+                      "op": "lit",
+                      "v": 1
+                    },
+                    "TO": {
+                      "op": "length",
+                      "a": {
+                        "VALUE": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "ks"
+                          }
+                        }
+                      }
+                    },
+                    "BY": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  },
+                  "s": {
+                    "DO": [
+                      {
+                        "op": "if",
+                        "branches": [
+                          {
+                            "cond": {
+                              "op": "compare",
+                              "f": {
+                                "OP": "LTE"
+                              },
+                              "a": {
+                                "A": {
+                                  "op": "lit",
+                                  "v": 1
+                                },
+                                "B": {
+                                  "op": "map_get",
+                                  "a": {
+                                    "MAP": {
+                                      "op": "var_get",
+                                      "f": {
+                                        "VAR": "t"
+                                      }
+                                    },
+                                    "KEY": {
+                                      "op": "list_get",
+                                      "f": {
+                                        "MODE": "GET",
+                                        "WHERE": "FROM_START"
+                                      },
+                                      "a": {
+                                        "VALUE": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "ks"
+                                          }
+                                        },
+                                        "AT": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "k"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "DEFAULT": {
+                                      "op": "lit",
+                                      "v": 0
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "body": [
+                              {
+                                "op": "for",
+                                "f": {
+                                  "VAR": "j"
+                                },
+                                "a": {
+                                  "FROM": {
+                                    "op": "lit",
+                                    "v": 1
+                                  },
+                                  "TO": {
+                                    "op": "map_get",
+                                    "a": {
+                                      "MAP": {
+                                        "op": "var_get",
+                                        "f": {
+                                          "VAR": "t"
+                                        }
+                                      },
+                                      "KEY": {
+                                        "op": "list_get",
+                                        "f": {
+                                          "MODE": "GET",
+                                          "WHERE": "FROM_START"
+                                        },
+                                        "a": {
+                                          "VALUE": {
+                                            "op": "var_get",
+                                            "f": {
+                                              "VAR": "ks"
+                                            }
+                                          },
+                                          "AT": {
+                                            "op": "var_get",
+                                            "f": {
+                                              "VAR": "k"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "DEFAULT": {
+                                        "op": "lit",
+                                        "v": 0
+                                      }
+                                    }
+                                  },
+                                  "BY": {
+                                    "op": "lit",
+                                    "v": 1
+                                  }
+                                },
+                                "s": {
+                                  "DO": [
+                                    {
+                                      "op": "ls_add",
+                                      "a": {
+                                        "LIST": {
+                                          "op": "var_get",
+                                          "f": {
+                                            "VAR": "bag"
+                                          }
+                                        },
+                                        "ITEM": {
+                                          "op": "list_get",
+                                          "f": {
+                                            "MODE": "GET",
+                                            "WHERE": "FROM_START"
+                                          },
+                                          "a": {
+                                            "VALUE": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "ks"
+                                              }
+                                            },
+                                            "AT": {
+                                              "op": "var_get",
+                                              "f": {
+                                                "VAR": "k"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "win"
+          },
+          "a": {
+            "VALUE": {
+              "op": "ls_random",
+              "a": {
+                "LIST": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "bag"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "pr"
+          },
+          "a": {
+            "VALUE": {
+              "op": "call",
+              "name": "pool",
+              "args": []
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "wn"
+          },
+          "a": {
+            "VALUE": {
+              "op": "offline_name",
+              "a": {
+                "UUID": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "win"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "eco_give_uuid",
+          "a": {
+            "UUID": {
+              "op": "var_get",
+              "f": {
+                "VAR": "win"
+              }
+            },
+            "AMOUNT": {
+              "op": "var_get",
+              "f": {
+                "VAR": "pr"
+              }
+            }
+          }
+        },
+        {
+          "op": "db_set",
+          "a": {
+            "KEY": {
+              "op": "lit",
+              "v": "lot.t"
+            },
+            "VALUE": {
+              "op": "map_new"
+            }
+          }
+        },
+        {
+          "op": "db_set",
+          "a": {
+            "KEY": {
+              "op": "lit",
+              "v": "lot.carry"
+            },
+            "VALUE": {
+              "op": "lit",
+              "v": 0
+            }
+          }
+        },
+        {
+          "op": "db_set",
+          "a": {
+            "KEY": {
+              "op": "lit",
+              "v": "lot.last"
+            },
+            "VALUE": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "wn"
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " – "
+                },
+                {
+                  "op": "tx_format_number",
+                  "a": {
+                    "NUM": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "pr"
+                      }
+                    },
+                    "DECIMALS": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  },
+                  "f": {
+                    "SEP": "SPACE"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "ch_screen_all",
+          "a": {
+            "TITLE": {
+              "op": "lit",
+              "v": "&6&l✦ LOTERIA ✦"
+            },
+            "SUB": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&e"
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "wn"
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " &7wygrywa &a"
+                },
+                {
+                  "op": "tx_format_number",
+                  "a": {
+                    "NUM": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "pr"
+                      }
+                    },
+                    "DECIMALS": {
+                      "op": "lit",
+                      "v": 0
+                    }
+                  },
+                  "f": {
+                    "SEP": "SPACE"
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": " &7monet!"
+                }
+              ]
+            },
+            "FADEIN": {
+              "op": "lit",
+              "v": 0.3
+            },
+            "STAY": {
+              "op": "lit",
+              "v": 4
+            },
+            "FADEOUT": {
+              "op": "lit",
+              "v": 1
+            }
+          }
+        },
+        {
+          "op": "ch_broadcast",
+          "a": {
+            "TEXT": {
+              "op": "join",
+              "items": [
+                {
+                  "op": "lit",
+                  "v": "&6✦ &eLoteria: &f"
+                },
+                {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "wn"
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": "&7 wygrał(a) "
+                },
+                {
+                  "op": "join",
+                  "items": [
+                    {
+                      "op": "lit",
+                      "v": "&e"
+                    },
+                    {
+                      "op": "tx_format_number",
+                      "a": {
+                        "NUM": {
+                          "op": "var_get",
+                          "f": {
+                            "VAR": "pr"
+                          }
+                        },
+                        "DECIMALS": {
+                          "op": "lit",
+                          "v": 0
+                        }
+                      },
+                      "f": {
+                        "SEP": "SPACE"
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "v": " &6monet"
+                    }
+                  ]
+                },
+                {
+                  "op": "lit",
+                  "v": "&7 spośród &f"
+                },
+                {
+                  "op": "length",
+                  "a": {
+                    "VALUE": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "ks"
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "lit",
+                  "v": "&7 graczy!"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "var_set",
+          "f": {
+            "VAR": "o"
+          },
+          "a": {
+            "VALUE": {
+              "op": "pl_by_uuid",
+              "a": {
+                "UUID": {
+                  "op": "var_get",
+                  "f": {
+                    "VAR": "win"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "if",
+          "branches": [
+            {
+              "cond": {
+                "op": "compare",
+                "f": {
+                  "OP": "NEQ"
+                },
+                "a": {
+                  "A": {
+                    "op": "var_get",
+                    "f": {
+                      "VAR": "o"
+                    }
+                  },
+                  "B": {
+                    "op": "lit",
+                    "v": null
+                  }
+                }
+              },
+              "body": [
+                {
+                  "op": "pl_sound",
+                  "a": {
+                    "P": {
+                      "op": "var_get",
+                      "f": {
+                        "VAR": "o"
+                      }
+                    },
+                    "SOUND": {
+                      "op": "lit",
+                      "v": "ui.toast.challenge_complete"
+                    },
+                    "PITCH": {
+                      "op": "lit",
+                      "v": 1
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "id": "lottery",
+    "title": "Loteria /lottery (pula + losowanie)",
+    "version": "1.0.0",
+    "craftbridge": "1.0.0",
+    "commands": [
+      "/lottery",
+      "/loteria",
+      "/los"
+    ]
+  }
+}
