@@ -1,0 +1,669 @@
+{
+  "version": 1,
+  "maps": [
+    {
+      "id": "2b2t-spawn-2020",
+      "name": "Spawn 2b2t (2020)",
+      "role": "anarchy",
+      "description": "Legendarny spawn serwera 2b2t w wersji z 2020 roku (pobranie świata z World Downloadera). Idealny na start anarchii. Duża mapa – pobieranie potrwa.",
+      "author": "jumboman32 (2b2t-wdl)",
+      "source": {
+        "repo": "jumboman32/2b2t-wdl",
+        "ref": "main",
+        "path": "overworld-spawn/08.17.2020.1k.1k"
+      },
+      "sizeMB": 262,
+      "mcVersion": "1.12",
+      "spawn": {
+        "x": 0.5,
+        "y": 70,
+        "z": 0.5,
+        "yaw": 0
+      },
+      "license": "brak licencji w repozytorium – pobierane bezpośrednio od autora",
+      "page": "https://github.com/jumboman32/2b2t-wdl/tree/main/overworld-spawn/08.17.2020.1k.1k"
+    },
+    {
+      "id": "2b2t-spawn-2013",
+      "name": "Spawn 2b2t (2013)",
+      "role": "anarchy",
+      "description": "Spawn 2b2t z 2013 roku – klimat początków serwera. Mała i szybka do pobrania.",
+      "author": "jumboman32 (2b2t-wdl)",
+      "source": {
+        "repo": "jumboman32/2b2t-wdl",
+        "ref": "main",
+        "path": "overworld-spawn/09.2013"
+      },
+      "sizeMB": 21,
+      "mcVersion": "1.6",
+      "license": "brak licencji w repozytorium – pobierane bezpośrednio od autora",
+      "page": "https://github.com/jumboman32/2b2t-wdl/tree/main/overworld-spawn/09.2013"
+    },
+    {
+      "id": "2b2t-spawn-2017",
+      "name": "Spawn 2b2t (koniec 2017)",
+      "role": "anarchy",
+      "description": "Spawn 2b2t z końca 2017 roku, z wieloma zabudowaniami graczy.",
+      "author": "jumboman32 (2b2t-wdl)",
+      "source": {
+        "repo": "jumboman32/2b2t-wdl",
+        "ref": "main",
+        "path": "overworld-spawn/late.2017"
+      },
+      "sizeMB": 146,
+      "mcVersion": "1.12",
+      "license": "brak licencji w repozytorium – pobierane bezpośrednio od autora",
+      "page": "https://github.com/jumboman32/2b2t-wdl/tree/main/overworld-spawn/late.2017"
+    },
+    {
+      "id": "lobby-klasyczne",
+      "name": "Klasyczne lobby",
+      "role": "lobby",
+      "description": "Gotowy świat lobby z repozytorium MinecraftLobbyPluginMap – prosty hub startowy dla graczy.",
+      "author": "Jumperxl09",
+      "source": {
+        "repo": "Jumperxl09/MinecraftLobbyPluginMap",
+        "ref": "main",
+        "path": "world"
+      },
+      "sizeMB": 32,
+      "mcVersion": "1.12",
+      "license": "brak licencji w repozytorium – pobierane bezpośrednio od autora",
+      "page": "https://github.com/Jumperxl09/MinecraftLobbyPluginMap/tree/main/world"
+    },
+    {
+      "id": "ffa-rainbow",
+      "name": "Rainbow FFA",
+      "role": "event",
+      "description": "Kolorowa arena FFA – każdy na każdego, wygrywa ostatni gracz na nogach.",
+      "author": "qlados (Valky)",
+      "source": {
+        "repo": "qlados/PGM-maps",
+        "ref": "master",
+        "path": "micro/ffa/rainbow_ffa"
+      },
+      "sizeMB": 3,
+      "mcVersion": "1.8+",
+      "eventTypes": [
+        "last_man"
+      ],
+      "spawns": [
+        {
+          "x": 0.5,
+          "y": 3.5,
+          "z": -24.5,
+          "yaw": 0
+        },
+        {
+          "x": 19.5,
+          "y": 3.5,
+          "z": -18.5,
+          "yaw": 45
+        },
+        {
+          "x": 25.5,
+          "y": 3.5,
+          "z": 0.5,
+          "yaw": 90
+        },
+        {
+          "x": 19.5,
+          "y": 3.5,
+          "z": 19.5,
+          "yaw": 135
+        },
+        {
+          "x": 0.5,
+          "y": 3.5,
+          "z": 25.5,
+          "yaw": 180
+        },
+        {
+          "x": -18.5,
+          "y": 3.5,
+          "z": 19.5,
+          "yaw": -135
+        },
+        {
+          "x": -24.5,
+          "y": 3.5,
+          "z": 0.5,
+          "yaw": -90
+        },
+        {
+          "x": -18.5,
+          "y": 3.5,
+          "z": -18.5,
+          "yaw": -45
+        }
+      ],
+      "license": "CC BY-ND 4.0 (autor: qlados) – nie modyfikuj mapy bez zgody autora",
+      "page": "https://github.com/qlados/PGM-maps/tree/master/micro/ffa/rainbow_ffa"
+    },
+    {
+      "id": "koth-toca-2",
+      "name": "Toca 2 (KOTH)",
+      "role": "event",
+      "description": "Mała arena Król wzgórza z trzema wzgórzami do zdobycia – środkowym i dwoma bazami.",
+      "author": "qlados (Valky)",
+      "source": {
+        "repo": "qlados/PGM-maps",
+        "ref": "master",
+        "path": "micro/koth/toca_2"
+      },
+      "sizeMB": 3,
+      "mcVersion": "1.8+",
+      "eventTypes": [
+        "koth"
+      ],
+      "spawns": [
+        {
+          "x": -264.5,
+          "y": 26,
+          "z": 558.5,
+          "yaw": 180
+        },
+        {
+          "x": -264.5,
+          "y": 26,
+          "z": 596.5,
+          "yaw": 0
+        },
+        {
+          "x": -259.5,
+          "y": 37,
+          "z": 577.5,
+          "yaw": 90
+        }
+      ],
+      "license": "CC BY-ND 4.0 (autor: qlados) – nie modyfikuj mapy bez zgody autora",
+      "page": "https://github.com/qlados/PGM-maps/tree/master/micro/koth/toca_2"
+    },
+    {
+      "id": "koth-area-51",
+      "name": "Area 51 (KOTH)",
+      "role": "event",
+      "description": "Arena Król wzgórza w klimacie Strefy 51.",
+      "author": "qlados (Valky)",
+      "source": {
+        "repo": "qlados/PGM-maps",
+        "ref": "master",
+        "path": "micro/koth/area_51"
+      },
+      "sizeMB": 4,
+      "mcVersion": "1.8+",
+      "eventTypes": [
+        "koth"
+      ],
+      "spawns": [
+        {
+          "x": -347.5,
+          "y": 18,
+          "z": -55.5,
+          "yaw": -90
+        },
+        {
+          "x": -305.5,
+          "y": 18,
+          "z": -55.5,
+          "yaw": 90
+        },
+        {
+          "x": -326.5,
+          "y": 27,
+          "z": -55.5,
+          "yaw": -90
+        }
+      ],
+      "license": "CC BY-ND 4.0 (autor: qlados) – nie modyfikuj mapy bez zgody autora",
+      "page": "https://github.com/qlados/PGM-maps/tree/master/micro/koth/area_51"
+    },
+    {
+      "id": "koth-finis",
+      "name": "Finis (KOTH)",
+      "role": "event",
+      "description": "Arena Król wzgórza – wygrywa pierwszy, kto zdobędzie 300 punktów.",
+      "author": "qlados (Valky)",
+      "source": {
+        "repo": "qlados/PGM-maps",
+        "ref": "master",
+        "path": "micro/koth/finis"
+      },
+      "sizeMB": 4,
+      "mcVersion": "1.8+",
+      "eventTypes": [
+        "koth"
+      ],
+      "spawns": [
+        {
+          "x": -173.5,
+          "y": 13,
+          "z": 110.5,
+          "yaw": -135
+        },
+        {
+          "x": -151.5,
+          "y": 13,
+          "z": 64.5,
+          "yaw": 45
+        },
+        {
+          "x": -162.5,
+          "y": 17,
+          "z": 87.5,
+          "yaw": 90
+        }
+      ],
+      "license": "CC BY-ND 4.0 (autor: qlados) – nie modyfikuj mapy bez zgody autora",
+      "page": "https://github.com/qlados/PGM-maps/tree/master/micro/koth/finis"
+    },
+    {
+      "id": "ffa-polynesia",
+      "name": "Polynesia (FFA)",
+      "role": "event",
+      "description": "Tropikalna wyspa do walki każdy na każdego – wiele punktów startowych rozrzuconych po wyspie.",
+      "author": "zzuf (ModernMaps)",
+      "source": {
+        "repo": "CasualModernPGM/ModernMaps",
+        "ref": "master",
+        "path": "maps/ffa/polynesia"
+      },
+      "sizeMB": 2,
+      "mcVersion": "1.21",
+      "eventTypes": [
+        "last_man"
+      ],
+      "spawns": [
+        {
+          "x": 61.5,
+          "y": 76,
+          "z": 22.5,
+          "yaw": 90
+        },
+        {
+          "x": 65.5,
+          "y": 71,
+          "z": 11.5,
+          "yaw": 90
+        },
+        {
+          "x": 42.5,
+          "y": 72,
+          "z": 50.5,
+          "yaw": 135
+        },
+        {
+          "x": -6.5,
+          "y": 72,
+          "z": 70.5,
+          "yaw": 180
+        },
+        {
+          "x": 56.5,
+          "y": 71,
+          "z": -39.5,
+          "yaw": 90
+        },
+        {
+          "x": 48.5,
+          "y": 76,
+          "z": -47.5,
+          "yaw": 0
+        },
+        {
+          "x": 11.5,
+          "y": 75,
+          "z": -56.5,
+          "yaw": 0
+        },
+        {
+          "x": -33.5,
+          "y": 73,
+          "z": -41.5,
+          "yaw": -45
+        },
+        {
+          "x": -71.5,
+          "y": 72,
+          "z": 0.5,
+          "yaw": -90
+        },
+        {
+          "x": -50.5,
+          "y": 74,
+          "z": 23.5,
+          "yaw": -135
+        },
+        {
+          "x": -23.5,
+          "y": 76,
+          "z": 29.5,
+          "yaw": -90
+        },
+        {
+          "x": 32.5,
+          "y": 74,
+          "z": -10.5,
+          "yaw": 90
+        },
+        {
+          "x": -10.5,
+          "y": 73,
+          "z": -2.5,
+          "yaw": -45
+        }
+      ],
+      "license": "CC BY-SA 4.0 / CC BY-NC-SA 4.0 (zob. LICENSE autora)",
+      "page": "https://github.com/CasualModernPGM/ModernMaps/tree/master/maps/ffa/polynesia"
+    },
+    {
+      "id": "ffa-raid",
+      "name": "Raid FFA",
+      "role": "event",
+      "description": "Rozległa arena w stylu Quake – wiele punktów startowych, szybkie pojedynki.",
+      "author": "ModernMaps (CasualModernPGM)",
+      "source": {
+        "repo": "CasualModernPGM/ModernMaps",
+        "ref": "master",
+        "path": "maps/quake/raid_ffa"
+      },
+      "sizeMB": 3,
+      "mcVersion": "1.21",
+      "eventTypes": [
+        "last_man"
+      ],
+      "spawns": [
+        {
+          "x": -1062.5,
+          "y": 47,
+          "z": -1051.5,
+          "yaw": -125
+        },
+        {
+          "x": -1037.5,
+          "y": 48,
+          "z": -1047.5,
+          "yaw": 45
+        },
+        {
+          "x": -1024.5,
+          "y": 49,
+          "z": -1023.5,
+          "yaw": 90
+        },
+        {
+          "x": -1008.5,
+          "y": 51,
+          "z": -1017.5,
+          "yaw": 0
+        },
+        {
+          "x": -998.5,
+          "y": 47,
+          "z": -999.5,
+          "yaw": -135
+        },
+        {
+          "x": -959.5,
+          "y": 47,
+          "z": -1006.5,
+          "yaw": 115
+        },
+        {
+          "x": -949.5,
+          "y": 49,
+          "z": -1026.5,
+          "yaw": 90
+        },
+        {
+          "x": -969.5,
+          "y": 47,
+          "z": -1042.5,
+          "yaw": 135
+        },
+        {
+          "x": -996.5,
+          "y": 47,
+          "z": -1060.5,
+          "yaw": -45
+        },
+        {
+          "x": -1020.5,
+          "y": 47,
+          "z": -1050.5,
+          "yaw": -90
+        },
+        {
+          "x": -1004.5,
+          "y": 47,
+          "z": -1070.5,
+          "yaw": 180
+        },
+        {
+          "x": -1000.5,
+          "y": 43,
+          "z": -1098.5,
+          "yaw": -45
+        }
+      ],
+      "license": "CC BY-SA 4.0 / CC BY-NC-SA 4.0 (zob. LICENSE autora)",
+      "page": "https://github.com/CasualModernPGM/ModernMaps/tree/master/maps/quake/raid_ffa"
+    },
+    {
+      "id": "spleef-grand-tournament",
+      "name": "Spleef (Grand Tournament II)",
+      "role": "event",
+      "description": "Arena spleef z turnieju The Grand Spleefing Tournament II – dwa punkty startowe na arenie.",
+      "author": "ModernMaps (CasualModernPGM)",
+      "source": {
+        "repo": "CasualModernPGM/ModernMaps",
+        "ref": "master",
+        "path": "maps/arcade/misc/the_grand_dueling_tournament_ii/spleef"
+      },
+      "sizeMB": 1,
+      "mcVersion": "1.21",
+      "eventTypes": [
+        "spleef"
+      ],
+      "spawns": [
+        {
+          "x": 248.5,
+          "y": 3,
+          "z": -28.5,
+          "yaw": 0
+        },
+        {
+          "x": 248.5,
+          "y": 3,
+          "z": 25.5,
+          "yaw": 180
+        }
+      ],
+      "license": "CC BY-SA 4.0 / CC BY-NC-SA 4.0 (zob. LICENSE autora)",
+      "page": "https://github.com/CasualModernPGM/ModernMaps/tree/master/maps/arcade/misc/the_grand_dueling_tournament_ii/spleef"
+    },
+    {
+      "id": "wyscig-mb-race-4",
+      "name": "MB: Race for Victory 4",
+      "role": "event",
+      "description": "Mała arena wyścigowa na cztery drużyny kolorów – start w czterech rogach.",
+      "author": "zzuf",
+      "source": {
+        "repo": "zzufx/zzuf-maps",
+        "ref": "master",
+        "path": "maps/arcade/mb_race_for_victory_4"
+      },
+      "sizeMB": 1,
+      "mcVersion": "1.21",
+      "eventTypes": [
+        "race"
+      ],
+      "spawns": [
+        {
+          "x": -33.5,
+          "y": 15,
+          "z": -33.5,
+          "yaw": -45
+        },
+        {
+          "x": 34.5,
+          "y": 15,
+          "z": -33.5,
+          "yaw": 45
+        },
+        {
+          "x": 34.5,
+          "y": 15,
+          "z": 34.5,
+          "yaw": 135
+        },
+        {
+          "x": -33.5,
+          "y": 15,
+          "z": 34.5,
+          "yaw": -135
+        }
+      ],
+      "license": "CC BY-SA 4.0 / CC BY-NC-SA 4.0 (zob. LICENSE autora)",
+      "page": "https://github.com/zzufx/zzuf-maps/tree/master/maps/arcade/mb_race_for_victory_4"
+    },
+    {
+      "id": "wyscig-mont-blanc",
+      "name": "Mont Blanc Grand Prix",
+      "role": "event",
+      "description": "Tor wyścigowy – okrążenia i punkty; linia startu z kilkoma miejscami.",
+      "author": "zzuf",
+      "source": {
+        "repo": "zzufx/zzuf-maps",
+        "ref": "master",
+        "path": "maps/arcade/mont_blanc_grand_prix"
+      },
+      "sizeMB": 1,
+      "mcVersion": "1.21",
+      "eventTypes": [
+        "race"
+      ],
+      "spawns": [
+        {
+          "x": 47.5,
+          "y": 70,
+          "z": 0.5,
+          "yaw": 180
+        },
+        {
+          "x": 49.5,
+          "y": 70,
+          "z": 0.5,
+          "yaw": 180
+        },
+        {
+          "x": 51.5,
+          "y": 70,
+          "z": 0.5,
+          "yaw": 180
+        },
+        {
+          "x": 53.5,
+          "y": 70,
+          "z": 0.5,
+          "yaw": 180
+        }
+      ],
+      "license": "CC BY-SA 4.0 / CC BY-NC-SA 4.0 (zob. LICENSE autora)",
+      "page": "https://github.com/zzufx/zzuf-maps/tree/master/maps/arcade/mont_blanc_grand_prix"
+    },
+    {
+      "id": "sumo-calima",
+      "name": "Calima (Item Sumo)",
+      "role": "event",
+      "description": "Okrągła arena na pustyni: walka na przedmioty, wygrywa ostatni stojący (albo król środka).",
+      "author": "zzuf",
+      "source": {
+        "repo": "zzufx/zzuf-maps",
+        "ref": "master",
+        "path": "maps/item_sumo/calima"
+      },
+      "sizeMB": 1,
+      "mcVersion": "1.21",
+      "eventTypes": [
+        "last_man"
+      ],
+      "spawns": [
+        {
+          "x": 21.5,
+          "y": 69,
+          "z": 21.5,
+          "yaw": 45
+        },
+        {
+          "x": 24.5,
+          "y": 69,
+          "z": 7.5,
+          "yaw": 90
+        },
+        {
+          "x": 24.5,
+          "y": 69,
+          "z": -7.5,
+          "yaw": 90
+        },
+        {
+          "x": 21.5,
+          "y": 69,
+          "z": -21.5,
+          "yaw": 135
+        },
+        {
+          "x": -21.5,
+          "y": 69,
+          "z": -21.5,
+          "yaw": -135
+        },
+        {
+          "x": -24.5,
+          "y": 69,
+          "z": -7.5,
+          "yaw": -90
+        },
+        {
+          "x": -24.5,
+          "y": 69,
+          "z": 7.5,
+          "yaw": -90
+        },
+        {
+          "x": -21.5,
+          "y": 69,
+          "z": 21.5,
+          "yaw": -45
+        },
+        {
+          "x": 7.5,
+          "y": 69,
+          "z": -24.5,
+          "yaw": 180
+        },
+        {
+          "x": -7.5,
+          "y": 69,
+          "z": -24.5,
+          "yaw": 180
+        },
+        {
+          "x": -7.5,
+          "y": 69,
+          "z": 24.5,
+          "yaw": 0
+        },
+        {
+          "x": 7.5,
+          "y": 69,
+          "z": 24.5,
+          "yaw": 0
+        }
+      ],
+      "license": "CC BY-SA 4.0 / CC BY-NC-SA 4.0 (zob. LICENSE autora)",
+      "page": "https://github.com/zzufx/zzuf-maps/tree/master/maps/item_sumo/calima"
+    }
+  ]
+}
